@@ -10,18 +10,18 @@ export default function TermsOfService() {
             <h1 className="text-3xl sm:text-5xl font-heading font-semibold tracking-tight text-foreground">
               Terms of Service
             </h1>
-            <p className="mt-4 text-sm sm:text-base text-muted-foreground leading-relaxed">
+            <p className="mt-4 text-sm sm:text-base text-muted-foreground leading-relaxed max-w-[65ch] text-pretty">
               These Terms of Service govern your access to and use of NovaSlate. By using the service, you agree to these
               terms.
             </p>
           </div>
 
-          <div className="space-y-8 text-sm sm:text-base leading-relaxed border-t border-border/70 pt-8">
+          <div className="space-y-8 text-sm sm:text-base leading-relaxed border-t border-border/70 pt-8 max-w-[65ch]">
             <div className="space-y-3">
               <h2 className="text-lg sm:text-xl font-heading font-semibold text-foreground">
                 1. Eligibility and Accounts
               </h2>
-              <p className="text-muted-foreground">
+              <p className="text-muted-foreground text-pretty max-w-[60ch]">
                 You are responsible for maintaining the confidentiality of your account credentials and for all activity
                 that occurs under your account.
               </p>
@@ -31,8 +31,8 @@ export default function TermsOfService() {
               <h2 className="text-lg sm:text-xl font-heading font-semibold text-foreground">
                 2. Acceptable Use
               </h2>
-              <ul className="space-y-2 text-muted-foreground list-disc pl-5">
-                <li>Do not misuse the service or attempt to access it using a method other than the interface provided.</li>
+              <ul className="space-y-2 text-muted-foreground list-disc pl-5 text-pretty max-w-[60ch]">
+                <li>Do not misuse the service or attempt to access it using a method other than the interface&nbsp;provided.</li>
                 <li>Do not upload content that violates laws or the rights of others.</li>
                 <li>Do not interfere with or disrupt the integrity or performance of the service.</li>
               </ul>
@@ -42,7 +42,7 @@ export default function TermsOfService() {
               <h2 className="text-lg sm:text-xl font-heading font-semibold text-foreground">
                 3. Content Ownership
               </h2>
-              <p className="text-muted-foreground">
+              <p className="text-muted-foreground text-pretty max-w-[60ch]">
                 You retain ownership of content you submit. You grant NovaSlate a limited license to host and display the
                 content solely to provide the service.
               </p>
@@ -52,9 +52,8 @@ export default function TermsOfService() {
               <h2 className="text-lg sm:text-xl font-heading font-semibold text-foreground">
                 4. Termination
               </h2>
-              <p className="text-muted-foreground">
-                We may suspend or terminate access if you violate these terms or if required to comply with legal
-                obligations.
+              <p className="text-muted-foreground text-pretty max-w-[60ch]">
+                We may suspend or terminate access if you violate these terms or if required to comply with legal&nbsp;obligations.
               </p>
             </div>
 
@@ -62,7 +61,7 @@ export default function TermsOfService() {
               <h2 className="text-lg sm:text-xl font-heading font-semibold text-foreground">
                 5. Changes to Terms
               </h2>
-              <p className="text-muted-foreground">
+              <p className="text-muted-foreground text-pretty max-w-[60ch]">
                 We may update these terms from time to time. Continued use of the service indicates acceptance of any
                 updated terms.
               </p>

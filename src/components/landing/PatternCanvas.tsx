@@ -1,5 +1,18 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { detectGraphicsCapabilities, getSharedGpuDevice } from '@/lib/gpuDetector';
+import {
+  getPerformanceTier,
+  shouldBypassShaders,
+  getMaxCanvasDpr,
+  cleanCanvasMemory,
+  subscribePerformanceTier,
+  type PerformanceTier,
+} from '@/lib/performanceOptimizer';
+import {
+  acquireWebGlSlot,
+  registerWebGlContext,
+  releaseWebGlSlot,
+} from '@/lib/webglBudget';
 
 export interface PatternCanvasProps {
   immediate?: boolean;
@@ -224,6 +237,16 @@ export const PatternCanvas: React.FC<PatternCanvasProps> = ({
   className = "ns-fluid__canvas b-fluid__canvas pointer-events-none absolute inset-0 w-full h-full block"
 }) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const instanceId = useRef('pc_' + Math.random().toString(36).slice(2)).current;
+  const [, setTierState] = useState<PerformanceTier>(getPerformanceTier());
+
+  useEffect(() => {
+    // Listen for global performance tier changes (e.g. Eco mode toggle)
+    const unsubscribe = subscribePerformanceTier((newTier) => {
+      setTierState(newTier);
+    });
+    return unsubscribe;
+  }, []);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -232,10 +255,82 @@ export const PatternCanvas: React.FC<PatternCanvasProps> = ({
     let cleanup: (() => void) | undefined;
     let isCancelled = false;
 
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const tier = getPerformanceTier();
+    const bypassShaders = shouldBypassShaders();
     const isMobile = window.innerWidth < 768;
-    const isStatic = staticFlow || prefersReducedMotion;
-    const dpr = 1.0;
+    const isStatic = staticFlow || bypassShaders || tier === 'low';
+    const dpr = getMaxCanvasDpr();
+
+    // -------------------------------------------------------------------------
+    // Tier 3 & Eco: 2D Canvas Bayer Fallback (0% CPU, 0% GPU, 0 WebGL Contexts)
+    // -------------------------------------------------------------------------
+    const try2DFallback = (): (() => void) | null => {
+      try {
+        const ctx2d = canvas.getContext('2d');
+        if (!ctx2d) return null;
+
+        const draw2DFallback = () => {
+          const parent = canvas.parentElement;
+          const w = (canvas.width = parent?.clientWidth || window.innerWidth);
+          const h = (canvas.height = parent?.clientHeight || window.innerHeight);
+
+          const isDark = typeof document !== 'undefined' && document.documentElement.classList.contains('dark');
+          const tile = document.createElement('canvas');
+          tile.width = 4;
+          tile.height = 4;
+          const tCtx = tile.getContext('2d');
+          if (tCtx) {
+            const bayer = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+            const imgData = tCtx.createImageData(4, 4);
+            for (let i = 0; i < 16; i++) {
+              const isDarkPixel = bayer[i] < 8;
+              if (isDark) {
+                // Dark Theme palette: #1B2E37 / #55717D
+                imgData.data[i * 4 + 0] = isDarkPixel ? 27 : 85;
+                imgData.data[i * 4 + 1] = isDarkPixel ? 46 : 113;
+                imgData.data[i * 4 + 2] = isDarkPixel ? 55 : 125;
+              } else {
+                // Light Theme palette: #88A9B6 / #DEE4E6
+                imgData.data[i * 4 + 0] = isDarkPixel ? 136 : 222;
+                imgData.data[i * 4 + 1] = isDarkPixel ? 169 : 228;
+                imgData.data[i * 4 + 2] = isDarkPixel ? 182 : 230;
+              }
+              imgData.data[i * 4 + 3] = 255;
+            }
+            tCtx.putImageData(imgData, 0, 0);
+
+            const pat = ctx2d.createPattern(tile, 'repeat');
+            if (pat) {
+              ctx2d.fillStyle = pat;
+              ctx2d.fillRect(0, 0, w, h);
+            }
+            // Immediately deallocate scratch tile memory
+            tile.width = 0;
+            tile.height = 0;
+          }
+        };
+
+        draw2DFallback();
+        window.addEventListener('resize', draw2DFallback);
+        return () => {
+          window.removeEventListener('resize', draw2DFallback);
+          cleanCanvasMemory(canvas);
+        };
+      } catch {
+        return null;
+      }
+    };
+
+    // If Eco Mode is active, or hardware is low-memory, immediately use 2D fallback
+    if (bypassShaders || (isStatic && tier !== 'high')) {
+      const fallbackCleanup = try2DFallback();
+      if (fallbackCleanup) {
+        cleanup = fallbackCleanup;
+        return () => {
+          cleanup?.();
+        };
+      }
+    }
 
     // -------------------------------------------------------------------------
     // Tier 1: WebGPU Renderer (Native modern hardware)
@@ -295,6 +390,7 @@ export const PatternCanvas: React.FC<PatternCanvasProps> = ({
         let lastRenderTime = 0;
         let animationFrameId: number;
         let isVisible = true;
+        let isTabActive = typeof document !== 'undefined' ? document.visibilityState === 'visible' : true;
 
         const handleResize = () => {
           const parent = canvas.parentElement;
@@ -307,7 +403,19 @@ export const PatternCanvas: React.FC<PatternCanvasProps> = ({
           }
         };
 
+        const handleVisibility = () => {
+          isTabActive = document.visibilityState === 'visible';
+          if (isTabActive && isVisible && !isStatic) {
+            cancelAnimationFrame(animationFrameId);
+            render();
+          } else {
+            cancelAnimationFrame(animationFrameId);
+          }
+        };
+
         window.addEventListener('resize', handleResize);
+        document.addEventListener('visibilitychange', handleVisibility);
+
         let resizeObserver: ResizeObserver | null = null;
         if (typeof ResizeObserver !== 'undefined' && canvas.parentElement) {
           resizeObserver = new ResizeObserver(handleResize);
@@ -317,10 +425,10 @@ export const PatternCanvas: React.FC<PatternCanvasProps> = ({
         const uniformData = new Float32Array(8);
 
         const render = () => {
-          if (!isVisible) return;
+          if (!isVisible || !isTabActive) return;
 
           const now = performance.now();
-          const fpsInterval = isMobile ? 50 : 41;
+          const fpsInterval = tier === 'medium' || isMobile ? 50 : 25;
           if (!isStatic && now - lastRenderTime < fpsInterval) {
             animationFrameId = requestAnimationFrame(render);
             return;
@@ -365,7 +473,7 @@ export const PatternCanvas: React.FC<PatternCanvasProps> = ({
             // context loss / resize edge case
           }
 
-          if (!isStatic || fade < 1.0) {
+          if (!isStatic && isTabActive) {
             animationFrameId = requestAnimationFrame(render);
           }
         };
@@ -373,7 +481,7 @@ export const PatternCanvas: React.FC<PatternCanvasProps> = ({
         const observer = new IntersectionObserver(
           ([entry]) => {
             isVisible = entry.isIntersecting;
-            if (isVisible) {
+            if (isVisible && isTabActive) {
               cancelAnimationFrame(animationFrameId);
               render();
             } else {
@@ -391,11 +499,11 @@ export const PatternCanvas: React.FC<PatternCanvasProps> = ({
           observer.disconnect();
           resizeObserver?.disconnect();
           window.removeEventListener('resize', handleResize);
+          document.removeEventListener('visibilitychange', handleVisibility);
           try {
             uniformBuffer.destroy();
-          } catch {
-            // noop
-          }
+          } catch {}
+          cleanCanvasMemory(canvas);
         };
       } catch (err) {
         return null;
@@ -403,9 +511,14 @@ export const PatternCanvas: React.FC<PatternCanvasProps> = ({
     };
 
     // -------------------------------------------------------------------------
-    // Tier 2: WebGL Renderer (WebGL 2 / WebGL 1)
+    // Tier 2: WebGL Renderer (WebGL 2 / WebGL 1) with Strict Context Budgeting
     // -------------------------------------------------------------------------
     const tryWebGL = (): (() => void) | null => {
+      // Check WebGL Context Budget
+      if (!acquireWebGlSlot(instanceId)) {
+        return null;
+      }
+
       let gl: WebGLRenderingContext | null = null;
       try {
         gl = (
@@ -426,10 +539,16 @@ export const PatternCanvas: React.FC<PatternCanvasProps> = ({
           (canvas.getContext('experimental-webgl') as WebGLRenderingContext | null)
         );
       } catch {
+        releaseWebGlSlot(instanceId);
         return null;
       }
 
-      if (!gl) return null;
+      if (!gl) {
+        releaseWebGlSlot(instanceId);
+        return null;
+      }
+
+      registerWebGlContext(instanceId, gl, canvas);
 
       let width = (canvas.width = (canvas.parentElement?.clientWidth || window.innerWidth) * dpr);
       let height = (canvas.height = (canvas.parentElement?.clientHeight || window.innerHeight) * dpr);
@@ -448,15 +567,22 @@ export const PatternCanvas: React.FC<PatternCanvasProps> = ({
 
       const vs = createShader(gl.VERTEX_SHADER, GLSL_VS);
       const fs = createShader(gl.FRAGMENT_SHADER, GLSL_FS);
-      if (!vs || !fs) return null;
+      if (!vs || !fs) {
+        releaseWebGlSlot(instanceId, gl, canvas);
+        return null;
+      }
 
       const program = gl.createProgram();
-      if (!program) return null;
+      if (!program) {
+        releaseWebGlSlot(instanceId, gl, canvas);
+        return null;
+      }
       gl.attachShader(program, vs);
       gl.attachShader(program, fs);
       gl.linkProgram(program);
 
       if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+        releaseWebGlSlot(instanceId, gl, canvas);
         return null;
       }
 
@@ -483,6 +609,7 @@ export const PatternCanvas: React.FC<PatternCanvasProps> = ({
       let lastRenderTime = 0;
       let animationFrameId: number;
       let isVisible = true;
+      let isTabActive = typeof document !== 'undefined' ? document.visibilityState === 'visible' : true;
 
       const handleResize = () => {
         const parent = canvas.parentElement;
@@ -496,7 +623,18 @@ export const PatternCanvas: React.FC<PatternCanvasProps> = ({
         }
       };
 
+      const handleVisibility = () => {
+        isTabActive = document.visibilityState === 'visible';
+        if (isTabActive && isVisible && !isStatic) {
+          cancelAnimationFrame(animationFrameId);
+          render();
+        } else {
+          cancelAnimationFrame(animationFrameId);
+        }
+      };
+
       window.addEventListener('resize', handleResize);
+      document.addEventListener('visibilitychange', handleVisibility);
       gl.viewport(0, 0, width, height);
 
       let resizeObserver: ResizeObserver | null = null;
@@ -506,10 +644,10 @@ export const PatternCanvas: React.FC<PatternCanvasProps> = ({
       }
 
       const render = () => {
-        if (!isVisible) return;
+        if (!isVisible || !isTabActive) return;
 
         const now = performance.now();
-        const fpsInterval = isMobile ? 50 : 41;
+        const fpsInterval = tier === 'medium' || isMobile ? 50 : 25;
         if (!isStatic && now - lastRenderTime < fpsInterval) {
           animationFrameId = requestAnimationFrame(render);
           return;
@@ -532,7 +670,7 @@ export const PatternCanvas: React.FC<PatternCanvasProps> = ({
 
         gl!.drawArrays(gl!.TRIANGLES, 0, 6);
 
-        if (!isStatic || fade < 1.0) {
+        if (!isStatic && isTabActive) {
           animationFrameId = requestAnimationFrame(render);
         }
       };
@@ -540,7 +678,7 @@ export const PatternCanvas: React.FC<PatternCanvasProps> = ({
       const observer = new IntersectionObserver(
         ([entry]) => {
           isVisible = entry.isIntersecting;
-          if (isVisible) {
+          if (isVisible && isTabActive) {
             cancelAnimationFrame(animationFrameId);
             render();
           } else {
@@ -558,53 +696,16 @@ export const PatternCanvas: React.FC<PatternCanvasProps> = ({
         observer.disconnect();
         resizeObserver?.disconnect();
         window.removeEventListener('resize', handleResize);
-        gl!.deleteBuffer(quadBuffer);
-        gl!.deleteProgram(program);
+        document.removeEventListener('visibilitychange', handleVisibility);
+        try {
+          gl!.deleteBuffer(quadBuffer);
+          gl!.deleteProgram(program);
+          gl!.deleteShader(vs);
+          gl!.deleteShader(fs);
+        } catch {}
+        releaseWebGlSlot(instanceId, gl, canvas);
+        cleanCanvasMemory(canvas);
       };
-    };
-
-    // -------------------------------------------------------------------------
-    // Tier 3: 2D Canvas Fallback (uBlock Origin / Privacy extensions)
-    // -------------------------------------------------------------------------
-    const try2DFallback = (): (() => void) | null => {
-      try {
-        const ctx2d = canvas.getContext('2d');
-        if (!ctx2d) return null;
-
-        const draw2DFallback = () => {
-          const w = (canvas.width = canvas.parentElement?.clientWidth || window.innerWidth);
-          const h = (canvas.height = canvas.parentElement?.clientHeight || window.innerHeight);
-
-          const tile = document.createElement('canvas');
-          tile.width = 4;
-          tile.height = 4;
-          const tCtx = tile.getContext('2d');
-          if (tCtx) {
-            const bayer = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
-            const imgData = tCtx.createImageData(4, 4);
-            for (let i = 0; i < 16; i++) {
-              const isDark = bayer[i] < 8;
-              imgData.data[i * 4 + 0] = isDark ? 136 : 222; // #88A9B6 : #DEE4E6
-              imgData.data[i * 4 + 1] = isDark ? 169 : 228;
-              imgData.data[i * 4 + 2] = isDark ? 182 : 230;
-              imgData.data[i * 4 + 3] = 255;
-            }
-            tCtx.putImageData(imgData, 0, 0);
-
-            const pat = ctx2d.createPattern(tile, 'repeat');
-            if (pat) {
-              ctx2d.fillStyle = pat;
-              ctx2d.fillRect(0, 0, w, h);
-            }
-          }
-        };
-
-        draw2DFallback();
-        window.addEventListener('resize', draw2DFallback);
-        return () => window.removeEventListener('resize', draw2DFallback);
-      } catch {
-        return null;
-      }
     };
 
     // -------------------------------------------------------------------------
@@ -613,8 +714,8 @@ export const PatternCanvas: React.FC<PatternCanvasProps> = ({
     const startPipeline = async () => {
       const caps = await detectGraphicsCapabilities();
 
-      // 1. If user's browser supports WebGPU, launch native WebGPU pipeline
-      if (caps.backend === 'webgpu') {
+      // 1. If WebGPU available and permitted
+      if (caps.backend === 'webgpu' && tier === 'high' && !isStatic) {
         const gpuCleanup = await tryWebGPU();
         if (isCancelled) {
           gpuCleanup?.();
@@ -626,7 +727,7 @@ export const PatternCanvas: React.FC<PatternCanvasProps> = ({
         }
       }
 
-      // 2. If user's browser uses WebGL (or WebGPU initialization failed)
+      // 2. WebGL with Context Budgeting
       if (caps.supportsWebGL2 || caps.supportsWebGL1 || caps.backend === 'webgl2' || caps.backend === 'webgl' || caps.backend === 'webgpu') {
         const glCleanup = tryWebGL();
         if (isCancelled) {
@@ -639,7 +740,7 @@ export const PatternCanvas: React.FC<PatternCanvasProps> = ({
         }
       }
 
-      // 3. Fallback to 2D Canvas Bayer matrix (uBlock Origin / strict adblock)
+      // 3. Ultra-Lean 2D Canvas Bayer Fallback (0% CPU/GPU overhead)
       const fallbackCleanup = try2DFallback();
       if (isCancelled) {
         fallbackCleanup?.();
@@ -649,8 +750,6 @@ export const PatternCanvas: React.FC<PatternCanvasProps> = ({
         cleanup = fallbackCleanup;
         return;
       }
-
-      // 4. Pure CSS fallback is active on container .b-fluid / .ns-fluid
     };
 
     startPipeline();

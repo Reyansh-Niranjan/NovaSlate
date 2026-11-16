@@ -322,6 +322,17 @@
   color: var(--color-white-dark, #F5F8F9);
 }
 
+.dark .btn-main--secondary.btn-main--black {
+  color: var(--color-white-dark, #F5F8F9);
+}
+.dark .btn-main--secondary.btn-main--black .btn-main__outer:after {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+.dark .btn-main--secondary.btn-main--black .btn-main__hover {
+  background: var(--color-white-dark, #F5F8F9);
+  color: var(--color-black, #0E1B22);
+}
+
 .btn-main--secondary.btn-main--white {
   border-color: rgba(255, 255, 255, 0.3);
   color: #ffffff;

@@ -516,7 +516,7 @@ export const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose, onSucce
                                     setErrorMessage(null);
                                     setSuccessMessage(null);
                                   }}
-                                  className="text-xs font-mono text-[var(--color-primary)] hover:underline inline-flex items-center gap-1 cursor-pointer"
+                                  className="text-xs font-mono text-[#0F6B91] dark:text-[#47A2C6] hover:underline inline-flex items-center gap-1 cursor-pointer"
                                 >
                                   ← Back to Sign In
                                 </button>
@@ -756,7 +756,7 @@ export const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose, onSucce
                                           setErrorMessage(null);
                                           setSuccessMessage(null);
                                         }}
-                                        className="text-xs font-mono text-[var(--color-primary)] hover:underline cursor-pointer"
+                                        className="text-xs font-mono text-[#0F6B91] dark:text-[#47A2C6] hover:underline cursor-pointer"
                                       >
                                         Forgot password?
                                       </button>

@@ -186,6 +186,8 @@ html.lenis body {
     --accent:         #E4B34C;
     --accent-foreground:#0E1B22;
 
+    --pomelli-crimson:#E26D82;
+    --ns-crimson:     #E26D82;
     --destructive:    #E25B72;
     --destructive-foreground:#FFFFFF;
 
@@ -1117,4 +1119,26 @@ input[type="range"].mobile-slider:active::-moz-range-thumb {
   justify-content: center;
   padding-top: 4rem;
   padding-bottom: 4rem;
+}
+
+/* ─── Matrix Theme Dashboard Dither Framing ─── */
+.dashboard-matrix-banner .dither-strip {
+  opacity: 0.50;
+  mix-blend-mode: multiply;
+}
+.dashboard-matrix-banner .dither-wrap {
+  opacity: 0.35;
+  mix-blend-mode: multiply;
+}
+:root.dark .dashboard-matrix-banner .dither-strip,
+.dark .dashboard-matrix-banner .dither-strip {
+  opacity: 0.35;
+  filter: invert(0.85) hue-rotate(180deg) brightness(0.65);
+  mix-blend-mode: screen;
+}
+:root.dark .dashboard-matrix-banner .dither-wrap,
+.dark .dashboard-matrix-banner .dither-wrap {
+  opacity: 0.22;
+  filter: invert(0.85) hue-rotate(180deg) brightness(0.65) contrast(1.15);
+  mix-blend-mode: screen;
 }

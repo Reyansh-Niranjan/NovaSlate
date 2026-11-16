@@ -19,8 +19,8 @@ export const Faq: React.FC<FaqProps> = ({ onOpenContact: _onOpenContact }) => {
           <h2 className="t-h-lg text-[var(--color-heading)] font-heading mb-3">
             {siteContent.faq.title}
           </h2>
-          <p className="t-t-sm text-[var(--color-gray-dark)]">
-            Everything you need to know about the platform.
+          <p className="t-t-sm text-[var(--color-gray-dark)] text-pretty">
+            Everything you need to know about the&nbsp;platform.
           </p>
         </div>
 

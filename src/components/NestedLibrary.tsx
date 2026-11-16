@@ -160,6 +160,15 @@ const PdfCoverThumbnail: React.FC<{
         const dataUrl = canvas.toDataURL("image/jpeg", 0.82);
         thumbnailCache.set(fullPath, dataUrl);
 
+        // Immediate cleanup of transient thumbnail allocations
+        try {
+          page.cleanup();
+          pdf.cleanup();
+          pdf.destroy();
+        } catch {}
+        canvas.width = 0;
+        canvas.height = 0;
+
         if (isMountedRef.current) {
           setThumbSrc(dataUrl);
           setLoading(false);

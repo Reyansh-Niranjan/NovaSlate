@@ -45,8 +45,8 @@ export const Footer: React.FC = () => {
         </div>
         <ul className="s__socials">
           <li className="s__social">
-            <span className="text-[var(--color-gray)] leading-relaxed">
-              © {new Date().getFullYear()} NovaSlate. Open-access curriculum infrastructure & offline hardware for Indian K-12 education.
+            <span className="text-[var(--color-gray-dark)] leading-relaxed text-pretty">
+              © {new Date().getFullYear()} NovaSlate. Open-access curriculum infrastructure &amp; offline hardware for Indian K-12&nbsp;education.
             </span>
           </li>
         </ul>

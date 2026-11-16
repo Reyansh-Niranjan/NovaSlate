@@ -28,8 +28,8 @@ export default function Footer() {
             <h3 className="text-2xl sm:text-3xl font-heading font-semibold text-foreground tracking-tight mb-2">
               Transform your K–12 study workflow.
             </h3>
-            <p className="text-xs sm:text-sm text-muted-foreground font-sans leading-relaxed max-w-[50ch]">
-              No ads, no subscription lockouts, and no tracking. Launch the open web library immediately or deploy Atlas hardware for zero-connectivity classrooms.
+            <p className="text-xs sm:text-sm text-muted-foreground font-sans leading-relaxed max-w-[50ch] text-pretty">
+              No ads, no subscription lockouts, and no tracking. Launch the open web library immediately or deploy Atlas hardware for zero-connectivity&nbsp;classrooms.
             </p>
           </div>
 
@@ -74,7 +74,7 @@ export default function Footer() {
             </p>
 
             <div className="border-l-2 border-primary/60 pl-3.5 py-1 space-y-1 max-w-[40ch]">
-              <div className="flex items-center gap-1.5 text-xs font-bold text-primary font-heading">
+              <div className="flex items-center gap-1.5 text-xs font-bold text-[#0F6B91] dark:text-[#88A9B6] font-heading">
                 <HeartFilledIcon className="w-3.5 h-3.5 text-[var(--pomelli-crimson)]" />
                 <span>Student Welfare Commitment</span>
               </div>
@@ -174,7 +174,7 @@ export default function Footer() {
                 </a>
               </li>
               <li>
-                <span className="text-primary font-semibold block text-xs">
+                <span className="text-[#0F6B91] dark:text-[#88A9B6] font-semibold block text-xs">
                   NCERT · CBSE · State Boards
                 </span>
               </li>
@@ -190,7 +190,7 @@ export default function Footer() {
               href="https://github.com/Reyansh-Niranjan"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-foreground font-semibold hover:text-primary transition-colors underline"
+              className="text-foreground font-semibold hover:text-[#0F6B91] transition-colors underline"
             >
               Reyansh Niranjan
             </a>.
@@ -201,7 +201,7 @@ export default function Footer() {
               <HeartFilledIcon className="w-3 h-3" />
               100% Ad-Free Public Welfare
             </span>
-            <span className="text-muted-foreground/60">•</span>
+            <span className="text-muted-foreground select-none">•</span>
             <span>Open Access Education</span>
           </div>
         </div>

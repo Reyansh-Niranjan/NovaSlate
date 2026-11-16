@@ -29,6 +29,7 @@ import {
   RenderQueue,
   type ReadingTheme,
 } from "../lib/readingEngine";
+import { getMaxCanvasDpr, cleanCanvasMemory } from "../lib/performanceOptimizer";
 import {
   resolveBookMatch,
   isBoardClass,
@@ -151,6 +152,7 @@ export const PdfReader: React.FC<PdfReaderProps> = ({
     return () => {
       isMounted = false;
       loadingTask.destroy();
+      cleanCanvasMemory(canvasRef.current);
     };
   }, [isOpen, pdfUrl]);
 
@@ -165,21 +167,24 @@ export const PdfReader: React.FC<PdfReaderProps> = ({
     return () => window.removeEventListener("resize", handleResize);
   }, [handleFitToWidth]);
 
-  // Render Page onto Canvas
+  // Render Page onto Canvas with deterministic memory cleanup
   const renderPage = useCallback(
     async (pageNum: number) => {
       if (!pdfDoc || !canvasRef.current) return;
 
+      let page: any = null;
       try {
         renderQueueRef.current.cancelActive();
 
-        const page = await pdfDoc.getPage(pageNum);
+        page = await pdfDoc.getPage(pageNum);
         const canvas = canvasRef.current;
         const ctx = canvas.getContext("2d");
         if (!ctx) return;
 
         const viewport = page.getViewport({ scale, rotation });
-        const outputScale = window.devicePixelRatio || 1;
+        const maxDpr = getMaxCanvasDpr();
+        const isMobile = window.innerWidth < 768;
+        const outputScale = isMobile ? 1.0 : Math.min(window.devicePixelRatio || 1, maxDpr);
 
         canvas.width = Math.floor(viewport.width * outputScale);
         canvas.height = Math.floor(viewport.height * outputScale);
@@ -202,6 +207,8 @@ export const PdfReader: React.FC<PdfReaderProps> = ({
         if (!renderQueueRef.current.isCancelledError(err)) {
           console.error("PDF render error:", err);
         }
+      } finally {
+        page?.cleanup();
       }
     },
     [pdfDoc, scale, rotation]

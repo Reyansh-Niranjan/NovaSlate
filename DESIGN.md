@@ -1,143 +1,112 @@
 ---
 name: NovaSlate
-description: Utilitarian Minimalist Curriculum Platform with High-Craft GSAP Motion
+description: "Utilitarian Minimalist Editorial Platform with High-Craft Tactile Physics"
 colors:
   primary: "#1883B1"
   secondary: "#88A9B6"
   surface: "#DEE4E6"
   canvasLight: "#F5F8F9"
   canvasWarm: "#F1F1F1"
+  canvasMist: "#FAFAFA"
   canvasDark: "#0E1B22"
   obsidian: "#0B1120"
   white: "#FFFFFF"
-  black: "#000000"
-  charcoal: "#1B313C"
+  black: "#2B2B2B"
+  charcoal: "#0E1B22"
   slateDark: "#55717D"
   slateLight: "#C4D2D7"
   gold: "#E4B34C"
   crimson: "#D2475F"
   emerald: "#10B981"
-  windowClose: "#FC685D"
-  windowMinimize: "#FCBA40"
-  windowZoom: "#33C748"
   borderSubtle: "#DEDEDE"
-  graphite: "#2b2b2b"
-  sky: "#0284c7"
-  ceruleanLight: "#2197c9"
-  overlayDark: "#141414"
+  borderHairline: "rgba(14, 27, 34, 0.16)"
+  borderDark: "rgba(255, 255, 255, 0.12)"
+  amberBg: "#FCF6E9"
+  amberText: "#99680F"
+  overlayDark: "rgba(20, 20, 20, 0.45)"
 typography:
-  displayLg:
+  display:
     fontFamily: "Work Sans"
     fontSize: "clamp(2.5rem, 5vw, 4rem)"
     fontWeight: 700
-    lineHeight: 1.08
-    letterSpacing: "-0.035em"
-  display:
-    fontFamily: "Work Sans"
-    fontSize: "clamp(2.25rem, 5vw, 3.75rem)"
-    fontWeight: 700
-    lineHeight: 1.08
+    lineHeight: 1.06
     letterSpacing: "-0.035em"
   displaySerif:
     fontFamily: "Newsreader"
-    fontSize: "clamp(2rem, 4.5vw, 3.5rem)"
+    fontSize: "clamp(2.25rem, 4.5vw, 3.75rem)"
     fontWeight: 400
-    lineHeight: 1.15
+    lineHeight: 1.12
     letterSpacing: "-0.01em"
   headline:
     fontFamily: "Work Sans"
     fontSize: "clamp(1.5rem, 3vw, 2.25rem)"
     fontWeight: 700
-    lineHeight: 1.2
-    letterSpacing: "-0.03em"
+    lineHeight: 1.15
+    letterSpacing: "-0.025em"
   headingLg:
     fontFamily: "Work Sans"
     fontSize: "1.5rem"
     fontWeight: 700
-    lineHeight: 1.25
-    letterSpacing: "-0.025em"
+    lineHeight: 1.2
+    letterSpacing: "-0.02em"
   headingMd:
     fontFamily: "Work Sans"
     fontSize: "1.25rem"
     fontWeight: 600
-    lineHeight: 1.3
-    letterSpacing: "-0.02em"
+    lineHeight: 1.25
+    letterSpacing: "-0.015em"
   headingSm:
     fontFamily: "Work Sans"
     fontSize: "1.125rem"
     fontWeight: 600
-    lineHeight: 1.35
-    letterSpacing: "-0.015em"
+    lineHeight: 1.3
+    letterSpacing: "-0.01em"
   bodyLg:
     fontFamily: "Lexend"
     fontSize: "1rem"
     fontWeight: 400
-    lineHeight: 1.6
-    letterSpacing: "-0.012em"
-  bodyMd:
-    fontFamily: "Lexend"
-    fontSize: "0.9375rem"
-    fontWeight: 400
-    lineHeight: 1.6
-    letterSpacing: "-0.012em"
+    lineHeight: 1.55
+    letterSpacing: "-0.01em"
   body:
     fontFamily: "Lexend"
     fontSize: "0.875rem"
     fontWeight: 400
-    lineHeight: 1.6
-    letterSpacing: "-0.012em"
-  bodyXs:
+    lineHeight: 1.55
+    letterSpacing: "-0.01em"
+  bodySm:
     fontFamily: "Lexend"
     fontSize: "0.8125rem"
     fontWeight: 400
     lineHeight: 1.5
-    letterSpacing: "-0.01em"
+    letterSpacing: "0em"
   mono:
-    fontFamily: "JetBrains Mono"
+    fontFamily: "Supply Mono, JetBrains Mono"
     fontSize: "0.75rem"
     fontWeight: 500
     lineHeight: 1.4
-    letterSpacing: "0em"
-  caption:
-    fontFamily: "Lexend"
+    letterSpacing: "0.02em"
+  monoSm:
+    fontFamily: "Supply Mono, JetBrains Mono"
     fontSize: "11px"
     fontWeight: 500
-    lineHeight: 1.4
-    letterSpacing: "0.02em"
-  captionSm:
-    fontFamily: "Lexend"
-    fontSize: "0.6875rem"
-    fontWeight: 500
-    lineHeight: 1.4
-    letterSpacing: "0.02em"
-  micro:
-    fontFamily: "JetBrains Mono"
+    lineHeight: 1.35
+    letterSpacing: "0.03em"
+  monoMicro:
+    fontFamily: "Supply Mono, JetBrains Mono"
     fontSize: "10px"
-    fontWeight: 500
-    lineHeight: 1.3
-    letterSpacing: "0.04em"
-  nano:
-    fontFamily: "JetBrains Mono"
-    fontSize: "9px"
     fontWeight: 500
     lineHeight: 1.3
     letterSpacing: "0.04em"
 rounded:
   hairline: "2px"
   sm: "4px"
-  md: "6px"
-  lg: "8px"
-  xl: "12px"
-  xlRem: "0.75rem"
-  xxl: "16px"
-  xxlRem: "1rem"
-  modal: "24px"
-  modalRem: "1.5rem"
-  cardMobile: "1.25rem"
-  badge: "5px"
-  tag: ".3333rem"
-  full: "9999px"
-  curvature: "G2" # Continuous curvature / squircle (corner-smoothing: 60%)
+  md: "8px"
+  lg: "12px"
+  xl: "16px"
+  card: "1.5rem"
+  cardMobile: "1rem"
+  pill: "9999px"
+  curvature: "G2"
 spacing:
   xs: "4px"
   sm: "8px"
@@ -147,36 +116,31 @@ spacing:
   "2xl": "48px"
   "3xl": "64px"
 components:
-  button-gold-standard:
-    name: "Gold Standard NovaSlate Button"
-    shape: "Pill / Superellipse (rounded-full 9999px)"
-    typography: "Work Sans 600, -0.01em tracking"
-    primary:
-      background: "#0E1B22"
-      color: "#F5F8F9"
-      hoverBackground: "#F5F8F9"
-      hoverColor: "#0E1B22"
-    accent:
-      background: "{colors.primary}"
-      color: "#FFFFFF"
-      hoverBackground: "#FFFFFF"
-      hoverColor: "{colors.primary}"
-    secondary:
-      background: "transparent"
-      color: "#0E1B22"
-      borderColor: "rgba(14, 27, 34, 0.16)"
-      hoverBackground: "#0E1B22"
-      hoverColor: "#F5F8F9"
-    sizes:
-      lg: { height: "44px", padding: "0 28px", fontSize: "0.9375rem" }
-      md: { height: "36px", padding: "0 20px", fontSize: "0.8125rem" } # Canonical Get Started
-      sm: { height: "32px", padding: "0 16px", fontSize: "0.75rem" }
-      xs: { height: "26px", padding: "0 12px", fontSize: "0.6875rem" }
-      icon: { size: "36px", radius: "9999px" }
-  bento-card:
-    backgroundColor: "{colors.surface}"
-    textColor: "{colors.primary}"
-    rounded: "{rounded.md}"
+  button-primary:
+    backgroundColor: "{colors.charcoal}"
+    textColor: "{colors.canvasLight}"
+    rounded: "{rounded.pill}"
+    padding: "0 20px"
+    height: "36px"
+  button-primary-hover:
+    backgroundColor: "{colors.canvasMist}"
+    textColor: "{colors.charcoal}"
+  button-accent:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.white}"
+    rounded: "{rounded.pill}"
+    padding: "0 20px"
+    height: "36px"
+  button-secondary:
+    backgroundColor: "transparent"
+    textColor: "{colors.charcoal}"
+    rounded: "{rounded.pill}"
+    padding: "0 18px"
+    height: "36px"
+  card-bento:
+    backgroundColor: "{colors.white}"
+    textColor: "{colors.black}"
+    rounded: "{rounded.card}"
     padding: "24px 28px"
 ---
 
@@ -186,166 +150,197 @@ components:
 
 **Creative North Star: "The Editorial Hardware Laboratory"**
 
-NovaSlate embodies the disciplined restraint of precision scientific instrumentation combined with the typography of an elite architectural journal. The interface prioritizes scannability, dense tabular taxonomy, high-contrast monochrome surfaces, and 60fps compositor physics over generic SaaS gradient mush and decorative filler.
+NovaSlate unifies the disciplined restraint of precision scientific instrumentation with the refined typography of an architectural journal. Across the Landing page, the Authentication flows (Sign In & Sign Up), and the In-App Dashboard, the interface shares a single coherent visual world:
 
-Every component feels machined and tactile: hairline 1px borders, subtle millimeter dot-matrix grids, Faux-OS window chrome, and spot pastels reserved strictly for telemetry and semantic status. Motion is purposeful, fluid, and non-blocking, orchestrated through GSAP timelines, ScrollTrigger batch reveals, and quickTo 3D cursor physics.
+1. **Warm Canvas Foundation:** The application breathes on warm, tactile tones (`#F1F1F1` and `#FAFAFA`) rather than cold digital grays. Elevated content rests in clean white containers (`#FFFFFF`) framed by crisp 1px hairline borders (`#DEDEDE` / `rgba(14, 27, 34, 0.16)`).
+2. **Subtle Bayer Fluid Dither Matrix (`PatternCanvas`):** Atmospheric depth is rendered using a mathematical 4×4 Bayer matrix stipple shader (WebGPU Tier 1, WebGL Tier 2, Canvas 2D fallback). It serves as an organic ambient texture across hero headers, modal containers, and architectural borders—never as loud decorative noise.
+3. **Typography Triad:** 
+   - **Headings:** Work Sans (`var(--font-family-heading)`) with tight tracking (`-0.025em` to `-0.035em`) and compact leading (`1.06` to `1.15`).
+   - **Literary Accents:** Newsreader italic (`var(--font-family-serif)`), deployed with restraint on key poetic phrases (*"personal shelf"*, *"Good evening"*).
+   - **Body:** Lexend / Neue Montreal (`var(--font-family-text)`), providing supreme legibility across curriculum textbooks, chapter descriptions, and study notes.
+   - **Telemetry:** Supply Mono / JetBrains Mono (`var(--font-family-mono)`), uppercase with tracking (`0.02em` to `0.05em`) for dates, badges, streaks, file sizes, and hardware metrics.
+4. **The Gold Standard Button System (`.btn-main`):** Every interactive button shares a pill superellipse geometry (`border-radius: 9999px`), a dual-layer kinetic text roll, an elliptical lens clip-path bloom, and an active tactile scale press (`transform: scale(0.975)` over `0.08s`).
+5. **Sliding Pill Navigation & Modal Surfaces:** Asymmetric bento grids, sliding pill segment switches, and GSAP timeline-driven clip-path reveals (`inset(...) round 1.5rem`).
+6. **Sole Architect & Creator:** Created and engineered exclusively by **Reyansh Niranjan**.
 
-**Key Characteristics:**
-- 5-color palette: Cerulean (#1883B1), Slate (#88A9B6), Mist (#DEE4E6), Amber (#E4B34C), and Crimson (#D2475F).
-- Dual typographic pairing: crisp Work Sans headings with Lexend reading body, accented by Newsreader italic.
-- Monospace telemetry bands for high-density curriculum stats and hardware specs.
-- Zero AI-slop: banned purple/teal gradients, neon glow blobs, and heavy blurred drop shadows.
-- Micro-interactions powered by GSAP with 60fps GPU acceleration.
+---
 
 ## Colors
 
-The design system is strictly anchored on a 5-color palette:
+NovaSlate operates on a restrained, high-contrast palette where color serves function and telemetry:
 
-- **Primary (`#1883B1`)**: Deep Cerulean Ocean — primary brand typography, action buttons, active tabs, and focus rings.
-- **Secondary (`#88A9B6`)**: Slate Glaze — secondary labels, muted controls, and subheadings.
-- **Surface (`#DEE4E6`)**: Clean Mist — hairline borders, card frames, structural dividing lines, and light fills.
-- **Warm (`#E4B34C`)**: Amber Honey — Atlas ESP32 hardware highlights, battery telemetry, and offline tags.
-- **Impact (`#D2475F`)**: Welfare Crimson — student-first pledge highlights, destructive alerts, and watermark flags.
+### 1. Canvas & Structural Tones
+- **Warm Canvas (`#F1F1F1` / `--color-white-darker`):** The primary warm viewport background.
+- **Mist Canvas (`#FAFAFA` / `--color-white-dark`):** Secondary container surface and modal backplate.
+- **Card White (`#FFFFFF` / `--color-white`):** Elevated interactive cards, form columns, and reader surfaces.
+- **Deep Obsidian (`#0E1B22` / `--color-black`):** Primary text headlines, dark buttons, and dark mode base.
+- **Dark Slate Glaze (`#88A9B6` / `--color-secondary`):** Muted subheadings, secondary borders, and secondary buttons.
+- **Neutral Mist Border (`#DEDEDE` / `--color-gray-lighter` / `rgba(14, 27, 34, 0.16)`): Consistent 1px boundary lines.
+
+### 2. Accent & Semantic Accents (≤5% Surface Area)
+- **Primary Cerulean (`#1883B1` / `--color-primary`):** Brand ocean blue for active tabs, selected states, and primary accent buttons.
+- **Warm Amber (`#E4B34C` / Text: `#99680F`, Bg: `#FCF6E9`):** Daily study streak flames, battery telemetry, and offline tags.
+- **Impact Crimson (`#D2475F` / Red: `#DC2626`):** Destructive actions, alerts, error pills, and exam countdowns.
+- **Live Emerald (`#10B981`):** Active status pulses, sync confirmations, and verified badges.
 
 ### Named Rules
-**The Rarity Rule.** Color accents occupy ≤5% of screen real estate. The clean canvas provides clarity; color exists exclusively for functional meaning.  
-**The No-Gradient Rule.** Gradients across card surfaces, backgrounds, or text fills are prohibited. Depth is established through 1px border contrast, architectural dot grids, and Faux-OS window layering.
+- **The Rarity Rule:** Saturated color accents occupy ≤5% of any viewport. The serene warm canvas provides reading clarity; color exists exclusively for functional state.
+- **The No-AI-Gradient Rule:** Prohibit purple/teal glow blobs, neon gradient meshes, and blurred background spheres. Depth is established through 1px hairline border contrast, tactile Bayer stipple matrices, and crisp window layering.
+
+---
 
 ## Typography
 
-**Display Font:** Work Sans (with -apple-system, BlinkMacSystemFont fallback)  
-**Editorial Serif Accent:** Newsreader (with Georgia fallback)  
-**Body Font:** Lexend (with -apple-system, BlinkMacSystemFont fallback)  
-**Telemetry / Code Font:** JetBrains Mono (with monospace fallback)
+### Font Stack
+- **Headings & Primary Actions:** `Work Sans`, `-apple-system`, `BlinkMacSystemFont`, `sans-serif`
+- **Editorial Italic Accent:** `Newsreader`, `Georgia`, `serif`
+- **Reading Body & Longform:** `Lexend`, `Neue Montreal`, `sans-serif`
+- **Telemetry & Technical Data:** `Supply Mono`, `JetBrains Mono`, `ui-monospace`, `monospace`
 
-**Character:** Technical and restrained, emphasizing clear editorial typography. The juxtaposition of modern geometric grotesque with classical italic serif creates an immediate visual distinction between utilitarian data and human craftsmanship.
+### Hierarchy & Application
+- **Hero Title / Display:** `Work Sans` 700, `clamp(2.25rem, 5vw, 3.75rem)`, line-height `1.06`, letter-spacing `-0.035em`.
+- **Editorial Empathy:** `Newsreader` 400 italic, `clamp(2rem, 4.5vw, 3.5rem)`, paired seamlessly within display lines.
+- **Section Heading:** `Work Sans` 700, `clamp(1.5rem, 3vw, 2.25rem)`, line-height `1.15`, letter-spacing `-0.025em`.
+- **Card Title:** `Work Sans` 600, `1.125rem` – `1.25rem`, line-height `1.25`, letter-spacing `-0.015em`.
+- **Body Text:** `Lexend` 300 / 400, `0.875rem` – `1rem`, line-height `1.55`, letter-spacing `-0.01em`. Max line length: `60ch`.
+- **Monospace Telemetry:** `Supply Mono` / `JetBrains Mono` 500, `10px` – `12px`, uppercase, tracking `0.02em` – `0.04em`. Used for stats, dates, streaks, badges, and tabs.
 
-### Hierarchy
-- **Display** (700, `clamp(2.25rem, 5vw, 3.75rem)`, 1.08): Hero titles with tight tracking (`-0.035em`).
-- **Editorial Serif Accent** (400 italic, `clamp(2rem, 4.5vw, 3.5rem)`, 1.15): Distinctive italic emphasis phrases within hero headlines.
-- **Headline** (700, `clamp(1.5rem, 3vw, 2.25rem)`, 1.2): Section titles with tracking (`-0.03em`).
-- **Title** (600, `1.125rem` to `1.25rem`, 1.3): Card headings and bento cell labels.
-- **Body** (400, `0.875rem`, 1.6): Feature descriptions and body paragraphs (max line length: 55ch).
-- **Label / Monospace** (500, `0.75rem`, 1.4): Metadata telemetry, status badges, and code snippets.
+---
 
-## Layout
+## Dither & Atmospheric Texture (`PatternCanvas`)
 
-A modular 12-column asymmetric grid with unified container constraints (`max-width: 72rem / 1152px`). Spatial rhythm follows an 8px base scale (8px, 16px, 24px, 32px, 48px, 96px).
+The Bayer matrix dither texture (`PatternCanvas`) provides physical, tactile depth across all surfaces:
 
-- **Header:** Fixed 56px minimalist navigation bar with hair-thin scroll progress scrubber and blurred backdrop.
-- **Hero:** Asymmetric 7:5 split between value proposition and interactive Faux-OS curriculum indexer.
-- **Bento Grid:** Asymmetric 7:5 and 5:7 column distribution creating balanced visual tension across ingestion, OCR, vision AI, and embedded hardware.
-- **Dual Architecture Display:** 2-column split for Cloud Web Platform and Embedded ESP32 Hardware.
+1. **Landing Page:** Present in the Hero container (`.s-hero .s__fluid`), Work section, and Final CTA (`.s-final-cta .s__fluid`).
+2. **Authentication Modal (Sign In / Sign Up):** Embedded as a static-flow ambient canvas behind the form columns (`.s-modal .s__fluid`) at 35% opacity.
+3. **Dashboard (Matrix Theme Frame):** Integrated along the top architectural boundary as a 2.5px hairline dither strip and in the corner bloom with a radial fade mask.
+4. **Shader Specification:**
+   - Multi-tier rendering: WebGPU compute pipeline → WebGL fallback → 2D Canvas Bayer lookup table.
+   - Low GPU draw: runs at `devicePixelRatio`, pauses when hidden or offscreen.
+   - Dark Mode Inversion: `filter: invert(0.85) hue-rotate(180deg) brightness(0.65)` with `mix-blend-mode: screen`.
 
-## Surface Depth & Layering
+---
 
-**The Flat-By-Default Rule.** Surfaces rest entirely flat on the canvas bounded by crisp 1px borders. Heavy blurred shadows are banned. Depth is rendered via:
-1. **Faux-OS Window Chrome:** Window dots, header strips, and inset backgrounds.
-2. **Subtle Horizon Glow:** Ultra-diffuse 2% opacity ambient radial horizon light (`.ambient-glow-top`).
-3. **Interactive 3D Tilt:** Real-time compositor rotation (`rotationX`, `rotationY` via `gsap.quickTo`) tracking cursor coordinates.
+## Layout & Spatial Geometry
 
-## Shapes
+- **Grid System:** 12-column modular grid with responsive padding (`24px` mobile, `32px` tablet, `48px` desktop) constrained to `max-width: 80rem (1280px)`.
+- **Rhythm:** Multiples of 8px (4px, 8px, 16px, 24px, 32px, 48px, 64px).
+- **Asymmetric Bento Composition:** Asymmetric card pairings (e.g. 7:5, 8:4, or 4-cell metric bands) create visual balance and hierarchy without feeling generic or templated.
+- **Z-Index Layering:**
+  - Base Canvas: `z-0`
+  - Atmospheric Dither: `z-1`
+  - Content Cards & Bento Surfaces: `z-10`
+  - Fixed Header / Sticky Controls: `z-20`
+  - Modals & Reader Overlays: `z-100`
 
-**The G2 Continuous Curvature Rule.** All rounded corners strictly enforce **G2 continuous curvature** (superellipse / squircle with smooth curvature acceleration) rather than standard G1 circular fillets. The transition from straight edge to curve accelerates smoothly with zero abrupt curvature step-jump, eliminating perceptible corner seams and creating organic, machined hardware-grade surfaces.
+---
 
-- **Curvature Continuity:** G2 continuous curvature (`corner-shape: squircle`, `-webkit-corner-smoothing: 0.6`).
-- **Corner Scale:**
-  - **Cards & Bento Cells:** 8px to 12px (`rounded-lg` / `rounded-xl`, G2 squircle).
-  - **Buttons & Interactive CTAs:** Full Pill (`rounded-full` 9999px) with G2 curvature.
-  - **Micro-Pills & Badges:** 4px (`rounded-sm`, G2 continuous curve).
-  - **Full Pills:** 9999px (`rounded-full`).
-- **Borders:** Consistent `1px solid var(--border)` tracing the G2 perimeter contour.
+## Shapes & Radii
+
+**The G2 Continuous Curvature Rule:** All rounded corners use G2 continuous curvature (squircle corner smoothing) to produce smooth transitions with zero sharp edge-to-curve seams.
+
+- **Primary Bento Cards & Elevated Boxes (`.u-white-box`):** `1.5rem` (`24px`) on desktop, `1rem` (`16px`) on mobile.
+- **Inner Metric Tiles & Form Fields:** `1rem` (`16px`) to `0.75rem` (`12px`).
+- **Interactive Buttons & Pill Tabs:** Full Pill (`border-radius: 9999px`).
+- **Telemetry Chips & Micro-Badges:** Full Pill (`rounded-full`) or `6px` (`rounded-md`).
+- **Borders:** Consistent `1px solid var(--color-gray-lighter, #dedede)` or `rgba(14, 27, 34, 0.16)`.
+
+---
 
 ## Components
 
-### The Gold Standard Button System (Canonical "Get Started" Specification)
+### 1. The Gold Standard Button System (`.btn-main`)
+The canonical button architecture across the entire platform.
 
-The signature **Get Started** button on the landing page header defines the gold standard for all interactive buttons throughout the NovaSlate application ecosystem. It combines Swiss precision typography, pill superellipse curvature, and a dual-layer kinetic clip-path animation.
-
-#### 1. Architectural Anatomy & DOM Contract
-Every button consists of a three-tier nested structure:
+#### DOM Contract
 ```html
 <button class="btn-main btn-main--primary btn-main--black btn-main--md">
   <span class="btn-main__outer">
     <span class="btn-main__inner">
-      <span class="btn-main__text">Get Started</span>
+      <span class="btn-main__text">Browse Catalog</span>
     </span>
     <span class="btn-main__hover" aria-hidden="true">
-      <span class="btn-main__text" data-text="Get Started"></span>
+      <span class="btn-main__text" data-text="Browse Catalog"></span>
     </span>
   </span>
 </button>
 ```
-- **`.btn-main`**: Baseline container establishing `inline-flex`, cursor pointer, reset styles, and active press scale.
-- **`.btn-main__outer`**: Precision shell with `border-radius: 9999px`, `overflow: hidden`, and 1px hairline boundary on `:after`.
-- **`.btn-main__inner`**: Primary visible resting layer containing the default label.
-- **`.btn-main__hover`**: Incoming bloom layer with `clip-path: ellipse(...)` and inverted colorway, paired with `data-text` for kinetic text rolling.
 
-#### 2. Typography Standard
-- **Font Family**: `var(--font-family-heading, 'Work Sans', sans-serif)`
-- **Font Weight**: `600` (Semi-bold)
-- **Letter Spacing**: `-0.01em` (precision optical tracking)
-- **Text Transform**: Natural casing (e.g. "Get Started", "Open Digital Library") — avoids aggressive all-caps mono.
-- **Line Height**: `1` (centered vertically with `display: inline-flex; align-items: center`).
+#### Sizing & Variants
+- **Large (`btn-main--lg`):** `height: 48px`, `padding: 0 32px`, `font-size: 0.9375rem`.
+- **Medium (`btn-main--md`):** `height: 40px`, `padding: 0 20px`, `font-size: 0.8125rem` (Standard CTA).
+- **Small (`btn-main--sm`):** `height: 32px`, `padding: 0 14px`, `font-size: 0.75rem` (In-table & tool actions).
+- **Icon (`btn-main--icon`):** `width: 36px`, `height: 36px`, `border-radius: 9999px`.
+- **Colorways:**
+  - `btn-main--black`: Solid `#0E1B22` fill, `#F5F8F9` text. Hover blooms to clean white surface with `#0E1B22` text.
+  - `btn-main--accent`: Solid `#1883B1` fill, `#FFFFFF` text. Hover blooms to white surface with `#1883B1` text.
+  - `btn-main--secondary`: Transparent fill, 1px border `rgba(14, 27, 34, 0.16)`. Hover blooms to `#0E1B22` with `#F5F8F9` text.
 
-#### 3. Sizing Scale
-- **Large (`btn-main--lg`)**: `height: 44px`, `padding: 0 28px`, `font-size: 0.9375rem` (Hero / Primary Page Action)
-- **Medium (`btn-main--md`)**: `height: 36px`, `padding: 0 20px`, `font-size: 0.8125rem` (Canonical Get Started CTA)
-- **Small (`btn-main--sm`)**: `height: 32px`, `padding: 0 16px`, `font-size: 0.75rem` (Secondary cards / in-app controls)
-- **Extra Small (`btn-main--xs`)**: `height: 26px`, `padding: 0 12px`, `font-size: 0.6875rem` (Compact telemetry / table actions)
-- **Icon (`btn-main--icon`)**: `width: 36px`, `height: 36px`, `border-radius: 9999px`
+#### Physics & Kinetic Feedback
+- **Tactile Active Press:** `:active { transform: scale(0.975); transition: transform 0.08s cubic-bezier(0.25, 1, 0.5, 1); }`.
+- **Elliptical Lens Bloom:** Hover blooms upward via `clip-path: ellipse(100% 70% at 50% 50%)` over `0.8s cubic-bezier(0.86, 0, 0.07, 1)`.
+- **Dual-Text Roll:** Resting text rolls up `-0.75em`; hover text translates into center with `0.35s` delay.
+- **Accessibility:** Disabled during `@media (prefers-reduced-motion: reduce)` with clean 150ms opacity fades.
 
-#### 4. Colorways & Roles
-- **Primary Black (`btn-main--primary btn-main--black`)**: Deep charcoal `#0E1B22` fill, white `#F5F8F9` text. Hover blooms into clean white surface with `#0E1B22` text.
-- **Primary Cerulean (`btn-main--primary btn-main--accent`)**: Ocean Cerulean `#1883B1` fill, white text. Hover blooms into pure white surface with `#1883B1` text.
-- **Secondary Outline (`btn-main--secondary btn-main--black`)**: Transparent fill, 1px border `rgba(14, 27, 34, 0.16)`. Hover blooms into solid `#0E1B22` with `#F5F8F9` text.
-- **Secondary White (`btn-main--secondary btn-main--white`)**: Transparent fill, 1px border `rgba(255, 255, 255, 0.3)`. Hover blooms into solid white with `#0E1B22` text.
+---
 
-#### 5. Animation & Motion Engineering
-- **Active Press State (Instant Feedback):**
-  `:active { transform: scale(0.975); transition: transform 0.08s cubic-bezier(0.25, 1, 0.5, 1); }`
-  Gives instant sub-100ms haptic feedback confirming user touch or mouse click.
-- **Elliptical Lens Clip-Path Bloom:**
-  - Resting: `clip-path: ellipse(80% 50% at 50% 152%);` (tucked beneath the bottom pill rim)
-  - Hover: `clip-path: ellipse(100% 70% at 50% 50%); transition: clip-path 0.8s cubic-bezier(0.86, 0, 0.07, 1);`
-  Simulates an optical lens blooming upward across the surface.
-- **Kinetic Dual-Text Roll:**
-  - Resting text rolls upward on hover: `transform: translate3d(0, -0.75em, 0); transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);`
-  - Hover text translates upward into center: `transform: translateZ(0); transition: transform 0.8s cubic-bezier(0.19, 1, 0.22, 1) 0.35s;`
-- **Dual Mask Text Inset (`data-text`):**
-  `:before` clips out via `inset(0 0 100%)` and `:after` clips in via `inset(0 0 0)` over `0.6s cubic-bezier(0.19, 1, 0.22, 1) 0.35s`.
-- **Accessibility & Touch Protection:**
-  - Gated under `@media (hover: hover) and (pointer: fine)` so mobile tap highlights never get stuck.
-  - Gated under `@media (prefers-reduced-motion: reduce)` with clean 200ms opacity fades replacing transform motion.
+### 2. Sliding Pill Segmented Tabs
+Used in the LoginModal mode switcher and Dashboard navigation tabs:
+- **Container:** Full pill (`rounded-full`), warm canvas background (`var(--color-white-darker)`), 1px border (`var(--color-gray-lighter)`).
+- **Sliding Indicator:** Pure white (`#FFFFFF`) pill with 1px border and subtle shadow, animated smoothly via `transform: translateX(...)` with `transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1)`.
+- **Tab Buttons:** Monospace uppercase tracking `0.05em`, `text-xs`, active scale feedback `0.98`.
 
-### Bento Cards
-- **Corner Style:** 6px radius.
-- **Background:** `var(--card)`.
-- **Border:** `1px solid var(--border)`, brightening on hover.
-- **Padding:** 24px to 32px (`p-6 sm:p-8`).
+---
 
-### Faux-OS Windows
-- **Header:** 3 muted window dots (`width: 8px, height: 8px`), terminal path name, and live status badge.
-- **Interactive Content:** Tabbed curriculum pills, live formula display, and monospace telemetry.
+### 3. Elevated Bento Cards (`.u-white-box` / Card)
+- **Background:** Pure white (`#FFFFFF`) in light mode; obsidian `#0E1B22` in dark mode.
+- **Border:** 1px hairline border (`#DEDEDE` / `border-border`).
+- **Corner Radius:** `1.5rem` (`24px`) with G2 squircle curvature.
+- **Padding:** `24px` to `32px`.
+- **Shadow:** Whisper shadow `0 20px 45px -12px rgba(0, 0, 0, 0.06)`, never heavy drop shadows.
 
-### Telemetry Stat Cards
-- **Style:** Compact card with uppercase 10px monospace label, bold 24–30px metric value, and subtle micro-description.
+---
+
+### 4. Form Controls & Search Inputs
+- **Height:** 42px – 44px for primary inputs; 36px for compact search.
+- **Radius:** `12px` to `16px` (`rounded-xl` / `rounded-2xl`).
+- **Surface:** `var(--color-white-darker)` resting, transitioning to pure white on focus with 1px active border (`var(--color-black)` or `var(--color-primary)`).
+- **Labels:** Uppercase `Supply Mono`, `11px`, tracking `0.04em`, `var(--color-gray-dark)`.
+
+---
+
+## Motion & Animation Engineering (Emil Kowalski Philosophy)
+
+1. **Frequency Gating:**
+   - Actions triggered 100+ times/day (keyboard shortcuts, quick filters): **0ms animation**. Instant state change.
+   - Frequent actions (tab switches, search filtering): **150ms – 250ms**.
+   - Occasional actions (modal opens, page route transitions): **350ms – 600ms**.
+2. **Easing Standards:**
+   - Elements entering or appearing: **Always `ease-out`** (e.g. `cubic-bezier(0.16, 1, 0.3, 1)` or `cubic-bezier(0.23, 1, 0.32, 1)`). Never use `ease-in` on enter.
+   - Elements exiting: Fast `ease-in` or power2.in over 150ms.
+   - Interactive scaling: Swift haptic spring/curve over 80ms (`cubic-bezier(0.25, 1, 0.5, 1)`).
+3. **Compositor Efficiency:**
+   - Animate exclusively GPU-accelerated properties: `transform` (`x`, `y`, `scale`) and `opacity`.
+   - Never animate `width`, `height`, `top`, `left`, `margin`, or `padding`.
+   - Clean up `will-change` properties after timeline completion.
+
+---
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** use the Gold Standard `.btn-main` / `<Button>` pill architecture with dual-layer text rolling for all interactive buttons.
-- **Do** maintain strict 1px hair-thin borders (`#DEE4E6` / `rgba(14, 27, 34, 0.16)`) on all containers.
-- **Do** apply G2 continuous curvature (squircle corner smoothing) to all rounded containers and cards.
-- **Do** pair Work Sans with Newsreader italics for primary headline statements.
-- **Do** use `gsap.quickTo()` for cursor tracking to ensure 60fps compositor performance without layout reflow.
-- **Do** use `ScrollToPlugin` for all anchor navigation links with automatic 56px header offset compensation.
-- **Do** credit exclusively **Reyansh Niranjan** as the solo architect and creator.
+- **Do** use `.btn-main` pill buttons with the dual-layer rolling text contract for primary actions.
+- **Do** anchor surfaces to the warm canvas `#F1F1F1` / `#FAFAFA` with elevated `#FFFFFF` cards.
+- **Do** apply G2 squircle corner curvature (`1.5rem` / `24px`) to all primary cards and modals.
+- **Do** pair Work Sans headlines with Newsreader italic accents for evocative statements.
+- **Do** integrate the Bayer matrix `PatternCanvas` as an ambient atmospheric layer.
+- **Do** use sliding pill indicators for tab switching.
+- **Do** credit **Reyansh Niranjan** exclusively as the architect and creator.
 
 ### Don't:
-- **Don't** use abrupt square corners or unstyled default HTML buttons.
-- **Don't** add purple/teal radial glow blobs, blur bubbles, or generic AI-slop gradients.
-- **Don't** use emojis in technical UI elements; use crisp Lucide icons.
-- **Don't** use heavy multi-stop drop shadows.
-- **Don't** reference CPX-SE or fictional team rosters anywhere in the platform.
-- **Don't** animate `top`, `left`, `width`, or `height`; always animate `transform` (`x`, `y`, `scale`, `rotation`) and `opacity`.
+- **Don't** use generic AI-slop gradients, neon purple/teal meshes, or floating blur balls.
+- **Don't** use standard unstyled square HTML buttons or generic Tailwind blue rectangles.
+- **Don't** animate `top`, `left`, `width`, or `height`; use `transform` and `opacity`.
+- **Don't** use `ease-in` on enter transitions.
+- **Don't** use emojis in functional UI badges; use crisp Lucide icons.
+- **Don't** reference CPX-SE or fictional corporate teams anywhere.

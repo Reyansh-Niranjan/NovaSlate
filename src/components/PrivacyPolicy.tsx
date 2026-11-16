@@ -10,18 +10,18 @@ export default function PrivacyPolicy() {
             <h1 className="text-3xl sm:text-5xl font-heading font-semibold tracking-tight text-foreground">
               Privacy Policy
             </h1>
-            <p className="mt-4 text-sm sm:text-base text-muted-foreground leading-relaxed">
+            <p className="mt-4 text-sm sm:text-base text-muted-foreground leading-relaxed max-w-[65ch] text-pretty">
               This Privacy Policy explains how NovaSlate collects, uses, and protects your information when you use the
-              website and services.
+              website and&nbsp;services.
             </p>
           </div>
 
-          <div className="space-y-8 text-sm sm:text-base leading-relaxed border-t border-border/70 pt-8">
+          <div className="space-y-8 text-sm sm:text-base leading-relaxed border-t border-border/70 pt-8 max-w-[65ch]">
             <div className="space-y-3">
               <h2 className="text-lg sm:text-xl font-heading font-semibold text-foreground">
                 1. Information We Collect
               </h2>
-              <ul className="space-y-2 text-muted-foreground list-disc pl-5">
+              <ul className="space-y-2 text-muted-foreground list-disc pl-5 text-pretty max-w-[60ch]">
                 <li>Account data such as name, grade, email, and authentication identifiers.</li>
                 <li>Content you upload or generate (e.g., documents, notes, and project materials).</li>
                 <li>Usage signals like page views, feature usage, and error logs for product improvement.</li>
@@ -32,7 +32,7 @@ export default function PrivacyPolicy() {
               <h2 className="text-lg sm:text-xl font-heading font-semibold text-foreground">
                 2. How We Use Information
               </h2>
-              <ul className="space-y-2 text-muted-foreground list-disc pl-5">
+              <ul className="space-y-2 text-muted-foreground list-disc pl-5 text-pretty max-w-[60ch]">
                 <li>Provide, personalize, and maintain the NovaSlate experience.</li>
                 <li>Secure your account and prevent abuse or unauthorized access.</li>
                 <li>Improve reliability, analytics, and feature performance.</li>
@@ -43,7 +43,7 @@ export default function PrivacyPolicy() {
               <h2 className="text-lg sm:text-xl font-heading font-semibold text-foreground">
                 3. Third-Party Services
               </h2>
-              <p className="text-muted-foreground">
+              <p className="text-muted-foreground text-pretty max-w-[60ch]">
                 We use Supabase for authentication, storage, and database services. Google OAuth may be used for single sign
                 on. These providers process data according to their own privacy policies.
               </p>
@@ -53,9 +53,9 @@ export default function PrivacyPolicy() {
               <h2 className="text-lg sm:text-xl font-heading font-semibold text-foreground">
                 4. Data Security
               </h2>
-              <p className="text-muted-foreground">
+              <p className="text-muted-foreground text-pretty max-w-[60ch]">
                 We apply reasonable safeguards to protect your information. No method of transmission or storage is 100%
-                secure, so we cannot guarantee absolute security.
+                secure, so we cannot guarantee absolute&nbsp;security.
               </p>
             </div>
           </div>

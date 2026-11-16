@@ -94,13 +94,13 @@ export default function Header() {
           <img
             src="/novaslate_icon.png"
             alt="NovaSlate"
-            className="w-8 h-8 object-contain transform group-hover:scale-105 transition-transform duration-200"
+            className="w-8 h-8 object-contain"
           />
           <div className="flex items-center gap-2">
             <span className="font-heading font-semibold text-lg tracking-tight text-foreground">
               NovaSlate
             </span>
-            <span className="inline-flex items-center text-[10px] font-semibold font-mono px-2.5 py-0.5 rounded-full bg-secondary text-foreground border border-border/80 tracking-wide">
+            <span className="inline-flex items-center text-[11px] font-semibold font-mono px-2.5 py-0.5 rounded-full bg-secondary text-foreground border border-border/80 tracking-wide">
               Open K–12
             </span>
           </div>
