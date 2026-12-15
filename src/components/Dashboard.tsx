@@ -25,6 +25,7 @@ import {
   GraduationCap,
 } from "lucide-react";
 import { supabase } from "../lib/supabaseClient";
+import { getDailyStreak } from "../lib/activityStreak";
 import ThemeToggle from "./ThemeToggle";
 import { PdfReader } from "./PdfReader";
 import { NestedLibrary, getInternetArchiveUrl, SAMPLE_NCERT_CATALOG, IA_BUCKET } from "./NestedLibrary";
@@ -106,13 +107,6 @@ function toDate(value: string | null) {
   return Number.isNaN(date.getTime()) ? null : date;
 }
 
-function toDateKey(date: Date) {
-  const year = date.getFullYear();
-  const month = String(date.getMonth() + 1).padStart(2, "0");
-  const day = String(date.getDate()).padStart(2, "0");
-  return `${year}-${month}-${day}`;
-}
-
 function getWeekCounts(items: StorageItem[]) {
   const counts = [0, 0, 0, 0, 0];
   const now = new Date();
@@ -126,37 +120,6 @@ function getWeekCounts(items: StorageItem[]) {
   }
 
   return counts;
-}
-
-function getDailyStreak(items: StorageItem[]) {
-  const activityDays = new Set(
-    items
-      .map((item) => toDate(item.createdAt ?? item.updatedAt))
-      .filter((date): date is Date => Boolean(date))
-      .map((date) => toDateKey(date))
-  );
-
-  let streak = 0;
-  const cursor = new Date();
-
-  for (let i = 0; i < 365; i += 1) {
-    if (!activityDays.has(toDateKey(cursor))) {
-      // Allow today to not break streak if yesterday was active
-      if (i === 0) {
-        cursor.setDate(cursor.getDate() - 1);
-        if (activityDays.has(toDateKey(cursor))) {
-          streak += 1;
-          cursor.setDate(cursor.getDate() - 1);
-          continue;
-        }
-      }
-      break;
-    }
-    streak += 1;
-    cursor.setDate(cursor.getDate() - 1);
-  }
-
-  return Math.max(1, streak); // Default minimum 1-day starter streak
 }
 
 function getLatestItem(items: StorageItem[]) {
