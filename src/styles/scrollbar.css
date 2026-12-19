@@ -81,8 +81,6 @@ html.is-scrollbar-dragging {
 }
 
 html.has-scrollbar {
-  scrollbar-width: none;
-}
-html.has-scrollbar::-webkit-scrollbar {
-  display: none;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(14, 27, 34, 0.3) transparent;
 }

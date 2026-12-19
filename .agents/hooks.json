@@ -1,0 +1,252 @@
+{
+  "r2-session-start": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "node \"D:/NovaSlate/.agents/hooks/session-start.js\"",
+        "timeout": 10
+      }
+    ]
+  },
+  "r2-pre-invocation-reanchor": {
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "node \"D:/NovaSlate/.agents/hooks/pre-invocation-reanchor.js\"",
+        "timeout": 5
+      }
+    ]
+  },
+  "r2-read-guard": {
+    "PreToolUse": [
+      {
+        "matcher": "read_file|view_file|grep_search|list_dir|find_by_name",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"D:/NovaSlate/.agents/hooks/pre-read-guard.js\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  },
+  "r2-suggest-compact": {
+    "PreToolUse": [
+      {
+        "matcher": "edit_file|write_file|write_to_file|run_command|read_file|view_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"D:/NovaSlate/.agents/hooks/suggest-compact.js\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  },
+  "r2-doc-file-warning": {
+    "PreToolUse": [
+      {
+        "matcher": "write_file|write_to_file|edit_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"D:/NovaSlate/.agents/hooks/doc-file-warning.js\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  },
+  "r2-commit-quality": {
+    "PreToolUse": [
+      {
+        "matcher": "run_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"D:/NovaSlate/.agents/hooks/pre-bash-commit-quality.js\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  },
+  "r2-git-push-reminder": {
+    "PreToolUse": [
+      {
+        "matcher": "run_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"D:/NovaSlate/.agents/hooks/pre-bash-git-push-reminder.js\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  },
+  "r2-gateguard-force": {
+    "PreToolUse": [
+      {
+        "matcher": "run_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"D:/NovaSlate/.agents/hooks/gateguard-fact-force.js\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  },
+  "r2-server-hint": {
+    "PreToolUse": [
+      {
+        "matcher": "run_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"D:/NovaSlate/.agents/hooks/pre-bash-tmux-reminder.js\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  },
+  "r2-read-cap": {
+    "PostToolUse": [
+      {
+        "matcher": "read_file|view_file|grep_search|list_dir|find_by_name",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"D:/NovaSlate/.agents/hooks/post-read-cap.js\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  },
+  "r2-post-edit-format": {
+    "PostToolUse": [
+      {
+        "matcher": "write_file|write_to_file|edit_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"D:/NovaSlate/.agents/hooks/post-edit-format.js\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  },
+  "r2-post-edit-typecheck": {
+    "PostToolUse": [
+      {
+        "matcher": "write_file|write_to_file|edit_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"D:/NovaSlate/.agents/hooks/post-edit-typecheck.js\"",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  },
+  "r2-post-edit-console-warn": {
+    "PostToolUse": [
+      {
+        "matcher": "write_file|write_to_file|edit_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"D:/NovaSlate/.agents/hooks/post-edit-console-warn.js\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  },
+  "r2-quality-gate": {
+    "PostToolUse": [
+      {
+        "matcher": "write_file|write_to_file|edit_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"D:/NovaSlate/.agents/hooks/quality-gate.js\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  },
+  "r2-pr-created": {
+    "PostToolUse": [
+      {
+        "matcher": "run_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"D:/NovaSlate/.agents/hooks/post-bash-pr-created.js\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  },
+  "r2-build-complete": {
+    "PostToolUse": [
+      {
+        "matcher": "run_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"D:/NovaSlate/.agents/hooks/post-bash-build-complete.js\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  },
+  "r2-stop-verify-gate": {
+    "Stop": [
+      {
+        "type": "command",
+        "command": "node \"D:/NovaSlate/.agents/hooks/stop-verify-gate.js\"",
+        "timeout": 30
+      }
+    ]
+  },
+  "r2-stop-console-check": {
+    "Stop": [
+      {
+        "type": "command",
+        "command": "node \"D:/NovaSlate/.agents/hooks/check-console-log.js\"",
+        "timeout": 10
+      }
+    ]
+  },
+  "r2-session-end": {
+    "Stop": [
+      {
+        "type": "command",
+        "command": "node \"D:/NovaSlate/.agents/hooks/session-end.js\"",
+        "timeout": 10
+      }
+    ]
+  },
+  "r2-desktop-notify": {
+    "Stop": [
+      {
+        "type": "command",
+        "command": "node \"D:/NovaSlate/.agents/hooks/desktop-notify.js\"",
+        "timeout": 5
+      }
+    ]
+  }
+}

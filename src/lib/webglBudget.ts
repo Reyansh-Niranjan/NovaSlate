@@ -67,7 +67,7 @@ export function acquireWebGlSlot(id: string): boolean {
     if (oldestId) {
       const evicted = activeContexts.get(oldestId);
       if (evicted) {
-        releaseWebGlSlot(oldestId, evicted.gl, evicted.canvas);
+        releaseWebGlSlot(oldestId, evicted.gl, evicted.canvas, true);
       }
     }
   }
@@ -109,13 +109,14 @@ export function registerWebGlContext(
 export function releaseWebGlSlot(
   id: string,
   gl?: WebGLRenderingContext | WebGL2RenderingContext | null,
-  canvas?: HTMLCanvasElement | null
+  canvas?: HTMLCanvasElement | null,
+  evict = false
 ): void {
   const entry = activeContexts.get(id);
   const contextToFree = gl || entry?.gl;
   const canvasToFree = canvas || entry?.canvas;
 
-  if (contextToFree) {
+  if (evict && contextToFree && !contextToFree.isContextLost()) {
     try {
       const ext = contextToFree.getExtension('WEBGL_lose_context');
       ext?.loseContext();

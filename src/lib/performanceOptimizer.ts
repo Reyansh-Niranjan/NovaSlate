@@ -11,6 +11,24 @@
  * Author: Reyansh Niranjan
  */
 
+interface NetworkConnectionInfo {
+  saveData?: boolean;
+}
+
+interface BatteryStatusManager {
+  charging: boolean;
+  level: number;
+  addEventListener: (type: 'levelchange' | 'chargingchange', listener: () => void) => void;
+}
+
+interface ExtendedNavigator extends Navigator {
+  deviceMemory?: number;
+  connection?: NetworkConnectionInfo;
+  mozConnection?: NetworkConnectionInfo;
+  webkitConnection?: NetworkConnectionInfo;
+  getBattery?: () => Promise<BatteryStatusManager>;
+}
+
 export type PerformanceTier = 'high' | 'medium' | 'low';
 export type PerformancePreference = 'auto' | 'high' | 'eco';
 
@@ -62,8 +80,11 @@ export function detectPerformanceMetrics(): PerformanceMetrics {
   }
 
   // 1. W3C Device Memory (GiB) - Chrome, Edge, Opera, Chromium Android
-  // Clamped by specification to [0.25, 0.5, 1, 2, 4, 8]
-  const deviceMemory: number = (navigator as any).deviceMemory ?? 4;
+  // Undefined in Firefox/Safari; keep numeric fallback for metrics while tracking availability.
+  const nav = navigator as ExtendedNavigator;
+  const rawDeviceMemory = nav.deviceMemory;
+  const hasDeviceMemory = typeof rawDeviceMemory === 'number';
+  const deviceMemory: number = rawDeviceMemory ?? 8;
 
   // 2. Hardware Concurrency (Logical CPU cores)
   const hardwareConcurrency: number = navigator.hardwareConcurrency ?? 4;
@@ -75,7 +96,7 @@ export function detectPerformanceMetrics(): PerformanceMetrics {
     window.innerWidth < 768;
 
   // 4. Network Information API (Data Saver / Lite Mode)
-  const connection = (navigator as any).connection || (navigator as any).mozConnection || (navigator as any).webkitConnection;
+  const connection = nav.connection || nav.mozConnection || nav.webkitConnection;
   const saveData: boolean = Boolean(connection?.saveData);
 
   // 5. CSS Media Queries (Reduced Motion / Reduced Data)
@@ -105,8 +126,8 @@ export function detectPerformanceMetrics(): PerformanceMetrics {
   const isBatterySaving = cachedMetrics ? cachedMetrics.isBatterySaving : false;
 
   // 8. Calculate Effective Performance Tier
-  let effectiveTier: PerformanceTier = 'high';
-  let reason = 'High-performance capability detected';
+  let effectiveTier: PerformanceTier;
+  let reason: string;
 
   if (userPreference === 'eco') {
     effectiveTier = 'low';
@@ -125,13 +146,13 @@ export function detectPerformanceMetrics(): PerformanceMetrics {
     } else if (isBatterySaving) {
       effectiveTier = 'low';
       reason = 'Battery level low / power saver mode active';
-    } else if (deviceMemory <= 4 || hardwareConcurrency <= 4) {
+    } else if ((hasDeviceMemory && deviceMemory <= 4) || hardwareConcurrency <= 2) {
       effectiveTier = 'low';
       reason = `Constrained hardware detected (${deviceMemory}GB RAM, ${hardwareConcurrency} CPU cores) -> Eco Mode active`;
-    } else if (isMobile && (deviceMemory <= 6 || hardwareConcurrency <= 6)) {
+    } else if (isMobile && ((hasDeviceMemory && deviceMemory <= 6) || hardwareConcurrency <= 6)) {
       effectiveTier = 'low';
       reason = `Mobile device with budget memory/CPU -> Eco Mode active`;
-    } else if (deviceMemory <= 8 || hardwareConcurrency <= 8) {
+    } else if ((hasDeviceMemory && deviceMemory <= 8) || hardwareConcurrency <= 8) {
       effectiveTier = 'medium';
       reason = `Mid-tier device (${deviceMemory}GB RAM, ${hardwareConcurrency} cores) -> Throttled shaders active`;
     } else {
@@ -198,7 +219,9 @@ export function setPerformancePreference(pref: PerformancePreference): void {
     if (typeof localStorage !== 'undefined') {
       localStorage.setItem(STORAGE_KEY, pref);
     }
-  } catch {}
+  } catch (err) {
+    console.debug('[performanceOptimizer] Failed to persist preference:', err);
+  }
 
   // Recalculate
   cachedMetrics = null;
@@ -208,7 +231,9 @@ export function setPerformancePreference(pref: PerformancePreference): void {
   listeners.forEach((fn) => {
     try {
       fn(newMetrics.effectiveTier, newMetrics);
-    } catch {}
+    } catch (err) {
+      console.warn('[performanceOptimizer] Listener error:', err);
+    }
   });
 
   // Dispatch custom DOM event for decoupled components
@@ -239,35 +264,32 @@ export function subscribePerformanceTier(
  */
 export function cleanCanvasMemory(canvas: HTMLCanvasElement | null): void {
   if (!canvas) return;
-  try {
-    canvas.width = 0;
-    canvas.height = 0;
-    const ctx = canvas.getContext('2d');
-    if (ctx) {
-      ctx.clearRect(0, 0, 0, 0);
-    }
-  } catch {}
+  canvas.width = 0;
+  canvas.height = 0;
+  const ctx = canvas.getContext('2d');
+  if (ctx) {
+    ctx.clearRect(0, 0, 0, 0);
+  }
 }
 
 /**
  * Initialize background listeners (Battery Status & Media Queries).
  */
 if (typeof window !== 'undefined') {
-  // Listen for reduced motion changes
-  try {
+  if (typeof window.matchMedia === 'function') {
     const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
     motionQuery.addEventListener?.('change', () => {
       cachedMetrics = null;
       const metrics = detectPerformanceMetrics();
       listeners.forEach((fn) => fn(metrics.effectiveTier, metrics));
     });
-  } catch {}
+  }
 
-  // Listen for Battery Status API
-  if (typeof navigator !== 'undefined' && 'getBattery' in navigator && (navigator as any).getBattery) {
-    (navigator as any)
+  const extNav = typeof navigator !== 'undefined' ? (navigator as ExtendedNavigator) : null;
+  if (extNav?.getBattery) {
+    extNav
       .getBattery()
-      .then((battery: any) => {
+      .then((battery) => {
         const updateBattery = () => {
           const isLow = !battery.charging && battery.level <= 0.2;
           if (cachedMetrics && cachedMetrics.isBatterySaving !== isLow) {
@@ -281,7 +303,9 @@ if (typeof window !== 'undefined') {
         battery.addEventListener('chargingchange', updateBattery);
         updateBattery();
       })
-      .catch(() => {});
+      .catch((err) => {
+        console.debug('[performanceOptimizer] Battery API unavailable:', err);
+      });
   }
 }
 

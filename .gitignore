@@ -50,3 +50,9 @@ scraper/data/
 screenshots/
 checkpoint.json
 failed_combinations.json
+
+.agents/skills/
+
+TASKS.md
+tasks.md
+.agents/r2-specialists/

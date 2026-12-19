@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "id": "novaslate-carl",
+  "title": "NovaSlate Pro — Apple iPad Challenger",
+  "description": "Carl Pei viral short parody: cinematic 3D macro camera sweep over NovaSlate hardware monolith in Flute",
+  "definition": {
+    "scene": {
+      "version": 3,
+      "camera": {
+        "x": 0,
+        "y": 0,
+        "z": 520,
+        "perspective": 1200,
+        "rotateX": 6,
+        "rotateY": -12,
+        "rotateZ": 0
+      },
+      "focus": {
+        "distance": 680,
+        "fStop": 22,
+        "focalLength": 50,
+        "maxBlur": 1
+      },
+      "nodes": [
+        {
+          "id": "slate-hardware",
+          "transform": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "rotateX": 0,
+            "rotateY": 0,
+            "rotateZ": 0,
+            "scale": 1.4
+          }
+        }
+      ]
+    },
+    "motion": {
+      "durationMs": 18240,
+      "speed": 0.5,
+      "tracks": [
+        {
+          "target": { "kind": "camera" },
+          "property": "z",
+          "keyframes": [
+            { "timeMs": 0, "value": 680, "easing": "cinematic" },
+            { "timeMs": 5000, "value": 560, "easing": "easeInOut" },
+            { "timeMs": 11450, "value": 440, "easing": "cinematic" },
+            { "timeMs": 14500, "value": 480, "easing": "easeInOut" },
+            { "timeMs": 18240, "value": 520, "easing": "cinematic" }
+          ]
+        },
+        {
+          "target": { "kind": "camera" },
+          "property": "rotateY",
+          "keyframes": [
+            { "timeMs": 0, "value": 16, "easing": "cinematic" },
+            { "timeMs": 5000, "value": -8, "easing": "easeInOut" },
+            { "timeMs": 11450, "value": -18, "easing": "cinematic" },
+            { "timeMs": 14500, "value": 10, "easing": "easeInOut" },
+            { "timeMs": 18240, "value": 0, "easing": "cinematic" }
+          ]
+        },
+        {
+          "target": { "kind": "surface", "id": "slate-hardware" },
+          "property": "rotateX",
+          "keyframes": [
+            { "timeMs": 0, "value": 4, "easing": "cinematic" },
+            { "timeMs": 11450, "value": -4, "easing": "cinematic" },
+            { "timeMs": 18240, "value": 0, "easing": "easeInOut" }
+          ]
+        }
+      ]
+    },
+    "width": 1080,
+    "height": 1920
+  }
+}

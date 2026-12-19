@@ -80,8 +80,9 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, ini
       }
 
       // Freeze smooth scroll & lock body
-      if (typeof window !== "undefined" && typeof (window as any).lenis?.stop === "function") {
-        (window as any).lenis.stop();
+      const win = typeof window !== "undefined" ? (window as Window & { lenis?: { stop?: () => void } }) : null;
+      if (typeof win?.lenis?.stop === "function") {
+        win.lenis.stop();
       }
       document.body.style.overflow = "hidden";
 
@@ -210,8 +211,9 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, ini
         modalOuter.style.willChange = "";
         overlay.style.opacity = "";
         document.body.style.overflow = "";
-        if (typeof window !== "undefined" && typeof (window as any).lenis?.start === "function") {
-          (window as any).lenis.start();
+        const win = typeof window !== "undefined" ? (window as Window & { lenis?: { start?: () => void } }) : null;
+        if (typeof win?.lenis?.start === "function") {
+          win.lenis.start();
         }
       });
     }

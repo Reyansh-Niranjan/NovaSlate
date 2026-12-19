@@ -37,6 +37,9 @@ export default defineConfig({
       output: {
         manualChunks(id) {
           if (!id.includes("node_modules")) return undefined;
+          if (id.includes("pdfjs-dist")) return "pdfjs";
+          if (id.includes("gsap") || id.includes("@gsap")) return "gsap";
+          if (id.includes("@webprodigies/flute")) return "flute";
           if (id.includes("react")) return "react";
           if (id.includes("@supabase/supabase-js")) return "supabase";
           if (id.includes("framer-motion")) return "motion";

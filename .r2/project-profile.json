@@ -1,0 +1,103 @@
+{
+  "project_name": "NovaSlate",
+  "version": "1.0.0",
+  "last_synced": "2026-11-25T21:22:00+05:30",
+  "architect": "Reyansh Niranjan",
+  "mission": "Automated Educational Content Management & Curriculum Delivery Platform for K–12 Education across India, integrating digital textbook discovery with an offline companion hardware ecosystem.",
+  "core_pillars": [
+    "Class 1–12 Digital Textbook Library with in-browser zero-latency PDF reader",
+    "Automated NCERT direct ingestion pipeline with vector-preserving compression and watermark stripping",
+    "Offline Atlas ESP32 micro-device hardware reader for low-connectivity environments",
+    "Peer Community learning environment (placeholder in v1 Dashboard)"
+  ],
+  "dashboard_spec": {
+    "role": "Student-only (single role)",
+    "entry_view": "Grade-filtered Library (NestedLibrary + PdfReader) with compact Resume Reading strip",
+    "navigation": "Top editorial header bar with 2 pill tabs (Library | Peer Community placeholder) + top-right Account pill",
+    "settings_surface": "Settings modal/drawer from Account pill (Account Grade updater, Theme Toggle, Sign Out)",
+    "grade_behavior": "Defaults to saved account grade; supports temporary Library switching + permanent account grade update",
+    "removed_modules": ["StudyHub", "AIStudio (PageLMStudio)", "Courses (StudyByteCourses)", "VirtualClassroom (ClassSphereView)"]
+  },
+  "architecture": {
+    "web_frontend": {
+      "framework": "React 19 with Vite 8",
+      "language": "TypeScript (strict mode)",
+      "styling": "Tailwind CSS (v3), CSS Variables, Custom Editorial CSS",
+      "components": "Radix UI Primitives, Lucide Icons",
+      "animation": "Framer Motion, GSAP, WebProdigies Flute scenes",
+      "graphics": "WebGPU / WebGL / Canvas 2D 4x4 Bayer Dither Matrix (PatternCanvas)"
+    },
+    "backend_cloud": {
+      "database_auth": "Supabase PostgreSQL with Row-Level Security (RLS) & JWT Auth",
+      "storage_cdn": "Internet Archive (IAS3) Zero-Egress Content Delivery for textbook PDFs",
+      "catalog_architecture": "Direct JSON manifest (zero-database dependency for catalog discovery)"
+    },
+    "pipeline_ingestion": {
+      "language": "Python 3.11",
+      "pdf_processing": "PyMuPDF (fitz), Pillow, pdfEasyCompress, pdfsizeopt, cpdfsqueeze",
+      "watermark_removal": "Fingerprint-based stream stripping with vector preservation"
+    },
+    "embedded_hardware": {
+      "device": "Atlas Companion Device",
+      "mcu": "ESP32 Dual-Core Microcontroller",
+      "storage": "MicroSD FAT32 partition",
+      "firmware": "Low-memory C++ rendering engine"
+    }
+  },
+  "design_system": {
+    "creative_north_star": "The Editorial Hardware Laboratory",
+    "design_file": "DESIGN.md",
+    "palette": {
+      "canvas_warm": "#F1F1F1",
+      "canvas_mist": "#FAFAFA",
+      "card_white": "#FFFFFF",
+      "obsidian": "#0E1B22",
+      "slate_glaze": "#88A9B6",
+      "border_hairline": "#DEDEDE / rgba(14, 27, 34, 0.16)",
+      "primary_cerulean": "#1883B1",
+      "warm_amber": "#E4B34C",
+      "impact_crimson": "#D2475F",
+      "live_emerald": "#10B981"
+    },
+    "rules": {
+      "rarity_rule": "Saturated accent colors must occupy <= 5% of any viewport",
+      "no_ai_gradients": "Strictly prohibit neon purple/teal glow blobs or gradient meshes",
+      "curvature": "G2 continuous squircle curvature (1.5rem / 24px cards, 9999px pills)",
+      "buttons": "Standardized .btn-main architecture with dual-layer kinetic text roll and elliptical lens bloom"
+    },
+    "typography": {
+      "headings": "Work Sans (tight tracking -0.025em to -0.035em)",
+      "literary_accents": "Newsreader Italic",
+      "body": "Lexend / Neue Montreal",
+      "telemetry": "Supply Mono / JetBrains Mono (uppercase, 10px-12px)"
+    },
+    "motion_philosophy": "Emil Kowalski — GPU-accelerated transform & opacity only; 0ms for frequent shortcuts, 150-250ms for tabs, 350-600ms for modals; always ease-out on enter"
+  },
+  "governance_and_orchestration": {
+    "system": "R2 Skill Orchestration System",
+    "version": "3.0.0",
+    "skill_gate_rule": ".agents/rules/r2-skill-gate.md",
+    "subagents_config": ".agents/r2-subagents.json",
+    "orchestrators": [
+      "/r2 (Inline-First & Subagent Router)",
+      "/r2:init (Workspace Scaffolding & Onboarding)",
+      "/r2:plan (Socratic Requirements & Planning)",
+      "/r2:code (Full-Stack Engineering)",
+      "/r2:web (Anti-Slop Web & 120fps Motion)",
+      "/r2:cad (Parametric CAD & 3D Printing DfM)",
+      "/r2:judge (Read-Only Critique & Verification)"
+    ],
+    "specialist_skills_count": 30,
+    "specialist_skills_dir": ".agents/r2-specialists/",
+    "ecc_rules_installed": 33,
+    "ecc_rule_packs": [
+      "common",
+      "python",
+      "react",
+      "typescript",
+      "web"
+    ],
+    "graphify_hooks": "Installed and verified in .git/hooks (post-commit, post-checkout, post-merge, post-rewrite, merge-driver)",
+    "impeccable_mode": "chat"
+  }
+}

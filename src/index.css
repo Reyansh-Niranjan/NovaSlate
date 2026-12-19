@@ -124,7 +124,7 @@ html.lenis body {
     --pastel-blue-bg:   #EAF3F7;
     --pastel-blue-text: #1883B1;
     --pastel-amber-bg:  #FCF6E9;
-    --pastel-amber-text:#99680F;
+    --pastel-amber-text:#85580A;
     --pastel-red-bg:    #FCEEF1;
     --pastel-red-text:  #B82844;
 
@@ -1141,4 +1141,67 @@ input[type="range"].mobile-slider:active::-moz-range-thumb {
   opacity: 0.22;
   filter: invert(0.85) hue-rotate(180deg) brightness(0.65) contrast(1.15);
   mix-blend-mode: screen;
+}
+
+/* ─── Dashboard Scroll-Shrinking Glassmorphic Header Bar ─── */
+.ns-bar-shell {
+  pointer-events: auto;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  transition:
+    max-width 250ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)),
+    height 250ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)),
+    padding 250ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)),
+    border-radius 250ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)),
+    background-color 200ms ease,
+    box-shadow 200ms ease,
+    border-color 200ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ns-bar-shell {
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+  }
+}
+
+.ns-bar-shell.is-full {
+  max-width: 84rem;
+  height: 4rem;
+  padding: 0 1.5rem;
+  border-radius: 0px;
+  background-color: transparent;
+  border: 1px solid transparent;
+  box-shadow: none;
+}
+
+.ns-bar-shell.is-compact {
+  max-width: 46rem;
+  height: 3rem;
+  padding: 0 0.75rem 0 1rem;
+  border-radius: 9999px;
+  background-color: rgba(255, 255, 255, 0.76);
+  backdrop-filter: blur(16px) saturate(1.4);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  border: 1px solid rgba(14, 27, 34, 0.12);
+  box-shadow: 0 10px 30px rgba(14, 27, 34, 0.08);
+}
+
+.dark .ns-bar-shell.is-compact,
+[data-theme="dark"] .ns-bar-shell.is-compact {
+  background-color: rgba(19, 36, 45, 0.78);
+  border: 1px solid rgba(222, 228, 230, 0.16);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.38);
+}
+
+@media (max-width: 640px) {
+  .ns-bar-shell.is-full {
+    padding: 0 1rem;
+  }
+  .ns-bar-shell.is-compact {
+    gap: 0.5rem;
+    padding: 0 0.5rem 0 0.75rem;
+  }
 }

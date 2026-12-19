@@ -1,0 +1,138 @@
+{
+  "version": 1,
+  "id": "novaslate-zach",
+  "title": "NovaSlate vs Legacy EdTech — Zach King Parody",
+  "description": "Zach King parody: 3D Flute cinematic camera sweep over NovaSlate automated curriculum ingestion matrix",
+  "definition": {
+    "scene": {
+      "version": 3,
+      "camera": {
+        "x": 0,
+        "y": 0,
+        "z": 540,
+        "perspective": 1200,
+        "rotateX": 6,
+        "rotateY": -10,
+        "rotateZ": 0
+      },
+      "focus": {
+        "distance": 660,
+        "fStop": 22,
+        "focalLength": 50,
+        "maxBlur": 1
+      },
+      "nodes": [
+        {
+          "id": "archive-shelf",
+          "transform": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "rotateX": 0,
+            "rotateY": 0,
+            "rotateZ": 0,
+            "scale": 1.4
+          }
+        }
+      ]
+    },
+    "motion": {
+      "durationMs": 27960,
+      "speed": 0.5,
+      "tracks": [
+        {
+          "target": {
+            "kind": "camera"
+          },
+          "property": "z",
+          "keyframes": [
+            {
+              "timeMs": 0,
+              "value": 700,
+              "easing": "cinematic"
+            },
+            {
+              "timeMs": 7500,
+              "value": 580,
+              "easing": "easeInOut"
+            },
+            {
+              "timeMs": 15000,
+              "value": 460,
+              "easing": "cinematic"
+            },
+            {
+              "timeMs": 21000,
+              "value": 500,
+              "easing": "easeInOut"
+            },
+            {
+              "timeMs": 27960,
+              "value": 540,
+              "easing": "cinematic"
+            }
+          ]
+        },
+        {
+          "target": {
+            "kind": "camera"
+          },
+          "property": "rotateY",
+          "keyframes": [
+            {
+              "timeMs": 0,
+              "value": 14,
+              "easing": "cinematic"
+            },
+            {
+              "timeMs": 7500,
+              "value": -8,
+              "easing": "easeInOut"
+            },
+            {
+              "timeMs": 15000,
+              "value": -16,
+              "easing": "cinematic"
+            },
+            {
+              "timeMs": 21000,
+              "value": 12,
+              "easing": "easeInOut"
+            },
+            {
+              "timeMs": 27960,
+              "value": 0,
+              "easing": "cinematic"
+            }
+          ]
+        },
+        {
+          "target": {
+            "kind": "surface",
+            "id": "archive-shelf"
+          },
+          "property": "rotateX",
+          "keyframes": [
+            {
+              "timeMs": 0,
+              "value": 4,
+              "easing": "cinematic"
+            },
+            {
+              "timeMs": 15000,
+              "value": -4,
+              "easing": "cinematic"
+            },
+            {
+              "timeMs": 27960,
+              "value": 0,
+              "easing": "easeInOut"
+            }
+          ]
+        }
+      ]
+    },
+    "width": 1080,
+    "height": 1920
+  }
+}

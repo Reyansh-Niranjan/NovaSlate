@@ -142,6 +142,9 @@
   justify-content: center;
   width: 0.875em;
   height: 0.875em;
+  background: transparent;
+  -webkit-mask-image: none;
+  mask-image: none;
 }
 
 @media (hover: hover) and (pointer: fine) {

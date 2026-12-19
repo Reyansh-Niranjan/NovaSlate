@@ -1,0 +1,246 @@
+{
+  "url": "http://127.0.0.1:4400/#dashboard",
+  "errors": [
+    "[desktop] Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "[keyboard] Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "[hover] Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "[mobile] Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "[reduced] Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ],
+  "failed": [
+    "[desktop] 404 http://127.0.0.1:4400/_vercel/insights/script.js",
+    "[desktop] http://127.0.0.1:4400/_vercel/insights/script.js net::ERR_ABORTED",
+    "[keyboard] 404 http://127.0.0.1:4400/_vercel/insights/script.js",
+    "[keyboard] http://127.0.0.1:4400/_vercel/insights/script.js net::ERR_ABORTED",
+    "[hover] 404 http://127.0.0.1:4400/_vercel/insights/script.js",
+    "[hover] http://127.0.0.1:4400/_vercel/insights/script.js net::ERR_ABORTED",
+    "[mobile] 404 http://127.0.0.1:4400/_vercel/insights/script.js",
+    "[mobile] http://127.0.0.1:4400/_vercel/insights/script.js net::ERR_ABORTED",
+    "[reduced] 404 http://127.0.0.1:4400/_vercel/insights/script.js",
+    "[reduced] http://127.0.0.1:4400/_vercel/insights/script.js net::ERR_ABORTED"
+  ],
+  "desktop": {
+    "loadMs": 386,
+    "loaderMs": null,
+    "settledMs": 3421,
+    "vitals": {
+      "lcpMs": 908,
+      "lcpElement": "h1.text-2xl",
+      "cls": 0.017
+    },
+    "height": 1546,
+    "overflowX": false,
+    "offenders": [],
+    "h1": [
+      "Good evening, Guest Student."
+    ],
+    "smallTargets": [],
+    "glHidden": [],
+    "title": "NovaSlate — Automated Curriculum Platform for K–12",
+    "glOn": false,
+    "scrollFps": {
+      "fps": 60,
+      "worstFrameMs": 17
+    },
+    "idleMotion": false,
+    "idleAt": null
+  },
+  "mobile": {
+    "throttled": true,
+    "loadMs": 6441,
+    "loaderMs": null,
+    "settledMs": 10853,
+    "vitals": {
+      "lcpMs": 6544,
+      "lcpElement": "p.text-xs",
+      "cls": 0
+    },
+    "height": 1014,
+    "overflowX": false,
+    "offenders": [],
+    "h1": [],
+    "smallTargets": [],
+    "glHidden": [],
+    "title": "NovaSlate — Automated Curriculum Platform for K–12",
+    "glOn": false,
+    "scrollFps": {
+      "fps": 36,
+      "worstFrameMs": 617
+    }
+  },
+  "files": [
+    "D:\\NovaSlate\\.jury\\dashboard\\shots\\d-00-firstpaint.png",
+    "D:\\NovaSlate\\.jury\\dashboard\\shots\\d-01-hero.png",
+    "D:\\NovaSlate\\.jury\\dashboard\\shots\\d-02-scroll.png",
+    "D:\\NovaSlate\\.jury\\dashboard\\shots\\d-03-scroll.png",
+    "D:\\NovaSlate\\.jury\\dashboard\\shots\\d-04-scroll.png",
+    "D:\\NovaSlate\\.jury\\dashboard\\shots\\d-05-scroll.png",
+    "D:\\NovaSlate\\.jury\\dashboard\\shots\\d-06-scroll.png",
+    "D:\\NovaSlate\\.jury\\dashboard\\shots\\d-07-scroll.png",
+    "D:\\NovaSlate\\.jury\\dashboard\\shots\\k-01-focus.png",
+    "D:\\NovaSlate\\.jury\\dashboard\\shots\\k-02-focus.png",
+    "D:\\NovaSlate\\.jury\\dashboard\\shots\\k-03-focus.png",
+    "D:\\NovaSlate\\.jury\\dashboard\\shots\\k-04-focus.png",
+    "D:\\NovaSlate\\.jury\\dashboard\\shots\\h-01-rest.png",
+    "D:\\NovaSlate\\.jury\\dashboard\\shots\\h-01-hover.png",
+    "D:\\NovaSlate\\.jury\\dashboard\\shots\\h-02-rest.png",
+    "D:\\NovaSlate\\.jury\\dashboard\\shots\\h-02-hover.png",
+    "D:\\NovaSlate\\.jury\\dashboard\\shots\\h-03-rest.png",
+    "D:\\NovaSlate\\.jury\\dashboard\\shots\\h-03-hover.png",
+    "D:\\NovaSlate\\.jury\\dashboard\\shots\\h-04-rest.png",
+    "D:\\NovaSlate\\.jury\\dashboard\\shots\\h-04-hover.png",
+    "D:\\NovaSlate\\.jury\\dashboard\\shots\\h-05-rest.png",
+    "D:\\NovaSlate\\.jury\\dashboard\\shots\\h-05-hover.png",
+    "D:\\NovaSlate\\.jury\\dashboard\\shots\\h-06-rest.png",
+    "D:\\NovaSlate\\.jury\\dashboard\\shots\\h-06-hover.png",
+    "D:\\NovaSlate\\.jury\\dashboard\\shots\\h-07-rest.png",
+    "D:\\NovaSlate\\.jury\\dashboard\\shots\\h-07-hover.png",
+    "D:\\NovaSlate\\.jury\\dashboard\\shots\\h-08-rest.png",
+    "D:\\NovaSlate\\.jury\\dashboard\\shots\\h-08-hover.png",
+    "D:\\NovaSlate\\.jury\\dashboard\\shots\\m-01-hero.png",
+    "D:\\NovaSlate\\.jury\\dashboard\\shots\\m-02-scroll.png",
+    "D:\\NovaSlate\\.jury\\dashboard\\shots\\m-03-scroll.png",
+    "D:\\NovaSlate\\.jury\\dashboard\\shots\\m-04-scroll.png",
+    "D:\\NovaSlate\\.jury\\dashboard\\shots\\m-05-scroll.png",
+    "D:\\NovaSlate\\.jury\\dashboard\\shots\\m-06-scroll.png",
+    "D:\\NovaSlate\\.jury\\dashboard\\shots\\r-01-hero.png",
+    "D:\\NovaSlate\\.jury\\dashboard\\shots\\r-02-mid.png"
+  ],
+  "notes": [
+    "desktop FPS runs headless on a software GPU: treat it as a floor, not a measurement of real hardware",
+    "mobile runs at 4x CPU slowdown on slow 4G: mobile.vitals and mobile.scrollFps are the numbers that count",
+    "loadMs: ms from navigation to the load event, null if it had not fired after 30 s (desktop) or 60 s (phone); a heavy page takes long, while visitors see content at vitals.lcpMs. loaderMs: ms until the #loader ended, null when the page has none",
+    "settledMs: ms from navigation by which the first screen stopped changing, never before the fixed wait. null: still changing at the cap, either a long intro or continuous motion (a live shader, video); d-01-hero / m-01-hero tell which. reduced.moving: the screen was still changing 1.5 s after load with reduced motion on"
+  ],
+  "keyboard": {
+    "stops": [
+      "button \"DASHBOARD\"",
+      "button \"NCERT LIBRARY\"",
+      "button \"BOARD PYQS\"",
+      "button \"STUDY NOTES\"",
+      "button \"YOUR BOOKSHELF\"",
+      "button \"Auto Engine 12C / 16G\"",
+      "button \"Toggle theme\"",
+      "button \"Sign out\"",
+      "button \"OVERVIEW\"",
+      "button \"LIBRARY\"",
+      "button \"PYQS\"",
+      "button \"NOTES\""
+    ],
+    "skipLinkFirst": false,
+    "noVisibleFocus": [],
+    "invisibleFocus": [],
+    "stuck": false
+  },
+  "hover": {
+    "targets": [
+      {
+        "shot": "h-01",
+        "label": "button \"Dashboard\"",
+        "interactive": true,
+        "primary": true,
+        "react": "moves",
+        "changed": [
+          "transform"
+        ]
+      },
+      {
+        "shot": "h-02",
+        "label": "button \"NCERT Library\"",
+        "interactive": true,
+        "primary": true,
+        "react": "moves",
+        "changed": [
+          "color",
+          "textDecorationColor",
+          "transform"
+        ]
+      },
+      {
+        "shot": "h-03",
+        "label": "button \"Auto Engine 12 C / 16 G\"",
+        "interactive": true,
+        "primary": true,
+        "react": "moves",
+        "changed": [
+          "color",
+          "textDecorationColor",
+          "transform"
+        ]
+      },
+      {
+        "shot": "h-04",
+        "label": "button \"Toggle theme\"",
+        "interactive": true,
+        "primary": true,
+        "react": "color",
+        "changed": [
+          "color",
+          "textDecorationColor"
+        ]
+      },
+      {
+        "shot": "h-05",
+        "label": "button \"Sign out\"",
+        "interactive": true,
+        "primary": true,
+        "react": "moves",
+        "changed": [
+          "color",
+          "backgroundColor",
+          "textDecorationColor",
+          "transform"
+        ]
+      },
+      {
+        "shot": "h-06",
+        "label": "button \"Overview\"",
+        "interactive": true,
+        "primary": true,
+        "react": "moves",
+        "changed": [
+          "opacity"
+        ]
+      },
+      {
+        "shot": "h-07",
+        "label": "button \"Library\"",
+        "interactive": true,
+        "primary": true,
+        "react": "color",
+        "changed": [
+          "color",
+          "textDecorationColor"
+        ]
+      },
+      {
+        "shot": "h-08",
+        "label": "button \"Auto (12 cores)\"",
+        "interactive": true,
+        "primary": true,
+        "react": "moves",
+        "changed": [
+          "color",
+          "textDecorationColor",
+          "transform"
+        ]
+      }
+    ],
+    "noHoverChange": [],
+    "colorOnly": [
+      "h-04 button \"Toggle theme\"",
+      "h-07 button \"Library\""
+    ],
+    "covered": [],
+    "cursorFollower": false
+  },
+  "reduced": {
+    "hiddenText": 0,
+    "moving": false
+  },
+  "a11y": {
+    "violations": [],
+    "serious": 0,
+    "contrastNeedsReview": 2
+  }
+}

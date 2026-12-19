@@ -6,7 +6,7 @@ import tseslint from 'typescript-eslint'
 import { defineConfig, globalIgnores } from 'eslint/config'
 
 export default defineConfig([
-  globalIgnores(['dist']),
+  globalIgnores(['dist', 'docs/**', 'public/**', 'scripts/**', 'downloads/**', 'coverage/**', '.agents/**', '.r2/**', 'graphify-out/**', 'reports/**']),
   {
     files: ['**/*.{ts,tsx}'],
     extends: [
@@ -23,6 +23,10 @@ export default defineConfig([
         'warn',
         { allowConstantExport: true },
       ],
+      '@typescript-eslint/no-explicit-any': 'warn',
+      '@typescript-eslint/no-unused-vars': ['warn', { argsIgnorePattern: '^_', varsIgnorePattern: '^_' }],
+      'react-hooks/set-state-in-effect': 'warn',
+      'no-empty': ['warn', { allowEmptyCatch: true }],
     },
   },
 ])

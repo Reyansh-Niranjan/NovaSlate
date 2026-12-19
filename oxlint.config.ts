@@ -1,0 +1,76 @@
+import cloudflareConfig from '@cloudflare/oxlint-config';
+import { defineConfig } from 'oxlint';
+
+export default defineConfig({
+  extends: [cloudflareConfig],
+  env: {
+    browser: true,
+    node: true,
+  },
+  ignorePatterns: [
+    'dist',
+    'docs/**',
+    'public/**',
+    'scripts/**',
+    'downloads/**',
+    'coverage/**',
+    '.agents/**',
+    '.github/**',
+    '.r2/**',
+    'graphify-out/**',
+    'reports/**',
+  ],
+  rules: {
+    // Carry over ESLint warning/ignore conventions
+    'no-empty': ['warn', { allowEmptyCatch: true }],
+    'no-unused-vars': ['warn', { argsIgnorePattern: '^_', varsIgnorePattern: '^_' }],
+    'react-hooks/set-state-in-effect': 'warn',
+    'typescript/no-explicit-any': 'warn',
+
+    // Baseline suppressions for pre-existing code; re-enable and fix incrementally
+    curly: 'off',
+    eqeqeq: 'off',
+    'no-console': 'off',
+    'object-shorthand': 'off',
+    'import/consistent-type-specifier-style': 'off',
+    'import/no-namespace': 'off',
+    'quality/no-known-value-widening': 'off',
+    'quality/no-unsafe-dictionary-type': 'off',
+    'react/button-has-type': 'off',
+    'react/no-unescaped-entities': 'off',
+    'react/purity': 'off',
+    'react-hooks/exhaustive-deps': 'off',
+    'typescript/array-type': 'off',
+    'typescript/no-floating-promises': 'off',
+    'typescript/no-misused-promises': 'off',
+    'typescript/no-non-null-assertion': 'off',
+    'typescript/no-unnecessary-type-assertion': 'off',
+    'typescript/no-unsafe-argument': 'off',
+    'typescript/no-unsafe-assignment': 'off',
+    'typescript/no-unsafe-call': 'off',
+    'typescript/no-unsafe-member-access': 'off',
+    'typescript/no-unsafe-return': 'off',
+    'typescript/no-unsafe-type-assertion': 'off',
+    'typescript/return-await': 'off',
+    'typescript/unbound-method': 'off',
+    'typescript/use-unknown-in-catch-callback-variable': 'off',
+    'unicorn/catch-error-name': 'off',
+    'unicorn/consistent-function-scoping': 'off',
+    'unicorn/no-typeof-undefined': 'off',
+    'unicorn/numeric-separators-style': 'off',
+    'unicorn/prefer-array-index-of': 'off',
+    'unicorn/prefer-at': 'off',
+    'unicorn/prefer-number-properties': 'off',
+    'unicorn/prefer-optional-catch-binding': 'off',
+    'unicorn/prefer-string-replace-all': 'off',
+    'unicorn/prefer-top-level-await': 'off',
+  },
+  overrides: [
+    {
+      files: ['**/*.{ts,tsx}'],
+      rules: {
+        'typescript/no-floating-promises': 'off',
+      },
+    },
+  ],
+});

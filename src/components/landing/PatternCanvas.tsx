@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState, useId } from 'react';
 import { detectGraphicsCapabilities, getSharedGpuDevice } from '@/lib/gpuDetector';
 import {
   getPerformanceTier,
@@ -237,7 +237,8 @@ export const PatternCanvas: React.FC<PatternCanvasProps> = ({
   className = "ns-fluid__canvas b-fluid__canvas pointer-events-none absolute inset-0 w-full h-full block"
 }) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const instanceId = useRef('pc_' + Math.random().toString(36).slice(2)).current;
+  const rawId = useId();
+  const instanceId = useRef('pc_' + rawId.replace(/:/g, '_')).current;
   const [, setTierState] = useState<PerformanceTier>(getPerformanceTier());
 
   useEffect(() => {
@@ -316,7 +317,8 @@ export const PatternCanvas: React.FC<PatternCanvasProps> = ({
           window.removeEventListener('resize', draw2DFallback);
           cleanCanvasMemory(canvas);
         };
-      } catch {
+      } catch (err) {
+        console.warn('[PatternCanvas] 2D fallback failed:', err);
         return null;
       }
     };
@@ -346,10 +348,12 @@ export const PatternCanvas: React.FC<PatternCanvasProps> = ({
         }
         if (!device) return null;
 
-        const context = canvas.getContext('webgpu') as any;
+        const context = canvas.getContext('webgpu') as GPUCanvasContext | null;
         if (!context) return null;
 
-        const format = (navigator as any).gpu.getPreferredCanvasFormat();
+        const gpu = (navigator as Navigator & { gpu?: GPU }).gpu;
+        if (!gpu) return null;
+        const format = gpu.getPreferredCanvasFormat();
         context.configure({
           device,
           format,
@@ -357,9 +361,10 @@ export const PatternCanvas: React.FC<PatternCanvasProps> = ({
         });
 
         const shaderModule = device.createShaderModule({ code: WGSL_SHADER });
+        const gpuUsage = (globalThis as { GPUBufferUsage?: { UNIFORM: number; COPY_DST: number } }).GPUBufferUsage;
         const uniformBuffer = device.createBuffer({
           size: 32,
-          usage: ((window as any).GPUBufferUsage?.UNIFORM ?? 0x0040) | ((window as any).GPUBufferUsage?.COPY_DST ?? 0x0008),
+          usage: (gpuUsage?.UNIFORM ?? 0x0040) | (gpuUsage?.COPY_DST ?? 0x0008),
         });
 
         const pipeline = device.createRenderPipeline({
@@ -386,7 +391,7 @@ export const PatternCanvas: React.FC<PatternCanvasProps> = ({
         let width = (canvas.width = (canvas.parentElement?.clientWidth || window.innerWidth) * dpr);
         let height = (canvas.height = (canvas.parentElement?.clientHeight || window.innerHeight) * dpr);
 
-        let startTime = performance.now();
+        const startTime = performance.now();
         let lastRenderTime = 0;
         let animationFrameId: number;
         let isVisible = true;
@@ -469,8 +474,8 @@ export const PatternCanvas: React.FC<PatternCanvasProps> = ({
             renderPass.draw(6);
             renderPass.end();
             device.queue.submit([commandEncoder.finish()]);
-          } catch {
-            // context loss / resize edge case
+          } catch (err) {
+            console.debug('[PatternCanvas] WebGPU render pass skipped:', err);
           }
 
           if (!isStatic && isTabActive) {
@@ -500,12 +505,11 @@ export const PatternCanvas: React.FC<PatternCanvasProps> = ({
           resizeObserver?.disconnect();
           window.removeEventListener('resize', handleResize);
           document.removeEventListener('visibilitychange', handleVisibility);
-          try {
-            uniformBuffer.destroy();
-          } catch {}
+          uniformBuffer.destroy();
           cleanCanvasMemory(canvas);
         };
       } catch (err) {
+        console.warn('[PatternCanvas] WebGPU initialization failed:', err);
         return null;
       }
     };
@@ -538,7 +542,8 @@ export const PatternCanvas: React.FC<PatternCanvasProps> = ({
           }) as WebGLRenderingContext | null) ||
           (canvas.getContext('experimental-webgl') as WebGLRenderingContext | null)
         );
-      } catch {
+      } catch (err) {
+        console.warn('[PatternCanvas] WebGL context acquisition failed:', err);
         releaseWebGlSlot(instanceId);
         return null;
       }
@@ -605,7 +610,7 @@ export const PatternCanvas: React.FC<PatternCanvasProps> = ({
       const uPixelRatioLoc = gl.getUniformLocation(program, 'u_pixelRatio');
       const uFadeLoc = gl.getUniformLocation(program, 'u_fade');
 
-      let startTime = performance.now();
+      const startTime = performance.now();
       let lastRenderTime = 0;
       let animationFrameId: number;
       let isVisible = true;
@@ -697,12 +702,12 @@ export const PatternCanvas: React.FC<PatternCanvasProps> = ({
         resizeObserver?.disconnect();
         window.removeEventListener('resize', handleResize);
         document.removeEventListener('visibilitychange', handleVisibility);
-        try {
-          gl!.deleteBuffer(quadBuffer);
-          gl!.deleteProgram(program);
-          gl!.deleteShader(vs);
-          gl!.deleteShader(fs);
-        } catch {}
+        if (!gl.isContextLost()) {
+          gl.deleteBuffer(quadBuffer);
+          gl.deleteProgram(program);
+          gl.deleteShader(vs);
+          gl.deleteShader(fs);
+        }
         releaseWebGlSlot(instanceId, gl, canvas);
         cleanCanvasMemory(canvas);
       };

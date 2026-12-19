@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NovaSlate × Atlas · 4-Panel Swiss Exhibition Poster (A4 × 4)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --paper: #F5F4F0;
+      --ink: #17171A;
+      --ink-muted: #4A4A52;
+      --cerulean: #1883B1;
+      --cerulean-dark: #0F5E80;
+      --nothing-red: #D71921;
+      --matte-black: #0B0B0D;
+      --rule: 1px solid #17171A;
+      --sheet-w: 210mm;
+      --sheet-h: 297mm;
+      --pad-x: 11mm;
+      --pad-y: 9.5mm;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      background: #1C1C1F;
+      color: var(--ink);
+      font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+      font-variant-numeric: tabular-nums;
+    }
+
+    ::selection {
+      background: var(--cerulean);
+      color: #FFFFFF;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--nothing-red);
+      outline-offset: 2px;
+    }
+
+    /* Screen preview toolbar */
+    .preview-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 24px;
+      background: #111113;
+      border-bottom: 1px solid #2E2E34;
+      color: #F5F4F0;
+      font-family: 'Space Mono', monospace;
+      font-size: 13px;
+      letter-spacing: 0.05em;
+    }
+
+    .preview-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .preview-dot {
+      width: 9px;
+      height: 9px;
+      background: var(--nothing-red);
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .print-btn {
+      appearance: none;
+      border: 1px solid #F5F4F0;
+      background: transparent;
+      color: #F5F4F0;
+      font-family: 'Space Mono', monospace;
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      cursor: pointer;
+    }
+
+    .print-btn:hover {
+      background: #F5F4F0;
+      color: #17171A;
+    }
+
+    /* Side-by-side 4-panel exhibition strip on screen */
+    .poster-strip {
+      display: flex;
+      flex-direction: row;
+      align-items: flex-start;
+      justify-content: flex-start;
+      gap: 0;
+      padding: 28px;
+      width: max-content;
+      margin: 0 auto;
+    }
+
+    /* Individual A4 portrait sheet */
+    .sheet {
+      position: relative;
+      width: var(--sheet-w);
+      height: var(--sheet-h);
+      background: var(--paper);
+      color: var(--ink);
+      padding: var(--pad-y) var(--pad-x);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      flex-shrink: 0;
+      border-right: var(--rule);
+    }
+
+    .sheet:first-child {
+      border-left: var(--rule);
+    }
+
+    /* Corner trim / alignment marks */
+    .trim-mark {
+      position: absolute;
+      width: 5.5mm;
+      height: 5.5mm;
+      pointer-events: none;
+    }
+
+    .trim-tl { top: 3.5mm; left: 3.5mm; border-top: var(--rule); border-left: var(--rule); }
+    .trim-tr { top: 3.5mm; right: 3.5mm; border-top: var(--rule); border-right: var(--rule); }
+    .trim-bl { bottom: 3.5mm; left: 3.5mm; border-bottom: var(--rule); border-left: var(--rule); }
+    .trim-br { bottom: 3.5mm; right: 3.5mm; border-bottom: var(--rule); border-right: var(--rule); }
+
+    /* Top meta bar — minimum 12pt */
+    .meta-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 2mm;
+      border-bottom: var(--rule);
+      font-family: 'Space Mono', monospace;
+      font-size: 12pt;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .meta-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 2.5mm;
+      font-weight: 700;
+    }
+
+    .dot-red {
+      width: 3mm;
+      height: 3mm;
+      background: var(--nothing-red);
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .dot-cerulean {
+      width: 3mm;
+      height: 3mm;
+      background: var(--cerulean);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    /* Giant condensed uppercase header */
+    .hero-title-wrap {
+      padding: 3mm 0 2.5mm 0;
+      border-bottom: var(--rule);
+    }
+
+    .hero-title {
+      font-family: 'Anton', 'Impact', 'Arial Narrow', sans-serif;
+      font-size: 52pt;
+      line-height: 0.9;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+      font-weight: 400;
+      color: var(--ink);
+    }
+
+    /* Main visual stage */
+    .visual-stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 3.5mm 0;
+      border-bottom: var(--rule);
+      min-height: 0;
+    }
+
+    /* Bottom editorial write-up — locked height for cross-panel rule alignment */
+    .writeup-footer {
+      padding-top: 3.5mm;
+      min-height: 62mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .writeup-footer--compact {
+      min-height: auto;
+      padding-top: 2.5mm;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5.5mm;
+    }
+
+    .one-col {
+      display: block;
+    }
+
+    /* Section headers: 19pt (within 18pt–21pt) */
+    .block-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 19pt;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      margin-bottom: 1.5mm;
+      display: flex;
+      align-items: center;
+      gap: 2.5mm;
+      line-height: 1.15;
+    }
+
+    /* Body copy: 16.5pt (within 16pt–18pt) with 1.38 line-height */
+    .block-copy {
+      font-size: 16.5pt;
+      line-height: 1.38;
+      color: var(--ink);
+      font-weight: 400;
+    }
+
+    /* Footer metadata: 12pt minimum */
+    .sheet-foot-note {
+      margin-top: 3mm;
+      padding-top: 2mm;
+      border-top: var(--rule);
+      display: flex;
+      justify-content: space-between;
+      font-family: 'Space Mono', monospace;
+      font-size: 12pt;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+    }
+
+    /* ==================== SHEET 01: NOVASLATE ==================== */
+    .s1-brand-row {
+      display: grid;
+      grid-template-columns: 34mm 1fr;
+      gap: 4mm;
+      margin-bottom: 4mm;
+      align-items: stretch;
+    }
+
+    .cerulean-square {
+      width: 34mm;
+      height: 34mm;
+      background: var(--cerulean);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 2.5mm;
+      color: #FFFFFF;
+      font-family: 'Space Mono', monospace;
+      font-size: 12pt;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      line-height: 1.2;
+    }
+
+    .logo-lockup-box {
+      border: var(--rule);
+      background: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 3mm 4.5mm;
+    }
+
+    .logo-wordmark {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5mm;
+    }
+
+    .logo-name {
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-weight: 700;
+      font-size: 24pt;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      line-height: 1;
+    }
+
+    .logo-sub {
+      font-family: 'Space Mono', monospace;
+      font-size: 12pt;
+      letter-spacing: 0.03em;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+    }
+
+    .ui-frame {
+      border: var(--rule);
+      background: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .ui-frame-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.8mm 3mm;
+      border-bottom: var(--rule);
+      font-family: 'Space Mono', monospace;
+      font-size: 12pt;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      background: var(--paper);
+    }
+
+    .ui-frame img {
+      width: 100%;
+      max-height: 106mm;
+      aspect-ratio: 16 / 10;
+      object-fit: contain;
+      background: #FFFFFF;
+      display: block;
+    }
+
+    /* ==================== SHEET 02: PIPELINE ==================== */
+    .pipeline-matrix-box {
+      border: var(--rule);
+      background: var(--paper);
+      padding: 3.5mm;
+      display: flex;
+      flex-direction: column;
+      gap: 3mm;
+    }
+
+    .pipeline-flow-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: var(--rule);
+      padding-top: 2.5mm;
+      gap: 2mm;
+      font-family: 'Space Mono', monospace;
+      font-size: 12pt;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+
+    .flow-node {
+      border: var(--rule);
+      padding: 2mm 1.5mm;
+      background: #FFFFFF;
+      text-align: center;
+    }
+
+    /* ==================== SHEET 03: ATLAS OS ==================== */
+    .atlas-os-chassis {
+      background: var(--matte-black);
+      color: #F5F4F0;
+      padding: 4mm;
+      border: var(--rule);
+      display: flex;
+      flex-direction: column;
+      gap: 3mm;
+    }
+
+    .atlas-os-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 2mm;
+      border-bottom: 1px solid #26262B;
+      font-family: 'Space Mono', monospace;
+      font-size: 12pt;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .atlas-os-brand {
+      display: flex;
+      align-items: center;
+      gap: 2.5mm;
+    }
+
+    .atlas-grid-2x2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3mm;
+    }
+
+    .os-widget {
+      border: 1px solid #2A2A30;
+      background: #131317;
+      padding: 2mm;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5mm;
+    }
+
+    .os-widget-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'Space Mono', monospace;
+      font-size: 12pt;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: #F5F4F0;
+    }
+
+    .os-widget-idx {
+      color: #A1A1AA;
+    }
+
+    .os-widget img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: contain;
+      background: #0B0B0D;
+      display: block;
+      border: 1px solid #27272D;
+    }
+
+    .atlas-os-status {
+      display: flex;
+      justify-content: space-between;
+      padding-top: 2mm;
+      border-top: 1px solid #26262B;
+      font-family: 'Space Mono', monospace;
+      font-size: 12pt;
+      letter-spacing: 0.04em;
+      color: #D4D4D8;
+      text-transform: uppercase;
+    }
+
+    /* ==================== SHEET 04: HARDWARE ==================== */
+    .blueprint-box {
+      border: var(--rule);
+      background: var(--paper);
+      padding: 2.5mm 3.5mm;
+      margin-bottom: 3.5mm;
+    }
+
+    .blueprint-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'Space Mono', monospace;
+      font-size: 12pt;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 1.5mm;
+      padding-bottom: 1.5mm;
+      border-bottom: var(--rule);
+    }
+
+    .spec-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .spec-table tr {
+      border-bottom: var(--rule);
+    }
+
+    .spec-table tr:first-child {
+      border-top: var(--rule);
+    }
+
+    /* Spec labels: 18.5pt (within 18pt–21pt) */
+    .spec-table th {
+      text-align: left;
+      font-family: 'Space Mono', monospace;
+      font-size: 18.5pt;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      padding: 2.2mm 3.5mm 2.2mm 0;
+      width: 48mm;
+      vertical-align: middle;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    /* Spec values: 16pt (within 16pt–18pt) with 1.35 line-height */
+    .spec-table td {
+      padding: 2.2mm 0;
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 16pt;
+      font-weight: 500;
+      color: var(--ink);
+      line-height: 1.35;
+      vertical-align: middle;
+    }
+
+    /* ==================== PRINT STYLES ==================== */
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    @media print {
+      html, body {
+        background: var(--paper);
+        width: 210mm;
+      }
+
+      .preview-bar {
+        display: none !important;
+      }
+
+      .poster-strip {
+        display: block;
+        padding: 0;
+        margin: 0;
+        width: auto;
+      }
+
+      .sheet {
+        width: 210mm;
+        height: 297mm;
+        border: none !important;
+        margin: 0;
+        page-break-after: always;
+        break-after: page;
+      }
+
+      .sheet:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="preview-bar">
+    <div class="preview-bar-left">
+      <span class="preview-dot"></span>
+      <span>NOVASLATE × ATLAS · 4-PANEL SWISS EXHIBITION POSTER (4 × A4 PORTRAIT)</span>
+    </div>
+    <button class="print-btn" onclick="window.print()">Print / Save 4× A4 PDF</button>
+  </div>
+
+  <main class="poster-strip">
+    <!-- ============================================================
+         SHEET 01 — NOVASLATE
+         ============================================================ -->
+    <section class="sheet" id="sheet-01">
+      <div class="trim-mark trim-tl"></div>
+      <div class="trim-mark trim-tr"></div>
+      <div class="trim-mark trim-bl"></div>
+      <div class="trim-mark trim-br"></div>
+
+      <div>
+        <div class="meta-bar">
+          <span class="meta-tag"><span class="dot-cerulean"></span>SHEET 01 / 04</span>
+          <span>CURRICULUM</span>
+          <span>A4 · 210×297MM</span>
+        </div>
+
+        <header class="hero-title-wrap">
+          <h1 class="hero-title">NOVASLATE</h1>
+        </header>
+      </div>
+
+      <div class="visual-stage">
+        <div class="s1-brand-row">
+          <div class="cerulean-square">
+            <span>SYS 01</span>
+            <span>#1883B1<br />BLUE</span>
+          </div>
+
+          <div class="logo-lockup-box">
+            <div class="logo-wordmark">
+              <span class="logo-name">NovaSlate</span>
+              <span class="logo-sub">K-12 Curriculum Hub</span>
+            </div>
+            <!-- Flat-vector folded-ribbon N mark (zero gradients, zero 3D) -->
+            <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="NovaSlate folded-ribbon N logo">
+              <path d="M10 14 L22 14 L22 52 L10 46 Z" fill="#17171A" />
+              <path d="M22 14 L38 6 L38 24 L22 14 Z" fill="#1883B1" />
+              <path d="M10 14 L22 14 L54 42 L42 50 Z" fill="#1883B1" />
+              <path d="M32 33 L42 41 L42 50 L32 33 Z" fill="#0F5E80" />
+              <path d="M42 18 L54 12 L54 50 L42 50 Z" fill="#17171A" />
+            </svg>
+          </div>
+        </div>
+
+        <div class="ui-frame">
+          <div class="ui-frame-bar">
+            <span>FIG 1.1 // WORKSPACE</span>
+            <span>NOVASLATE.VERCEL.APP</span>
+          </div>
+          <img
+            src="../screenshots/seq_04_open_850ms_content_reveal.png"
+            alt="NovaSlate K-12 curriculum web workspace interface"
+          />
+        </div>
+      </div>
+
+      <footer class="writeup-footer">
+        <div class="two-col">
+          <div>
+            <div class="block-label"><span class="dot-cerulean"></span>01 / OVERVIEW</div>
+            <p class="block-copy">
+              Automated K-12 platform turning NCERT &amp; DIKSHA books into notes and recall decks.
+            </p>
+          </div>
+          <div>
+            <div class="block-label"><span class="dot-cerulean"></span>02 / STACK</div>
+            <p class="block-copy">
+              React · Vite · TypeScript · Supabase · Python · novaslate.vercel.app
+            </p>
+          </div>
+        </div>
+
+        <div class="sheet-foot-note">
+          <span>NOVASLATE × ATLAS</span>
+          <span>PANEL 01 // PLATFORM</span>
+        </div>
+      </footer>
+    </section>
+
+    <!-- ============================================================
+         SHEET 02 — PIPELINE
+         ============================================================ -->
+    <section class="sheet" id="sheet-02">
+      <div class="trim-mark trim-tl"></div>
+      <div class="trim-mark trim-tr"></div>
+      <div class="trim-mark trim-bl"></div>
+      <div class="trim-mark trim-br"></div>
+
+      <div>
+        <div class="meta-bar">
+          <span class="meta-tag"><span class="dot-cerulean"></span>SHEET 02 / 04</span>
+          <span>INGESTION</span>
+          <span>A4 · 210×297MM</span>
+        </div>
+
+        <header class="hero-title-wrap">
+          <h1 class="hero-title">PIPELINE</h1>
+        </header>
+      </div>
+
+      <div class="visual-stage">
+        <div class="pipeline-matrix-box">
+          <!-- Crisp SVG monochrome dot-matrix / stipple grid (all SVG text >= 14 units = 12pt+) -->
+          <svg
+            id="stipple-svg"
+            viewBox="0 0 600 340"
+            width="100%"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-label="Monochrome dot-matrix stipple verification grid for 1,107+ NCERT textbooks and 1,137 DIKSHA records"
+          >
+            <rect x="0" y="0" width="600" height="340" fill="#F5F4F0" />
+            <g id="stipple-dots"></g>
+            <!-- Callout Frame 1: 1,107+ -->
+            <rect x="18" y="18" width="276" height="146" fill="#F5F4F0" stroke="#17171A" stroke-width="1.5" />
+            <text x="34" y="46" font-family="Space Mono, monospace" font-size="14" font-weight="700" fill="#17171A" letter-spacing="0.5">LIVE NCERT CORPUS</text>
+            <text x="34" y="120" font-family="Anton, Impact, sans-serif" font-size="74" fill="#17171A">1,107+</text>
+            <text x="34" y="148" font-family="Space Mono, monospace" font-size="14" fill="#4A4A52">TEXTBOOKS INDEXED</text>
+            <rect x="18" y="18" width="10" height="10" fill="#1883B1" />
+
+            <!-- Callout Frame 2: 1,137 -->
+            <rect x="306" y="176" width="276" height="146" fill="#F5F4F0" stroke="#17171A" stroke-width="1.5" />
+            <text x="322" y="204" font-family="Space Mono, monospace" font-size="14" font-weight="700" fill="#17171A" letter-spacing="0.5">DIKSHA DEDUPED</text>
+            <text x="322" y="278" font-family="Anton, Impact, sans-serif" font-size="74" fill="#17171A">1,137</text>
+            <text x="322" y="306" font-family="Space Mono, monospace" font-size="14" fill="#4A4A52">GHOSTS FILTERED</text>
+            <circle cx="568" cy="190" r="5" fill="#D71921" />
+
+            <!-- Connecting orthogonal vector trace -->
+            <polyline points="294,91 300,91 300,249 306,249" fill="none" stroke="#17171A" stroke-width="1.5" />
+            <rect x="296" y="166" width="8" height="8" fill="#17171A" />
+          </svg>
+
+          <div class="pipeline-flow-strip">
+            <div class="flow-node">01 SCRAPE</div>
+            <div class="flow-node">02 VERIFY</div>
+            <div class="flow-node">03 DEDUPE</div>
+            <div class="flow-node">04 .APKG</div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="writeup-footer">
+        <div class="two-col">
+          <div>
+            <div class="block-label"><span class="dot-cerulean"></span>03 / CURATION</div>
+            <p class="block-copy">
+              Validates 1,107+ NCERT books and deduplicates 1,137 DIKSHA records automatically.
+            </p>
+          </div>
+          <div>
+            <div class="block-label"><span class="dot-red"></span>04 / FLASHCARDS</div>
+            <p class="block-copy">
+              Compiles chapters into portable Anki .apkg decks synced directly to Atlas.
+            </p>
+          </div>
+        </div>
+
+        <div class="sheet-foot-note">
+          <span>NOVASLATE × ATLAS</span>
+          <span>PANEL 02 // PIPELINE</span>
+        </div>
+      </footer>
+    </section>
+
+    <!-- ============================================================
+         SHEET 03 — ATLAS OS
+         ============================================================ -->
+    <section class="sheet" id="sheet-03">
+      <div class="trim-mark trim-tl"></div>
+      <div class="trim-mark trim-tr"></div>
+      <div class="trim-mark trim-bl"></div>
+      <div class="trim-mark trim-br"></div>
+
+      <div>
+        <div class="meta-bar">
+          <span class="meta-tag"><span class="dot-red"></span>SHEET 03 / 04</span>
+          <span>FIRMWARE</span>
+          <span>A4 · 210×297MM</span>
+        </div>
+
+        <header class="hero-title-wrap">
+          <h1 class="hero-title">ATLAS OS</h1>
+        </header>
+      </div>
+
+      <div class="visual-stage">
+        <div class="atlas-os-chassis">
+          <div class="atlas-os-topbar">
+            <div class="atlas-os-brand">
+              <span class="dot-red"></span>
+              <span>ATLAS // NOTHING-OS</span>
+            </div>
+            <span>RUST · 320×240</span>
+          </div>
+
+          <div class="atlas-grid-2x2">
+            <div class="os-widget">
+              <div class="os-widget-head">
+                <span>APKG STORE</span>
+                <span class="os-widget-idx">01</span>
+              </div>
+              <img
+                src="../../Atlas/sim_out/frame_001_3x.png"
+                alt="Atlas OS APKG Store screen"
+              />
+            </div>
+
+            <div class="os-widget">
+              <div class="os-widget-head">
+                <span>SETTINGS</span>
+                <span class="os-widget-idx">02</span>
+              </div>
+              <img
+                src="../../Atlas/sim_out/frame_004_3x.png"
+                alt="Atlas OS Settings screen"
+              />
+            </div>
+
+            <div class="os-widget">
+              <div class="os-widget-head">
+                <span>MUSIC .MP3/.MP4</span>
+                <span class="os-widget-idx">03</span>
+              </div>
+              <img
+                src="../../Atlas/sim_out/frame_008_3x.png"
+                alt="Atlas OS Music MP3/MP4 player screen"
+              />
+            </div>
+
+            <div class="os-widget">
+              <div class="os-widget-head">
+                <span>SPACE SHOOTER</span>
+                <span class="os-widget-idx">04</span>
+              </div>
+              <img
+                src="../../Atlas/sim_out/frame_014_3x.png"
+                alt="Atlas OS Space Shooter screen"
+              />
+            </div>
+          </div>
+
+          <div class="atlas-os-status">
+            <span>SIM_OUT CAPTURE</span>
+            <span>SD:FATFS · OTA_0</span>
+          </div>
+        </div>
+      </div>
+
+      <footer class="writeup-footer">
+        <div class="one-col">
+          <div class="block-label"><span class="dot-red"></span>05 / POCKET OS</div>
+          <p class="block-copy">
+            Distraction-free Rust (no_std) handheld OS running offline .apkg flashcards, .mp3/.mp4 SD media playback, and Space Shooter.
+          </p>
+        </div>
+
+        <div class="sheet-foot-note">
+          <span>NOVASLATE × ATLAS</span>
+          <span>PANEL 03 // ATLAS OS</span>
+        </div>
+      </footer>
+    </section>
+
+    <!-- ============================================================
+         SHEET 04 — HARDWARE
+         ============================================================ -->
+    <section class="sheet" id="sheet-04">
+      <div class="trim-mark trim-tl"></div>
+      <div class="trim-mark trim-tr"></div>
+      <div class="trim-mark trim-bl"></div>
+      <div class="trim-mark trim-br"></div>
+
+      <div>
+        <div class="meta-bar">
+          <span class="meta-tag"><span class="dot-red"></span>SHEET 04 / 04</span>
+          <span>BLUEPRINT</span>
+          <span>A4 · 210×297MM</span>
+        </div>
+
+        <header class="hero-title-wrap">
+          <h1 class="hero-title">HARDWARE</h1>
+        </header>
+      </div>
+
+      <div class="visual-stage">
+        <div class="blueprint-box">
+          <div class="blueprint-head">
+            <span>FIG 4.1 // ATLAS 2D ORTHO</span>
+            <span>SCALE 1:1.2</span>
+          </div>
+
+          <!-- Crisp 2D black-on-cream technical SVG blueprint (all SVG text >= 14 units = 12pt+) -->
+          <svg viewBox="0 0 600 285" width="100%" xmlns="http://www.w3.org/2000/svg" aria-label="2D technical blueprint of Atlas handheld hardware">
+            <g stroke="#17171A" stroke-opacity="0.1" stroke-width="0.6">
+              <line x1="60" y1="8" x2="60" y2="277" />
+              <line x1="180" y1="8" x2="180" y2="277" />
+              <line x1="300" y1="8" x2="300" y2="277" />
+              <line x1="420" y1="8" x2="420" y2="277" />
+              <line x1="540" y1="8" x2="540" y2="277" />
+              <line x1="10" y1="50" x2="590" y2="50" />
+              <line x1="10" y1="140" x2="590" y2="140" />
+              <line x1="10" y1="230" x2="590" y2="230" />
+            </g>
+
+            <!-- Outer Enclosure Chassis -->
+            <rect x="46" y="16" width="460" height="232" rx="16" fill="#F5F4F0" stroke="#17171A" stroke-width="2" />
+            <rect x="54" y="24" width="444" height="216" rx="11" fill="none" stroke="#17171A" stroke-width="0.75" stroke-dasharray="4 3" />
+
+            <!-- Top-Left: 2040 Speaker Vent Matrix -->
+            <g stroke="#17171A" stroke-width="1.4" fill="none">
+              <line x1="80" y1="58" x2="96" y2="74" />
+              <line x1="80" y1="72" x2="96" y2="88" />
+              <line x1="80" y1="86" x2="96" y2="102" />
+              <line x1="80" y1="100" x2="96" y2="116" />
+              <line x1="80" y1="114" x2="96" y2="130" />
+              <line x1="120" y1="58" x2="104" y2="74" />
+              <line x1="120" y1="72" x2="104" y2="88" />
+              <line x1="120" y1="86" x2="104" y2="102" />
+              <line x1="120" y1="100" x2="104" y2="116" />
+              <line x1="120" y1="114" x2="104" y2="130" />
+            </g>
+            <text x="100" y="46" text-anchor="middle" font-family="Space Mono, monospace" font-size="14" font-weight="700" fill="#17171A">SPKR</text>
+
+            <!-- Top-Center: ILI9341 320x240 TFT Display -->
+            <rect x="156" y="34" width="222" height="126" fill="#FFFFFF" stroke="#17171A" stroke-width="1.8" />
+            <rect x="164" y="42" width="206" height="110" fill="#F5F4F0" stroke="#17171A" stroke-width="1" />
+            <line x1="267" y1="42" x2="267" y2="152" stroke="#17171A" stroke-width="0.6" stroke-dasharray="3 3" />
+            <line x1="164" y1="97" x2="370" y2="97" stroke="#17171A" stroke-width="0.6" stroke-dasharray="3 3" />
+            <text x="267" y="92" text-anchor="middle" font-family="Space Mono, monospace" font-size="16" font-weight="700" fill="#17171A">ILI9341 TFT</text>
+            <text x="267" y="114" text-anchor="middle" font-family="Space Mono, monospace" font-size="14" font-weight="700" fill="#17171A">320 × 240 PX</text>
+
+            <!-- Bottom-Left: Analog Joystick -->
+            <circle cx="100" cy="204" r="22" fill="#FFFFFF" stroke="#17171A" stroke-width="1.6" />
+            <circle cx="100" cy="204" r="13" fill="#F5F4F0" stroke="#17171A" stroke-width="1.2" />
+            <line x1="74" y1="204" x2="126" y2="204" stroke="#17171A" stroke-width="0.7" />
+            <line x1="100" y1="178" x2="100" y2="230" stroke="#17171A" stroke-width="0.7" />
+            <circle cx="100" cy="204" r="3.5" fill="#D71921" />
+            <text x="100" y="170" text-anchor="middle" font-family="Space Mono, monospace" font-size="14" font-weight="700" fill="#17171A">JOYSTICK</text>
+
+            <!-- Bottom-Center: 4x Outemu Switches (A / B / C / D) -->
+            <rect x="156" y="190" width="186" height="42" rx="4" fill="#FFFFFF" stroke="#17171A" stroke-width="1.4" />
+            <rect x="166" y="196" width="30" height="30" rx="2" fill="#F5F4F0" stroke="#17171A" stroke-width="1.2" />
+            <text x="181" y="216" text-anchor="middle" font-family="Space Mono, monospace" font-size="15" font-weight="700" fill="#17171A">A</text>
+            <rect x="211" y="196" width="30" height="30" rx="2" fill="#F5F4F0" stroke="#17171A" stroke-width="1.2" />
+            <text x="226" y="216" text-anchor="middle" font-family="Space Mono, monospace" font-size="15" font-weight="700" fill="#17171A">B</text>
+            <rect x="256" y="196" width="30" height="30" rx="2" fill="#F5F4F0" stroke="#17171A" stroke-width="1.2" />
+            <text x="271" y="216" text-anchor="middle" font-family="Space Mono, monospace" font-size="15" font-weight="700" fill="#17171A">C</text>
+            <rect x="301" y="196" width="30" height="30" rx="2" fill="#F5F4F0" stroke="#17171A" stroke-width="1.2" />
+            <text x="316" y="216" text-anchor="middle" font-family="Space Mono, monospace" font-size="15" font-weight="700" fill="#17171A">D</text>
+            <text x="249" y="182" text-anchor="middle" font-family="Space Mono, monospace" font-size="14" font-weight="700" fill="#17171A">4× OUTEMU</text>
+
+            <!-- Right Side: Hot-Swap Side Compute Pak Dock (SPI3) -->
+            <rect x="394" y="116" width="98" height="116" rx="3" fill="#FFFFFF" stroke="#17171A" stroke-width="1.6" />
+            <rect x="402" y="124" width="82" height="100" fill="#F5F4F0" stroke="#17171A" stroke-width="1" />
+            <g fill="#17171A">
+              <rect x="412" y="130" width="4" height="11" />
+              <rect x="421" y="130" width="4" height="11" />
+              <rect x="430" y="130" width="4" height="11" />
+              <rect x="439" y="130" width="4" height="11" />
+              <rect x="448" y="130" width="4" height="11" />
+              <rect x="457" y="130" width="4" height="11" />
+              <rect x="466" y="130" width="4" height="11" />
+            </g>
+            <text x="443" y="168" text-anchor="middle" font-family="Space Mono, monospace" font-size="14" font-weight="700" fill="#17171A">COMPUTE</text>
+            <text x="443" y="187" text-anchor="middle" font-family="Space Mono, monospace" font-size="14" font-weight="700" fill="#17171A">DOCK</text>
+            <text x="443" y="208" text-anchor="middle" font-family="Space Mono, monospace" font-size="14" font-weight="700" fill="#D71921">SPI3</text>
+
+            <!-- Top-Right: ESP32-S3-N16R8 Internal Callout -->
+            <rect x="394" y="34" width="98" height="68" fill="none" stroke="#17171A" stroke-width="1" stroke-dasharray="3 2" />
+            <text x="443" y="64" text-anchor="middle" font-family="Space Mono, monospace" font-size="14" font-weight="700" fill="#17171A">ESP32-S3</text>
+            <text x="443" y="84" text-anchor="middle" font-family="Space Mono, monospace" font-size="14" fill="#17171A">N16R8</text>
+
+            <!-- Side Compute Pak External Leader -->
+            <line x1="506" y1="174" x2="532" y2="174" stroke="#17171A" stroke-width="1.5" />
+            <circle cx="506" cy="174" r="4" fill="#D71921" />
+            <text x="538" y="170" font-family="Space Mono, monospace" font-size="14" font-weight="700" fill="#17171A">SIDE</text>
+            <text x="538" y="188" font-family="Space Mono, monospace" font-size="14" font-weight="700" fill="#17171A">DOCK</text>
+
+            <!-- Overall Dimension Line (Bottom) -->
+            <line x1="46" y1="268" x2="506" y2="268" stroke="#17171A" stroke-width="1" />
+            <line x1="46" y1="256" x2="46" y2="276" stroke="#17171A" stroke-width="1" />
+            <line x1="506" y1="256" x2="506" y2="276" stroke="#17171A" stroke-width="1" />
+            <rect x="206" y="258" width="140" height="22" fill="#F5F4F0" />
+            <text x="276" y="273" text-anchor="middle" font-family="Space Mono, monospace" font-size="14" font-weight="700" fill="#17171A">ATLAS REV.02</text>
+          </svg>
+        </div>
+
+        <table class="spec-table">
+          <tbody>
+            <tr>
+              <th>MCU</th>
+              <td>ESP32-S3-N16R8 (16MB / 8MB PSRAM)</td>
+            </tr>
+            <tr>
+              <th>DISPLAY</th>
+              <td>ILI9341 320×240 TFT + SD (SPI2)</td>
+            </tr>
+            <tr>
+              <th>CONTROLS</th>
+              <td>Joystick + 4× Outemu (A/B/C/D)</td>
+            </tr>
+            <tr>
+              <th>AUDIO</th>
+              <td>MAX98357A + 2040 Spkr · INMP441</td>
+            </tr>
+            <tr>
+              <th>POWER</th>
+              <td>4000 mAh LiPo + TP4056 5V Boost</td>
+            </tr>
+            <tr>
+              <th>DOCK</th>
+              <td>Hot-Swap Compute Pak (SPI3)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <footer class="writeup-footer writeup-footer--compact">
+        <div class="sheet-foot-note" style="margin-top: 0; border-top: none; padding-top: 0;">
+          <span>NOVASLATE × ATLAS</span>
+          <span>PANEL 04 // HARDWARE</span>
+        </div>
+      </footer>
+    </section>
+  </main>
+
+  <script>
+    // Populate deterministic monochrome dot-matrix / stipple grid on Sheet 02
+    (function renderStippleGrid() {
+      const group = document.getElementById('stipple-dots');
+      if (!group) return;
+      const svgNS = 'http://www.w3.org/2000/svg';
+      const cols = 48;
+      const rows = 27;
+      const startX = 14;
+      const startY = 14;
+      const stepX = 12.2;
+      const stepY = 12.0;
+
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const cx = startX + c * stepX;
+          const cy = startY + r * stepY;
+          const wave = Math.sin(c * 0.22 + r * 0.18) * 0.5 + 0.5;
+          const isAccent = (c === 11 && r === 15) || (c === 36 && r === 8);
+          const radius = isAccent ? 3.2 : (0.9 + wave * 2.1);
+          const dot = document.createElementNS(svgNS, 'circle');
+          dot.setAttribute('cx', cx.toFixed(1));
+          dot.setAttribute('cy', cy.toFixed(1));
+          dot.setAttribute('r', radius.toFixed(2));
+          dot.setAttribute('fill', isAccent ? '#1883B1' : '#17171A');
+          if (!isAccent && wave < 0.25) {
+            dot.setAttribute('fill-opacity', '0.28');
+          }
+          group.appendChild(dot);
+        }
+      }
+    })();
+  </script>
+</body>
+</html>

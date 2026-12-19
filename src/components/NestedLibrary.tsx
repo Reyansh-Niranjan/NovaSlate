@@ -477,7 +477,7 @@ export const NestedLibrary: React.FC<NestedLibraryProps> = ({
               placeholder="Search catalog across classes..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="auth-input-field !rounded-full pl-10 pr-9 text-xs sm:text-sm font-medium bg-card border-border/80"
+              className="auth-input-field !rounded-full !pl-10 !pr-9 text-xs sm:text-sm font-medium bg-card border-border/80"
             />
             {searchQuery && (
               <button

@@ -151,11 +151,13 @@ export async function detectGraphicsCapabilities(): Promise<GpuCapabilities> {
         const ctx2d = probeCanvas.getContext('2d');
         if (ctx2d) supportsCanvas2D = true;
       } catch {}
+      probeCanvas.width = 0;
+      probeCanvas.height = 0;
     } catch {}
 
     // 3. Select optimal backend based on client browser capability
-    let backend: GraphicsBackend = 'css';
-    let reason = '';
+    let backend: GraphicsBackend;
+    let reason: string;
 
     if (supportsWebGPU && sharedGpuDevice) {
       backend = 'webgpu';

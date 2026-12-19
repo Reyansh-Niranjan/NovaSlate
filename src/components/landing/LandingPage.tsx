@@ -4,7 +4,6 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 import { Header } from './Header';
-import { CustomScrollbar } from './CustomScrollbar';
 import { Hero } from './Hero';
 import { Usps } from './Usps';
 import { Work } from './Work';
@@ -29,7 +28,6 @@ export const LandingPage: React.FC<LandingPageProps> = ({
   onNavigateToDashboard,
   isLoggedIn = false,
 }) => {
-  const [lenisInstance, setLenisInstance] = useState<Lenis | null>(null);
   const [isContactOpen, setIsContactOpen] = useState(false);
   const [contactInitialData, setContactInitialData] = useState<any>(null);
   const [isShowreelOpen, setIsShowreelOpen] = useState(false);
@@ -77,8 +75,6 @@ export const LandingPage: React.FC<LandingPageProps> = ({
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
     });
-
-    setLenisInstance(lenis);
 
     lenis.on('scroll', ScrollTrigger.update);
 
@@ -128,9 +124,6 @@ export const LandingPage: React.FC<LandingPageProps> = ({
 
   return (
     <div className="landing-page-root relative min-h-screen bg-[var(--color-white-darker)] text-[#2b2b2b] selection:bg-[var(--color-accent)] selection:text-white">
-      {/* Custom Draggable Scrollbar */}
-      <CustomScrollbar lenis={lenisInstance} />
-
       {/* Header */}
       <Header
         onOpenContact={() => handleOpenContact()}

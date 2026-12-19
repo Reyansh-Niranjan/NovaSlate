@@ -1,0 +1,72 @@
+{
+  "sessions": {
+    "C:\\Users\\Reyansh\\.gemini\\antigravity\\brain\\19740365-607a-4343-aae9-c4c9c7d0a788\\.system_generated\\logs\\transcript_full.jsonl": {
+      "blocks": 1,
+      "lastFailureSummary": "[ESLint] 211:9  warning  Error: Calling setState synchronously within an effect can trigger cascading renders | [ESLint] 48:7   warning  Error: Calling setState synchronously within an effect can trigger cascading renders | [ESLint] 80:7   warning  Error: Calling setState synchronously within an eff",
+      "deletionGuardWarned": false,
+      "postEditExecWarned": false,
+      "updatedAt": 1796815115702
+    },
+    "C:\\Users\\Reyansh\\.gemini\\antigravity\\brain\\500272ed-625a-4141-ac47-9cc42c10643b\\.system_generated\\logs\\transcript_full.jsonl": {
+      "blocks": 1,
+      "lastFailureSummary": "[ESLint] 211:9  warning  Error: Calling setState synchronously within an effect can trigger cascading renders | [ESLint] 48:7   warning  Error: Calling setState synchronously within an effect can trigger cascading renders | [ESLint] 80:7   warning  Error: Calling setState synchronously within an eff",
+      "deletionGuardWarned": false,
+      "postEditExecWarned": false,
+      "updatedAt": 1796815115385
+    },
+    "C:\\Users\\Reyansh\\.gemini\\antigravity\\brain\\e49c6c57-842d-42f4-a789-8ab1756c1de5\\.system_generated\\logs\\transcript_full.jsonl": {
+      "blocks": 0,
+      "lastFailureSummary": "",
+      "deletionGuardWarned": false,
+      "postEditExecWarned": false,
+      "updatedAt": 1797011187450,
+      "tokenEfficiencyWarned": true
+    },
+    "C:\\Users\\Reyansh\\.gemini\\antigravity\\brain\\10e3f786-afc2-46c4-aafd-9d79cb992ca4\\.system_generated\\logs\\transcript_full.jsonl": {
+      "blocks": 0,
+      "lastFailureSummary": "",
+      "deletionGuardWarned": false,
+      "postEditExecWarned": false,
+      "updatedAt": 1796989752944
+    },
+    "C:\\Users\\Reyansh\\.gemini\\antigravity\\brain\\7dfd29fb-75a8-4dc7-8488-3efe0175149d\\.system_generated\\logs\\transcript_full.jsonl": {
+      "blocks": 0,
+      "lastFailureSummary": "",
+      "deletionGuardWarned": false,
+      "postEditExecWarned": false,
+      "updatedAt": 1797006315925
+    },
+    "C:\\Users\\Reyansh\\.gemini\\antigravity\\brain\\2bc1777a-b14c-461f-8825-4a06c26817ce\\.system_generated\\logs\\transcript_full.jsonl": {
+      "blocks": 0,
+      "lastFailureSummary": "",
+      "deletionGuardWarned": false,
+      "postEditExecWarned": false,
+      "tokenEfficiencyWarned": false,
+      "updatedAt": 1797007721978
+    },
+    "C:\\Users\\Reyansh\\.gemini\\antigravity\\brain\\e7fd1c73-f30b-40a2-9613-cdfe8ef743f9\\.system_generated\\logs\\transcript_full.jsonl": {
+      "blocks": 0,
+      "lastFailureSummary": "",
+      "deletionGuardWarned": false,
+      "postEditExecWarned": false,
+      "tokenEfficiencyWarned": false,
+      "updatedAt": 1797010075502
+    },
+    "C:\\Users\\Reyansh\\.gemini\\antigravity\\brain\\2d45f345-a0f2-4a43-b5e1-71209ea986b8\\.system_generated\\logs\\transcript_full.jsonl": {
+      "blocks": 2,
+      "lastFailureSummary": "[oxlint] help: Consider handling this error. | [oxlint] npm notice run oxlint eslint.config.js src/components/Dashboard.tsx src/components/NestedLibrary.tsx src/components/landing/Calculator.tsx src/components/landing/Catchphrase.tsx src/components/landing/ContactModal.tsx src/components/landing | D",
+      "deletionGuardWarned": false,
+      "postEditExecWarned": false,
+      "tokenEfficiencyWarned": true,
+      "updatedAt": 1797010376476
+    },
+    "C:\\Users\\Reyansh\\.gemini\\antigravity\\brain\\34ba99e5-b4de-467e-836e-ee68c85c5c1c\\.system_generated\\logs\\transcript_full.jsonl": {
+      "blocks": 1,
+      "lastFailureSummary": "[oxlint] help: Consider handling this error. | [oxlint] npm notice run oxlint eslint.config.js src/components/Dashboard.tsx src/components/NestedLibrary.tsx src/components/landing/Calculator.tsx src/components/landing/Catchphrase.tsx src/components/landing/ContactModal.tsx src/components/landing | R",
+      "deletionGuardWarned": false,
+      "postEditExecWarned": false,
+      "tokenEfficiencyWarned": true,
+      "updatedAt": 1797010722374
+    }
+  }
+}

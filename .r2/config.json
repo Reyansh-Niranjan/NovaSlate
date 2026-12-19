@@ -1,0 +1,24 @@
+{
+  "version": "3.0.0",
+  "repository": "Reyansh-Niranjan/r2",
+  "installed_at": "2026-11-25T21:09:31.6847966+05:30",
+  "updated_at": "2026-12-11T17:25:12.185Z",
+  "commands": [
+    "r2",
+    "r2-init",
+    "r2-plan",
+    "r2-code",
+    "r2-judge",
+    "r2-web",
+    "r2-cad"
+  ],
+  "specialists_mode": "all",
+  "specialists_dir": ".agents/r2-specialists",
+  "native_agents_dir": ".agents/agents",
+  "subagents_config": ".agents/r2-subagents.json",
+  "skill_gate_rule": ".agents/rules/r2-skill-gate.md",
+  "token_efficiency_rule": ".agents/rules/r2-token-efficiency.md",
+  "headless_critique_rule": ".agents/rules/r2-headless-critique.md",
+  "hooks_config": ".agents/hooks.json",
+  "status": "ready"
+}

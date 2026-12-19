@@ -1,0 +1,83 @@
+{
+  "url": "http://127.0.0.1:4400/#dashboard",
+  "timestamp": "2026-12-02T17:12:13.808Z",
+  "desktop": {
+    "overflowX": false,
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "isCompactActive": true,
+    "headerHeight": 61,
+    "h1Text": "Every textbook on your desk.",
+    "smallTargetsCount": 7,
+    "smallTargets": [
+      {
+        "text": "NovaSlate",
+        "w": 101,
+        "h": 24
+      },
+      {
+        "text": "Library",
+        "w": 105,
+        "h": 28
+      },
+      {
+        "text": "Peer Community",
+        "w": 158,
+        "h": 28
+      },
+      {
+        "text": "",
+        "w": 28,
+        "h": 28
+      },
+      {
+        "text": "",
+        "w": 28,
+        "h": 28
+      },
+      {
+        "text": "All Classes",
+        "w": 110,
+        "h": 28
+      },
+      {
+        "text": "Class 10",
+        "w": 97,
+        "h": 28
+      }
+    ]
+  },
+  "mobile": {
+    "overflowX": false,
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "isCompactActive": true,
+    "tabs": [
+      {
+        "label": "Library",
+        "lines": 2,
+        "h": 28
+      },
+      {
+        "label": "Peer Community",
+        "lines": 2,
+        "h": 28
+      }
+    ]
+  },
+  "reducedMotion": {
+    "hiddenH1Count": 0
+  },
+  "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Access to fetch at 'https://archive.org/download/novaslate-ncert-library/Class%2010/Social%20Science/Social%20Science%20-%20India%20and%20Contemporary%20World.pdf' from origin 'http://127.0.0.1:4400' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+    "Failed to load resource: net::ERR_FAILED",
+    "Access to fetch at 'https://archive.org/download/novaslate-ncert-library/Class%2010/Science/Science%20-%20Chapter%201%20Chemical%20Reactions.pdf' from origin 'http://127.0.0.1:4400' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+    "Failed to load resource: net::ERR_FAILED",
+    "Access to fetch at 'https://archive.org/download/novaslate-ncert-library/Class%2010/English/English%20-%20First%20Flight.pdf' from origin 'http://127.0.0.1:4400' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+    "Failed to load resource: net::ERR_FAILED",
+    "Access to fetch at 'https://archive.org/download/novaslate-ncert-library/Class%2010/Mathematics/Mathematics%20-%20Chapter%201%20Real%20Numbers.pdf' from origin 'http://127.0.0.1:4400' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+    "Failed to load resource: net::ERR_FAILED"
+  ],
+  "pageErrors": []
+}

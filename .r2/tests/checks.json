@@ -1,0 +1,59 @@
+{
+  "$schema": "https://r2.local/schemas/checks.v1.json",
+  "allowDepUpgrade": true,
+  "ignorePaths": [
+    "node_modules",
+    ".venv",
+    "site-packages"
+  ],
+  "checks": [
+    {
+      "id": "typecheck",
+      "name": "TypeScript Build Check",
+      "category": "typecheck",
+      "command": "npx tsc -b",
+      "enabled": true,
+      "timeoutMs": 60000
+    },
+    {
+      "id": "lint",
+      "name": "ESLint",
+      "category": "lint",
+      "command": "npx eslint . --quiet",
+      "enabled": true,
+      "timeoutMs": 60000
+    },
+    {
+      "id": "oxlint",
+      "name": "Oxlint (@cloudflare/oxlint-config)",
+      "category": "lint",
+      "command": "npx oxlint --quiet",
+      "enabled": true,
+      "timeoutMs": 60000
+    },
+    {
+      "id": "tests",
+      "name": "Node Native TypeScript Tests",
+      "category": "tests",
+      "command": "node --localstorage-file=node_modules/.cache/node-localstorage --experimental-strip-types --test tests/**/*.test.ts",
+      "enabled": true,
+      "timeoutMs": 60000
+    },
+    {
+      "id": "build",
+      "name": "Vite Production Build",
+      "category": "build",
+      "command": "npm run build",
+      "enabled": true,
+      "timeoutMs": 120000
+    },
+    {
+      "id": "audit",
+      "name": "npm Dependency Audit",
+      "category": "audit",
+      "command": "npm audit --audit-level=high",
+      "enabled": false,
+      "timeoutMs": 60000
+    }
+  ]
+}
