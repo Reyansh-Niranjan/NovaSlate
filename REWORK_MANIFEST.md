@@ -70,7 +70,7 @@ Buckets: `TODO` | `KEEP` (Copy full) | `REWORK` (Copy verbatim, rework later) | 
 | `src/assets/react.svg` | SCRATCH | Unused Vite starter asset |
 | `src/assets/vite.svg` | SCRATCH | Unused Vite starter asset |
 | `src/components/Dashboard.tsx` | REMADE | Replaced 65-line GSAP modal timeline with AnimatePresence; reused Button component; generated STUDENT_GRADES cleanly |
-| `src/components/ErrorBoundary.tsx` | KEEP | Copied verbatim from main |
+| `src/components/ErrorBoundary.tsx` | REMADE | Removed (error as any) cast, redundant constructor, extracted shouldShowDebugDetails & CHUNK_ERROR_RE |
 | `src/components/Footer.tsx` | REMADE | Replaced raw --pomelli-crimson var with semantic destructive token; mapped repeated links |
 | `src/components/Header.tsx` | REMADE | Dropped unused gsap/ScrollToPlugin dep, unused headerRef, and dead interactive-tap class |
 | `src/components/landing/Calculator.tsx` | SCRATCH | Orphaned component (0 imports in src/) |
@@ -113,16 +113,16 @@ Buckets: `TODO` | `KEEP` (Copy full) | `REWORK` (Copy verbatim, rework later) | 
 | `src/flute/scenes/novaslate-zach.tsx` | SCRATCH | Removed Flute scene |
 | `src/index.css` | REMADE | Dropped duplicate Google Fonts @import, fonts.css import, 2 duplicate reduced-motion blocks, and 59 unused CSS classes |
 | `src/lib/curriculumCatalog.ts` | REMADE | Removed StudyOS imports (studyosCatalog.ts dropped); stubbed catalog lookups for rebuilt scraper |
-| `src/lib/gpuDetector.ts` | KEEP | Copied verbatim from main |
-| `src/lib/performanceOptimizer.ts` | KEEP | Copied verbatim from main |
+| `src/lib/gpuDetector.ts` | REMADE | Dropped window.__NOVASLATE_GRAPHICS__ global, styled console.info banner, and all as any casts; added tryProbe & AdapterWithInfo |
+| `src/lib/performanceOptimizer.ts` | REMADE | Dropped unused ZERO_CPU_BAYER_* SVGs, unused CustomEvent dispatch, redundant clearRect after 0x0 resize, and console.debug spam; extracted resolveTier & readStoredPreference |
 | `src/lib/readingEngine.ts` | REMADE | Replaced any in RenderQueue with CancelableRenderTask; simplified theme cycling |
 | `src/lib/studyKitStore.ts` | SCRATCH | User confirmed: drop StudyOS completely |
 | `src/lib/studyos.ts` | SCRATCH | User confirmed: drop StudyOS completely (compat wrapper) |
 | `src/lib/studyosCatalog.ts` | SCRATCH | User confirmed: drop StudyOS completely (4,282 lines removed) |
 | `src/lib/supabaseClient.ts` | REMADE | Removed globalThis as any casts; clean import.meta.env fallback |
 | `src/lib/userBooks.ts` | REMADE | Clean typed IndexedDB store; identical API and behavior |
-| `src/lib/utils.ts` | KEEP | Copied verbatim from main |
-| `src/lib/webglBudget.ts` | KEEP | Copied verbatim from main |
+| `src/lib/utils.ts` | REMADE | Clean-room rewrite with explicit string return type and repo formatting |
+| `src/lib/webglBudget.ts` | REMADE | Removed unreachable maxAllowed <= 0 check and redundant has()+get() double lookup |
 | `src/main.tsx` | REMADE | Removed FluteProjectPreview import and dev wrapper |
 | `src/styles/buttons.css` | REMADE | Removed redundant !important overrides and unused duplicate props |
 | `src/styles/fonts.css` | SCRATCH | Dropped: 8-line empty comment with 0 CSS rules |
@@ -310,7 +310,7 @@ Buckets: `TODO` | `KEEP` (Copy full) | `REWORK` (Copy verbatim, rework later) | 
 | `novaslate-zach-vert.mp4` | SCRATCH | Root promo video render |
 | `plan.md` | SCRATCH | Legacy report/plan or Flute doc from main |
 | `poster/novaslate-atlas-4panel-a4.html` | SCRATCH | Standalone print poster artifact |
-| `PRODUCT.md` | SCRATCH | Removed per user decision |
+| `PRODUCT.md` | KEEP | Copied verbatim from main |
 | `public/bubbledrop_75s.mp3` | SCRATCH | Skipped; bubbledrop media/analysis removed |
 | `public/catalog.json` | SCRATCH | Generated catalog; rebuild alongside new scraper |
 | `public/esp32_device.jpeg` | KEEP | Copied verbatim from main |
@@ -406,7 +406,7 @@ Buckets: `TODO` | `KEEP` (Copy full) | `REWORK` (Copy verbatim, rework later) | 
 | `public/web_hub_preview.jpg` | KEEP | Copied verbatim from main |
 | `R2_AUDIT_REPORT.md` | SCRATCH | Legacy report/plan or Flute doc from main |
 | `R2_REMEDIATION_REPORT.md` | SCRATCH | Legacy report/plan or Flute doc from main |
-| `README.md` | SCRATCH | Removed per user decision |
+| `README.md` | KEEP | Copied verbatim from main |
 | `reports/migration/final-verification.md` | SCRATCH | Historical migration report |
 | `reports/migration/ia-to-ncert-migration.md` | SCRATCH | Historical migration report |
 | `scraper/tests/fixtures/textbook.php.html` | SCRATCH | Scraper is being rebuilt from scratch |
@@ -417,5 +417,5 @@ Buckets: `TODO` | `KEEP` (Copy full) | `REWORK` (Copy verbatim, rework later) | 
 | `scraper/tests/test_ncert_scraper.py` | SCRATCH | Scraper is being rebuilt from scratch |
 | `SKILLS_REPORT.md` | SCRATCH | Legacy report/plan or Flute doc from main |
 | `tests/architecture_modules.test.ts` | REMADE | Removed dropped StudyOS/studyKitStore tests; added empty/null boundary checks |
-| `tests/gpuDetector.test.ts` | KEEP | Copied verbatim from main |
-| `tests/performanceOptimizer.test.ts` | KEEP | Copied verbatim from main |
+| `tests/gpuDetector.test.ts` | SCRATCH | Removed per user request |
+| `tests/performanceOptimizer.test.ts` | SCRATCH | Removed per user request |
