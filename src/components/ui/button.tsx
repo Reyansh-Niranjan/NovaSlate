@@ -1,12 +1,17 @@
 import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
-import { cn } from "@/lib/utils";
+
+function cn(...classes: Array<string | false | null | undefined>): string {
+  return classes.filter(Boolean).join(" ");
+}
 
 function extractText(node: React.ReactNode): string {
   if (typeof node === "string") return node;
   if (typeof node === "number") return String(node);
-  if (Array.isArray(node)) return node.map(extractText).filter(Boolean).join(" ").trim();
-  if (React.isValidElement<{ children?: React.ReactNode }>(node) && node.props.children) {
+  if (Array.isArray(node)) {
+    return node.map(extractText).filter(Boolean).join(" ").trim();
+  }
+  if (React.isValidElement<{ children?: React.ReactNode }>(node)) {
     return extractText(node.props.children);
   }
   return "";
@@ -47,8 +52,19 @@ export interface ButtonProps
 }
 
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ className, variant = "default", size = "default", children, dataText, type = "button", ...props }, ref) => {
-    const text = dataText || extractText(children);
+  (
+    {
+      className,
+      variant = "default",
+      size = "default",
+      children,
+      dataText,
+      type = "button",
+      ...props
+    },
+    ref
+  ) => {
+    const text = dataText ?? extractText(children);
 
     return (
       <button

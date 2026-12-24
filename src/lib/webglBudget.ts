@@ -15,10 +15,7 @@ const activeContexts = new Map<string, ContextEntry>();
 
 export function getMaxWebGlContextBudget(): number {
   if (shouldBypassShaders()) return 0;
-  const tier = getPerformanceTier();
-  if (tier === "low") return 1;
-  if (tier === "medium") return 2;
-  return 4;
+  return getPerformanceTier() === "medium" ? 2 : 4;
 }
 
 export function acquireWebGlSlot(id: string): boolean {
@@ -71,8 +68,8 @@ export function releaseWebGlSlot(
   evict = false
 ): void {
   const entry = activeContexts.get(id);
-  const contextToFree = gl || entry?.gl;
-  const canvasToFree = canvas || entry?.canvas;
+  const contextToFree = gl ?? entry?.gl;
+  const canvasToFree = canvas ?? entry?.canvas;
 
   if (evict && contextToFree && !contextToFree.isContextLost()) {
     try {

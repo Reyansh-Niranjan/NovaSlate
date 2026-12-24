@@ -65,17 +65,17 @@ Buckets: `TODO` | `KEEP` (Copy full) | `REWORK` (Copy verbatim, rework later) | 
 
 | File | Bucket | Notes |
 | :--- | :---: | :--- |
-| `src/App.tsx` | REMADE | Extracted navigateToView helper; dropped 3 redundant empty catch blocks and duplicated hash/pushState mutations |
+| `src/App.tsx` | REMADE | Cleaned dead imports/routes after Step 1 reset; renders LandingPage + Supabase session listener only |
 | `src/assets/hero.png` | SCRATCH | Unused Vite starter asset |
 | `src/assets/react.svg` | SCRATCH | Unused Vite starter asset |
 | `src/assets/vite.svg` | SCRATCH | Unused Vite starter asset |
-| `src/components/Dashboard.tsx` | REMADE | Replaced 65-line GSAP modal timeline with AnimatePresence; reused Button component; generated STUDENT_GRADES cleanly |
-| `src/components/ErrorBoundary.tsx` | REMADE | Removed (error as any) cast, redundant constructor, extracted shouldShowDebugDetails & CHUNK_ERROR_RE |
-| `src/components/Footer.tsx` | REMADE | Replaced raw --pomelli-crimson var with semantic destructive token; mapped repeated links |
-| `src/components/Header.tsx` | REMADE | Dropped unused gsap/ScrollToPlugin dep, unused headerRef, and dead interactive-tap class |
+| `src/components/Dashboard.tsx` | SCRATCH | Deleted in staged REWORK reset (Step 1) |
+| `src/components/ErrorBoundary.tsx` | SCRATCH | Deleted in staged REWORK reset (Step 1) |
+| `src/components/Footer.tsx` | SCRATCH | Deleted in staged REWORK reset (Step 1) |
+| `src/components/Header.tsx` | SCRATCH | Deleted in staged REWORK reset (Step 1) |
 | `src/components/landing/Calculator.tsx` | SCRATCH | Orphaned component (0 imports in src/) |
-| `src/components/landing/Catchphrase.tsx` | REWORK | Active landing module transferred as working base (ready for visual polish) |
-| `src/components/landing/ContactModal.tsx` | REWORK | Active landing module transferred as working base (ready for visual polish) |
+| `src/components/landing/Catchphrase.tsx` | REMADE | Code-only optimization: rAF-throttled resize listener with cleanup cancel (zero design changes) |
+| `src/components/landing/ContactModal.tsx` | REMADE | Code-only optimization: typed ContactInitialData, removed unused isAnimatingRef & redundant window checks (zero design changes) |
 | `src/components/landing/CustomScrollbar.tsx` | SCRATCH | Orphaned component (0 imports in src/) |
 | `src/components/landing/ExecutionCanvas.tsx` | SCRATCH | Orphaned component (0 imports in src/) |
 | `src/components/landing/Faq.tsx` | REWORK | Active landing module transferred as working base (ready for visual polish) |
@@ -93,43 +93,43 @@ Buckets: `TODO` | `KEEP` (Copy full) | `REWORK` (Copy verbatim, rework later) | 
 | `src/components/landing/UspAssets/Continuity.tsx` | REWORK | Active landing module transferred as working base (ready for visual polish) |
 | `src/components/landing/UspAssets/Experience.tsx` | REWORK | Active landing module transferred as working base (ready for visual polish) |
 | `src/components/landing/UspAssets/syncRunner.ts` | REWORK | Active landing module transferred as working base (ready for visual polish) |
-| `src/components/landing/Usps.tsx` | REWORK | Active landing module transferred as working base (ready for visual polish) |
+| `src/components/landing/Usps.tsx` | REMADE | Code-only optimization: replaced CSS var as any cast with React.CSSProperties (zero design changes) |
 | `src/components/landing/Work.tsx` | REWORK | Active landing module transferred as working base (ready for visual polish) |
-| `src/components/LoginModal.tsx` | REMADE | Shrank 913 -> ~380 lines; replaced GSAP timeline & lenis hacks with AnimatePresence; typed AuthMode union (kept forgot-password, removed as any) |
-| `src/components/NestedLibrary.tsx` | REMADE | Shrank 1048 -> ~420 lines; removed StudyOS onOpenStudyHub/resolveBookMatch/isBoardClass dead code and unused icons; typed PDFDocumentLoadingTask |
-| `src/components/PdfReader.tsx` | REMADE | Removed all StudyOS/PYQ/cheatsheet/flashcard code (~230 lines) and reused READING_THEMES from readingEngine.ts; typed catch/page cleanly |
-| `src/components/PeerCommunity/CommunityHub.tsx` | REMADE | Removed third-party repo label; deduplicated tab/leaderboard/buddy markup into constants |
-| `src/components/PrivacyPolicy.tsx` | REMADE | Removed dead safe-bottom class |
-| `src/components/TermsOfService.tsx` | REMADE | Removed dead safe-bottom class |
-| `src/components/ThemeToggle.tsx` | REMADE | Removed duplicate document.body theme attributes; simplified icon transition |
-| `src/components/ui/button.tsx` | REMADE | Removed unused asChild prop and as any casts in extractText |
+| `src/components/LoginModal.tsx` | REMADE | Remade cleanly by Subagent 2 against PRODUCT.md & novaslate_editorial.css tokens; zero broken refs |
+| `src/components/NestedLibrary.tsx` | SCRATCH | Deleted in staged REWORK reset (Step 1) |
+| `src/components/PdfReader.tsx` | SCRATCH | Deleted in staged REWORK reset (Step 1) |
+| `src/components/PeerCommunity/CommunityHub.tsx` | REMADE | Remade cleanly by Subagent 2 against remaining scope & tokens; minimal, typed |
+| `src/components/PrivacyPolicy.tsx` | SCRATCH | Deleted in staged REWORK reset (Step 1; legal pages later) |
+| `src/components/TermsOfService.tsx` | SCRATCH | Deleted in staged REWORK reset (Step 1; legal pages later) |
+| `src/components/ThemeToggle.tsx` | REMADE | Remade cleanly by Subagent 2; minimal, typed, zero broken refs |
+| `src/components/ui/button.tsx` | REMADE | Remade cleanly by Subagent 2; inlined cn helper (removed deleted @/lib/utils import) |
 | `src/data/content.ts` | REMADE | Cleaned formatting/types; audit unused fields in Phase 4 landing remake |
-| `src/data/curriculumCards.ts` | REMADE | Replaced legacy font names (Proxima Nova/Lato) with Work Sans/Lexend/JetBrains Mono |
+| `src/data/curriculumCards.ts` | SCRATCH | Deleted in staged REWORK reset (Step 1) |
 | `src/flute/catalog.js` | SCRATCH | Removed Flute dev video preview tool |
 | `src/flute/ProjectPreview.tsx` | SCRATCH | Removed Flute dev video preview tool |
 | `src/flute/scenes/novaslate-carl.scene.json` | SCRATCH | Removed Flute scene |
 | `src/flute/scenes/novaslate-carl.tsx` | SCRATCH | Removed Flute scene |
 | `src/flute/scenes/novaslate-zach.scene.json` | SCRATCH | Removed Flute scene |
 | `src/flute/scenes/novaslate-zach.tsx` | SCRATCH | Removed Flute scene |
-| `src/index.css` | REMADE | Dropped duplicate Google Fonts @import, fonts.css import, 2 duplicate reduced-motion blocks, and 59 unused CSS classes |
-| `src/lib/curriculumCatalog.ts` | REMADE | Removed StudyOS imports (studyosCatalog.ts dropped); stubbed catalog lookups for rebuilt scraper |
-| `src/lib/gpuDetector.ts` | REMADE | Dropped window.__NOVASLATE_GRAPHICS__ global, styled console.info banner, and all as any casts; added tryProbe & AdapterWithInfo |
-| `src/lib/performanceOptimizer.ts` | REMADE | Dropped unused ZERO_CPU_BAYER_* SVGs, unused CustomEvent dispatch, redundant clearRect after 0x0 resize, and console.debug spam; extracted resolveTier & readStoredPreference |
-| `src/lib/readingEngine.ts` | REMADE | Replaced any in RenderQueue with CancelableRenderTask; simplified theme cycling |
+| `src/index.css` | SCRATCH | Deleted in staged REWORK reset (Step 1) |
+| `src/lib/curriculumCatalog.ts` | SCRATCH | Deleted in staged REWORK reset (Step 1) |
+| `src/lib/gpuDetector.ts` | REMADE | Fresh minimal rewrite; identical exports, zero dead code, SSR-safe |
+| `src/lib/performanceOptimizer.ts` | REMADE | Fresh minimal rewrite; identical exports, extracted matchMediaFlag, zero dead code |
+| `src/lib/readingEngine.ts` | SCRATCH | Deleted in staged REWORK reset (Step 1) |
 | `src/lib/studyKitStore.ts` | SCRATCH | User confirmed: drop StudyOS completely |
 | `src/lib/studyos.ts` | SCRATCH | User confirmed: drop StudyOS completely (compat wrapper) |
 | `src/lib/studyosCatalog.ts` | SCRATCH | User confirmed: drop StudyOS completely (4,282 lines removed) |
 | `src/lib/supabaseClient.ts` | REMADE | Removed globalThis as any casts; clean import.meta.env fallback |
-| `src/lib/userBooks.ts` | REMADE | Clean typed IndexedDB store; identical API and behavior |
-| `src/lib/utils.ts` | REMADE | Clean-room rewrite with explicit string return type and repo formatting |
-| `src/lib/webglBudget.ts` | REMADE | Removed unreachable maxAllowed <= 0 check and redundant has()+get() double lookup |
-| `src/main.tsx` | REMADE | Removed FluteProjectPreview import and dev wrapper |
-| `src/styles/buttons.css` | REMADE | Removed redundant !important overrides and unused duplicate props |
+| `src/lib/userBooks.ts` | SCRATCH | Deleted in staged REWORK reset (Step 1) |
+| `src/lib/utils.ts` | SCRATCH | Deleted in staged REWORK reset (Step 1) |
+| `src/lib/webglBudget.ts` | REMADE | Fresh minimal rewrite; removed unreachable low-tier branch, identical exports |
+| `src/main.tsx` | REMADE | Switched CSS import from deleted index.css to styles/novaslate_editorial.css |
+| `src/styles/buttons.css` | SCRATCH | Deleted in staged REWORK reset (Step 1) |
 | `src/styles/fonts.css` | SCRATCH | Dropped: 8-line empty comment with 0 CSS rules |
-| `src/styles/modal.css` | REMADE | Removed legacy incredibles comments; grouped responsive media queries |
+| `src/styles/modal.css` | SCRATCH | Deleted in staged REWORK reset (Step 1) |
 | `src/styles/novaslate_editorial.css` | REWORK | Copied as Phase 4 landing reference; trim unused selectors with landing audit |
 | `src/styles/scrollbar.css` | SCRATCH | Removed: only used by orphaned CustomScrollbar.tsx |
-| `src/styles/variables.css` | REMADE | Removed duplicate hex palette tokens; aliased to index.css tokens |
+| `src/styles/variables.css` | SCRATCH | Deleted in staged REWORK reset (Step 1) |
 
 ## 4. Tests, Docs, Assets & Other
 
@@ -314,34 +314,34 @@ Buckets: `TODO` | `KEEP` (Copy full) | `REWORK` (Copy verbatim, rework later) | 
 | `public/bubbledrop_75s.mp3` | SCRATCH | Skipped; bubbledrop media/analysis removed |
 | `public/catalog.json` | SCRATCH | Generated catalog; rebuild alongside new scraper |
 | `public/esp32_device.jpeg` | KEEP | Copied verbatim from main |
-| `public/favicon.svg` | KEEP | Copied verbatim from main |
-| `public/favicon/apple-touch-icon.png` | KEEP | Copied verbatim from main |
-| `public/favicon/favicon.ico` | KEEP | Copied verbatim from main |
-| `public/favicon/favicon.svg` | KEEP | Copied verbatim from main |
-| `public/favicon/favicon-96x96.png` | KEEP | Copied verbatim from main |
-| `public/fonts/frama/PPFrama-Medium-RD.woff` | KEEP | Copied verbatim from main |
-| `public/fonts/frama/PPFrama-Medium-RD.woff2` | KEEP | Copied verbatim from main |
-| `public/fonts/frama/PPFrama-Regular-RD.woff` | KEEP | Copied verbatim from main |
-| `public/fonts/frama/PPFrama-Regular-RD.woff2` | KEEP | Copied verbatim from main |
-| `public/fonts/neue-montreal/PPNeueMontreal-Book-RD.woff` | KEEP | Copied verbatim from main |
-| `public/fonts/neue-montreal/PPNeueMontreal-Book-RD.woff2` | KEEP | Copied verbatim from main |
-| `public/fonts/neue-montreal/PPNeueMontreal-Medium-RD.woff` | KEEP | Copied verbatim from main |
-| `public/fonts/neue-montreal/PPNeueMontreal-Medium-RD.woff2` | KEEP | Copied verbatim from main |
-| `public/fonts/neue-montreal/PPNeueMontreal-Regular-RD.woff` | KEEP | Copied verbatim from main |
-| `public/fonts/neue-montreal/PPNeueMontreal-Regular-RD.woff2` | KEEP | Copied verbatim from main |
-| `public/fonts/supply-mono/PPSupplyMono-Medium.woff` | KEEP | Copied verbatim from main |
-| `public/fonts/supply-mono/PPSupplyMono-Medium.woff2` | KEEP | Copied verbatim from main |
+| `public/favicon.svg` | SCRATCH | Deleted in staged REWORK reset (Step 1) |
+| `public/favicon/apple-touch-icon.png` | SCRATCH | Deleted in staged REWORK reset (Step 1) |
+| `public/favicon/favicon.ico` | SCRATCH | Deleted in staged REWORK reset (Step 1) |
+| `public/favicon/favicon.svg` | SCRATCH | Deleted in staged REWORK reset (Step 1) |
+| `public/favicon/favicon-96x96.png` | SCRATCH | Deleted in staged REWORK reset (Step 1) |
+| `public/fonts/frama/PPFrama-Medium-RD.woff` | SCRATCH | Deleted in staged REWORK reset (Step 1) |
+| `public/fonts/frama/PPFrama-Medium-RD.woff2` | SCRATCH | Deleted in staged REWORK reset (Step 1) |
+| `public/fonts/frama/PPFrama-Regular-RD.woff` | SCRATCH | Deleted in staged REWORK reset (Step 1) |
+| `public/fonts/frama/PPFrama-Regular-RD.woff2` | SCRATCH | Deleted in staged REWORK reset (Step 1) |
+| `public/fonts/neue-montreal/PPNeueMontreal-Book-RD.woff` | SCRATCH | Deleted in staged REWORK reset (Step 1) |
+| `public/fonts/neue-montreal/PPNeueMontreal-Book-RD.woff2` | SCRATCH | Deleted in staged REWORK reset (Step 1) |
+| `public/fonts/neue-montreal/PPNeueMontreal-Medium-RD.woff` | SCRATCH | Deleted in staged REWORK reset (Step 1) |
+| `public/fonts/neue-montreal/PPNeueMontreal-Medium-RD.woff2` | SCRATCH | Deleted in staged REWORK reset (Step 1) |
+| `public/fonts/neue-montreal/PPNeueMontreal-Regular-RD.woff` | SCRATCH | Deleted in staged REWORK reset (Step 1) |
+| `public/fonts/neue-montreal/PPNeueMontreal-Regular-RD.woff2` | SCRATCH | Deleted in staged REWORK reset (Step 1) |
+| `public/fonts/supply-mono/PPSupplyMono-Medium.woff` | SCRATCH | Deleted in staged REWORK reset (Step 1) |
+| `public/fonts/supply-mono/PPSupplyMono-Medium.woff2` | SCRATCH | Deleted in staged REWORK reset (Step 1) |
 | `public/icons.svg` | KEEP | Copied verbatim from main |
 | `public/images/logos/atlas-esp32.svg` | KEEP | Copied verbatim from main |
 | `public/images/logos/internet-archive-real.svg` | KEEP | Copied verbatim from main |
 | `public/images/logos/ncert-real.svg` | KEEP | Copied verbatim from main |
 | `public/images/logos/python-real.svg` | KEEP | Copied verbatim from main |
-| `public/logo.svg` | KEEP | Copied verbatim from main |
-| `public/logo-icon.svg` | KEEP | Copied verbatim from main |
-| `public/novaslate_icon.png` | KEEP | Copied verbatim from main |
-| `public/novaslate_logo.png` | KEEP | Copied verbatim from main |
-| `public/novaslate_logo_clean.png` | KEEP | Copied verbatim from main |
-| `public/novaslate_web_banner.svg` | KEEP | Copied verbatim from main |
+| `public/logo.svg` | SCRATCH | Deleted in staged REWORK reset (Step 1) |
+| `public/logo-icon.svg` | SCRATCH | Deleted in staged REWORK reset (Step 1) |
+| `public/novaslate_icon.png` | SCRATCH | Deleted in staged REWORK reset (Step 1) |
+| `public/novaslate_logo.png` | SCRATCH | Deleted in staged REWORK reset (Step 1) |
+| `public/novaslate_logo_clean.png` | SCRATCH | Deleted in staged REWORK reset (Step 1) |
+| `public/novaslate_web_banner.svg` | SCRATCH | Deleted in staged REWORK reset (Step 1) |
 | `public/reference/background_audio_instrumental.mp3` | SCRATCH | Old audio/video remix reference cuts |
 | `public/reference/background_audio_instrumental.wav` | SCRATCH | Old audio/video remix reference cuts |
 | `public/reference/background_sfx_and_drop_continuous.mp3` | SCRATCH | Old audio/video remix reference cuts |
@@ -416,6 +416,6 @@ Buckets: `TODO` | `KEEP` (Copy full) | `REWORK` (Copy verbatim, rework later) | 
 | `scraper/tests/test_integration.py` | SCRATCH | Scraper is being rebuilt from scratch |
 | `scraper/tests/test_ncert_scraper.py` | SCRATCH | Scraper is being rebuilt from scratch |
 | `SKILLS_REPORT.md` | SCRATCH | Legacy report/plan or Flute doc from main |
-| `tests/architecture_modules.test.ts` | REMADE | Removed dropped StudyOS/studyKitStore tests; added empty/null boundary checks |
+| `tests/architecture_modules.test.ts` | SCRATCH | Deleted in staged REWORK reset (Step 1) |
 | `tests/gpuDetector.test.ts` | SCRATCH | Removed per user request |
 | `tests/performanceOptimizer.test.ts` | SCRATCH | Removed per user request |

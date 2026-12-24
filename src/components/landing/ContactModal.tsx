@@ -3,10 +3,18 @@ import gsap from 'gsap';
 import { X, CheckCircle2, ShieldCheck, Mail, Cpu, BookOpen } from 'lucide-react';
 import { PatternCanvas } from './PatternCanvas';
 
+interface ContactInitialData {
+  deliveryMode?: string;
+  plan?: string;
+  gradeLevel?: string;
+  contentScope?: string;
+  storage?: string;
+}
+
 interface ContactModalProps {
   isOpen: boolean;
   onClose: () => void;
-  initialData?: any;
+  initialData?: ContactInitialData;
 }
 
 export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, initialData }) => {
@@ -26,7 +34,6 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, ini
 
   // Active GSAP timeline reference & render gate
   const tlRef = useRef<gsap.core.Timeline | null>(null);
-  const isAnimatingRef = useRef(false);
   const [rendered, setRendered] = useState(isOpen);
   const [isVisible, setIsVisible] = useState(false);
 
@@ -80,14 +87,13 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, ini
       }
 
       // Freeze smooth scroll & lock body
-      const win = typeof window !== "undefined" ? (window as Window & { lenis?: { stop?: () => void } }) : null;
-      if (typeof win?.lenis?.stop === "function") {
+      const win = window as Window & { lenis?: { stop?: () => void } };
+      if (typeof win.lenis?.stop === "function") {
         win.lenis.stop();
       }
       document.body.style.overflow = "hidden";
 
       setIsVisible(true);
-      isAnimatingRef.current = true;
 
       const tl = gsap.timeline();
       tlRef.current = tl;
@@ -146,7 +152,6 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, ini
       }
 
       tl.call(() => {
-        isAnimatingRef.current = false;
         modalOuter.style.clipPath = "";
         modalOuter.style.willChange = "";
         overlay.style.opacity = "";
@@ -202,7 +207,6 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, ini
       );
 
       tl.call(() => {
-        isAnimatingRef.current = false;
         setIsVisible(false);
         setRendered(false);
         setIsSubmitted(false);
@@ -211,8 +215,8 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, ini
         modalOuter.style.willChange = "";
         overlay.style.opacity = "";
         document.body.style.overflow = "";
-        const win = typeof window !== "undefined" ? (window as Window & { lenis?: { start?: () => void } }) : null;
-        if (typeof win?.lenis?.start === "function") {
+        const win = window as Window & { lenis?: { start?: () => void } };
+        if (typeof win.lenis?.start === "function") {
           win.lenis.start();
         }
       });

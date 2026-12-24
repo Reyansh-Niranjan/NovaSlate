@@ -33,6 +33,8 @@ export interface PerformanceMetrics {
 }
 
 const STORAGE_KEY = "novaslate_perf_mode";
+const MOBILE_UA_RE = /Android|iPhone|iPad|iPod|webOS|BlackBerry|IEMobile|Opera Mini/i;
+
 let inMemoryPreference: PerformancePreference = "auto";
 let cachedMetrics: PerformanceMetrics | null = null;
 const listeners = new Set<(tier: PerformanceTier, metrics: PerformanceMetrics) => void>();
@@ -53,34 +55,27 @@ function readStoredPreference(): PerformancePreference {
     const stored = localStorage.getItem(STORAGE_KEY);
     if (stored === "high" || stored === "eco" || stored === "auto") return stored;
   } catch {
-    // localStorage restricted in private/sandboxed contexts.
+    // localStorage restricted.
   }
   return inMemoryPreference;
 }
 
-function resolveTier(input: Omit<PerformanceMetrics, "effectiveTier" | "reason"> & { hasDeviceMemory: boolean }): {
-  effectiveTier: PerformanceTier;
-  reason: string;
-} {
-  if (input.userPreference === "eco") {
-    return { effectiveTier: "low", reason: "Eco Mode manually forced by user" };
-  }
-  if (input.userPreference === "high") {
-    return { effectiveTier: "high", reason: "High-Performance mode manually forced by user" };
-  }
-  if (input.prefersReducedMotion) {
-    return { effectiveTier: "low", reason: "System prefers-reduced-motion active" };
-  }
-  if (input.prefersReducedData || input.saveData) {
-    return { effectiveTier: "low", reason: "Data Saver / reduced-data active" };
-  }
-  if (input.isBatterySaving) {
-    return { effectiveTier: "low", reason: "Battery level low / power saver mode active" };
-  }
+function matchMediaFlag(query: string): boolean {
+  return typeof window.matchMedia === "function" && window.matchMedia(query).matches;
+}
+
+function resolveTier(
+  input: Omit<PerformanceMetrics, "effectiveTier" | "reason"> & { hasDeviceMemory: boolean }
+): { effectiveTier: PerformanceTier; reason: string } {
+  if (input.userPreference === "eco") return { effectiveTier: "low", reason: "Eco Mode manually forced" };
+  if (input.userPreference === "high") return { effectiveTier: "high", reason: "High-Performance manually forced" };
+  if (input.prefersReducedMotion) return { effectiveTier: "low", reason: "prefers-reduced-motion active" };
+  if (input.prefersReducedData || input.saveData) return { effectiveTier: "low", reason: "Data Saver active" };
+  if (input.isBatterySaving) return { effectiveTier: "low", reason: "Battery saver active" };
   if ((input.hasDeviceMemory && input.deviceMemory <= 4) || input.hardwareConcurrency <= 2) {
     return {
       effectiveTier: "low",
-      reason: `Constrained hardware detected (${input.deviceMemory}GB RAM, ${input.hardwareConcurrency} CPU cores)`,
+      reason: `Constrained hardware (${input.deviceMemory}GB RAM, ${input.hardwareConcurrency} cores)`,
     };
   }
   if (input.isMobile && ((input.hasDeviceMemory && input.deviceMemory <= 6) || input.hardwareConcurrency <= 6)) {
@@ -103,10 +98,10 @@ export function detectPerformanceMetrics(): PerformanceMetrics {
     const effectiveTier: PerformanceTier = inMemoryPreference === "high" ? "high" : "low";
     const reason =
       inMemoryPreference === "high"
-        ? "High-Performance mode manually forced by user"
+        ? "High-Performance manually forced"
         : inMemoryPreference === "eco"
-        ? "Eco Mode manually forced by user"
-        : "Server-side rendering environment";
+          ? "Eco Mode manually forced"
+          : "Server-side rendering environment";
     return {
       deviceMemory: 4,
       hardwareConcurrency: 4,
@@ -125,18 +120,11 @@ export function detectPerformanceMetrics(): PerformanceMetrics {
   const hasDeviceMemory = typeof nav.deviceMemory === "number";
   const deviceMemory = nav.deviceMemory ?? 8;
   const hardwareConcurrency = navigator.hardwareConcurrency ?? 4;
-  const ua = navigator.userAgent || "";
-  const isMobile =
-    /Android|iPhone|iPad|iPod|webOS|BlackBerry|IEMobile|Opera Mini/i.test(ua) ||
-    window.innerWidth < 768;
+  const isMobile = MOBILE_UA_RE.test(navigator.userAgent || "") || window.innerWidth < 768;
   const connection = nav.connection || nav.mozConnection || nav.webkitConnection;
   const saveData = Boolean(connection?.saveData);
-  const prefersReducedMotion =
-    typeof window.matchMedia === "function" &&
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const prefersReducedData =
-    typeof window.matchMedia === "function" &&
-    window.matchMedia("(prefers-reduced-data: reduce)").matches;
+  const prefersReducedMotion = matchMediaFlag("(prefers-reduced-motion: reduce)");
+  const prefersReducedData = matchMediaFlag("(prefers-reduced-data: reduce)");
   const userPreference = readStoredPreference();
   const isBatterySaving = cachedMetrics?.isBatterySaving ?? false;
 
@@ -172,13 +160,8 @@ export function getPerformanceTier(): PerformanceTier {
 }
 
 export function shouldBypassShaders(): boolean {
-  const metrics = cachedMetrics || detectPerformanceMetrics();
-  return (
-    metrics.effectiveTier === "low" ||
-    metrics.prefersReducedMotion ||
-    metrics.prefersReducedData ||
-    metrics.saveData
-  );
+  const m = cachedMetrics || detectPerformanceMetrics();
+  return m.effectiveTier === "low" || m.prefersReducedMotion || m.prefersReducedData || m.saveData;
 }
 
 export function getMaxCanvasDpr(): number {
@@ -193,7 +176,6 @@ export function setPerformancePreference(pref: PerformancePreference): void {
   } catch {
     // localStorage restricted.
   }
-
   cachedMetrics = null;
   notifyListeners(detectPerformanceMetrics());
 }
@@ -215,8 +197,7 @@ export function cleanCanvasMemory(canvas: HTMLCanvasElement | null): void {
 
 if (typeof window !== "undefined") {
   if (typeof window.matchMedia === "function") {
-    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    motionQuery.addEventListener?.("change", () => {
+    window.matchMedia("(prefers-reduced-motion: reduce)").addEventListener?.("change", () => {
       cachedMetrics = null;
       notifyListeners(detectPerformanceMetrics());
     });

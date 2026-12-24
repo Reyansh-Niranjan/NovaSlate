@@ -18,8 +18,17 @@ export const Catchphrase: React.FC = () => {
       }
     };
 
+    let rafId: number | null = null;
+    const handleResize = () => {
+      if (rafId !== null) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = null;
+        updateHeight();
+      });
+    };
+
     updateHeight();
-    window.addEventListener('resize', updateHeight);
+    window.addEventListener('resize', handleResize);
 
     const ctx = gsap.context(() => {
       const titles = el.querySelectorAll<HTMLElement>('.s__title');
@@ -57,7 +66,8 @@ export const Catchphrase: React.FC = () => {
     ScrollTrigger.refresh();
 
     return () => {
-      window.removeEventListener('resize', updateHeight);
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+      window.removeEventListener('resize', handleResize);
       ctx.revert();
     };
   }, []);
