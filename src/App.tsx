@@ -1,10 +1,15 @@
 import { useEffect, useState } from "react";
 import { Analytics } from "@vercel/analytics/react";
+import type { Session } from "@supabase/supabase-js";
 import LandingPage from "./components/landing/LandingPage";
+import Dashboard from "./components/Dashboard";
 import { supabase } from "./lib/supabaseClient";
 
+type AppView = "landing" | "dashboard";
+
 export default function App() {
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [session, setSession] = useState<Session | null>(null);
+  const [view, setView] = useState<AppView>("landing");
 
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", "light");
@@ -32,16 +37,24 @@ export default function App() {
     let isMounted = true;
 
     supabase.auth.getSession().then(({ data }) => {
-      if (isMounted) setIsLoggedIn(Boolean(data.session));
+      if (!isMounted) return;
+      setSession(data.session);
+      if (data.session) {
+        setView("dashboard");
+      }
     });
 
-    const { data: listener } = supabase.auth.onAuthStateChange((event, session) => {
+    const { data: listener } = supabase.auth.onAuthStateChange((event, nextSession) => {
       if (event === "SIGNED_OUT") {
-        setIsLoggedIn(false);
+        setSession(null);
+        setView("landing");
         return;
       }
-      if (session) {
-        setIsLoggedIn(true);
+      if (nextSession) {
+        setSession(nextSession);
+        if (event === "SIGNED_IN") {
+          setView("dashboard");
+        }
       }
     });
 
@@ -51,11 +64,29 @@ export default function App() {
     };
   }, []);
 
+  const isLoggedIn = Boolean(session);
+
   return (
     <>
       <Analytics />
       <div className="min-h-[100dvh] relative bg-background text-foreground">
-        <LandingPage isLoggedIn={isLoggedIn} />
+        {isLoggedIn && view === "dashboard" ? (
+          <Dashboard
+            user={session?.user ?? null}
+            onBackToHome={() => setView("landing")}
+            onSignedOut={() => {
+              setSession(null);
+              setView("landing");
+            }}
+          />
+        ) : (
+          <LandingPage
+            isLoggedIn={isLoggedIn}
+            onNavigateToDashboard={() => {
+              if (isLoggedIn) setView("dashboard");
+            }}
+          />
+        )}
       </div>
     </>
   );

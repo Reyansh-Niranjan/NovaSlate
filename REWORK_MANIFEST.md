@@ -65,11 +65,11 @@ Buckets: `TODO` | `KEEP` (Copy full) | `REWORK` (Copy verbatim, rework later) | 
 
 | File | Bucket | Notes |
 | :--- | :---: | :--- |
-| `src/App.tsx` | REMADE | Cleaned dead imports/routes after Step 1 reset; renders LandingPage + Supabase session listener only |
+| `src/App.tsx` | REMADE | Wired Dashboard view toggle for signed-in Supabase sessions with back-to-landing navigation |
 | `src/assets/hero.png` | SCRATCH | Unused Vite starter asset |
 | `src/assets/react.svg` | SCRATCH | Unused Vite starter asset |
 | `src/assets/vite.svg` | SCRATCH | Unused Vite starter asset |
-| `src/components/Dashboard.tsx` | SCRATCH | Deleted in staged REWORK reset (Step 1) |
+| `src/components/Dashboard.tsx` | REMADE | Regenerated clean signed-in workspace shell matching DESIGN.md & PRODUCT.md (no mock APIs, Supabase sign out, roadmap cards) |
 | `src/components/ErrorBoundary.tsx` | SCRATCH | Deleted in staged REWORK reset (Step 1) |
 | `src/components/Footer.tsx` | SCRATCH | Deleted in staged REWORK reset (Step 1) |
 | `src/components/Header.tsx` | SCRATCH | Deleted in staged REWORK reset (Step 1) |
@@ -406,6 +406,7 @@ Buckets: `TODO` | `KEEP` (Copy full) | `REWORK` (Copy verbatim, rework later) | 
 | `public/web_hub_preview.jpg` | KEEP | Copied verbatim from main |
 | `R2_AUDIT_REPORT.md` | SCRATCH | Legacy report/plan or Flute doc from main |
 | `R2_REMEDIATION_REPORT.md` | SCRATCH | Legacy report/plan or Flute doc from main |
+| `DESIGN.md` | KEEP | Added active design system specification grounded in locked landing page and sign-in modal |
 | `README.md` | KEEP | Copied verbatim from main |
 | `reports/migration/final-verification.md` | SCRATCH | Historical migration report |
 | `reports/migration/ia-to-ncert-migration.md` | SCRATCH | Historical migration report |
