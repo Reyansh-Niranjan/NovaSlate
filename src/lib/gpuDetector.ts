@@ -23,10 +23,6 @@ export interface GpuCapabilities {
   reason: string;
 }
 
-interface AdapterWithInfo extends GPUAdapter {
-  info?: GpuCapabilities["adapterInfo"];
-}
-
 function tryProbe(fn: () => boolean): boolean {
   try {
     return fn();
@@ -98,7 +94,7 @@ async function probeCapabilities(): Promise<GpuCapabilities> {
 
   if ("gpu" in navigator && navigator.gpu) {
     try {
-      const adapter = (await navigator.gpu.requestAdapter({ powerPreference: "low-power" })) as AdapterWithInfo | null;
+      const adapter = await navigator.gpu.requestAdapter({ powerPreference: "low-power" });
       if (adapter) {
         sharedGpuDevice = await adapter.requestDevice();
         supportsWebGPU = true;

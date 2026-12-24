@@ -10,8 +10,8 @@ Buckets: `TODO` | `KEEP` (Copy full) | `REWORK` (Copy verbatim, rework later) | 
 
 | File | Bucket | Notes |
 | :--- | :---: | :--- |
-| `package.json` | REWORK | Copied verbatim; review/trim unused deps later |
-| `package-lock.json` | REWORK | Copied verbatim; regenerate after package.json deps are finalized |
+| `package.json` | REMADE | Removed 9 unused deps (@gsap/react, @radix-ui/react-icons, @webprodigies/flute, clsx, pdfjs-dist, radix-ui, tailwind-merge, puppeteer-core, tsx) |
+| `package-lock.json` | REMADE | Regenerated via npm install after trimming unused dependencies |
 | `tsconfig.json` | REWORK | Copied verbatim; revisit paths/refs if needed |
 | `tsconfig.app.json` | KEEP | Copied verbatim; required by tsconfig.json references |
 | `tsconfig.node.json` | KEEP | Copied verbatim; required by tsconfig.json references |
@@ -319,26 +319,26 @@ Buckets: `TODO` | `KEEP` (Copy full) | `REWORK` (Copy verbatim, rework later) | 
 | `public/favicon/favicon.ico` | SCRATCH | Deleted in staged REWORK reset (Step 1) |
 | `public/favicon/favicon.svg` | SCRATCH | Deleted in staged REWORK reset (Step 1) |
 | `public/favicon/favicon-96x96.png` | SCRATCH | Deleted in staged REWORK reset (Step 1) |
-| `public/fonts/frama/PPFrama-Medium-RD.woff` | SCRATCH | Deleted in staged REWORK reset (Step 1) |
-| `public/fonts/frama/PPFrama-Medium-RD.woff2` | SCRATCH | Deleted in staged REWORK reset (Step 1) |
-| `public/fonts/frama/PPFrama-Regular-RD.woff` | SCRATCH | Deleted in staged REWORK reset (Step 1) |
-| `public/fonts/frama/PPFrama-Regular-RD.woff2` | SCRATCH | Deleted in staged REWORK reset (Step 1) |
-| `public/fonts/neue-montreal/PPNeueMontreal-Book-RD.woff` | SCRATCH | Deleted in staged REWORK reset (Step 1) |
-| `public/fonts/neue-montreal/PPNeueMontreal-Book-RD.woff2` | SCRATCH | Deleted in staged REWORK reset (Step 1) |
-| `public/fonts/neue-montreal/PPNeueMontreal-Medium-RD.woff` | SCRATCH | Deleted in staged REWORK reset (Step 1) |
-| `public/fonts/neue-montreal/PPNeueMontreal-Medium-RD.woff2` | SCRATCH | Deleted in staged REWORK reset (Step 1) |
-| `public/fonts/neue-montreal/PPNeueMontreal-Regular-RD.woff` | SCRATCH | Deleted in staged REWORK reset (Step 1) |
-| `public/fonts/neue-montreal/PPNeueMontreal-Regular-RD.woff2` | SCRATCH | Deleted in staged REWORK reset (Step 1) |
-| `public/fonts/supply-mono/PPSupplyMono-Medium.woff` | SCRATCH | Deleted in staged REWORK reset (Step 1) |
-| `public/fonts/supply-mono/PPSupplyMono-Medium.woff2` | SCRATCH | Deleted in staged REWORK reset (Step 1) |
+| `public/fonts/frama/PPFrama-Medium-RD.woff` | KEEP | Restored verbatim from main (referenced by @font-face in novaslate_editorial.css) |
+| `public/fonts/frama/PPFrama-Medium-RD.woff2` | KEEP | Restored verbatim from main (referenced by @font-face in novaslate_editorial.css) |
+| `public/fonts/frama/PPFrama-Regular-RD.woff` | KEEP | Restored verbatim from main (referenced by @font-face in novaslate_editorial.css) |
+| `public/fonts/frama/PPFrama-Regular-RD.woff2` | KEEP | Restored verbatim from main (referenced by @font-face in novaslate_editorial.css) |
+| `public/fonts/neue-montreal/PPNeueMontreal-Book-RD.woff` | KEEP | Restored verbatim from main (referenced by @font-face in novaslate_editorial.css) |
+| `public/fonts/neue-montreal/PPNeueMontreal-Book-RD.woff2` | KEEP | Restored verbatim from main (referenced by @font-face in novaslate_editorial.css) |
+| `public/fonts/neue-montreal/PPNeueMontreal-Medium-RD.woff` | KEEP | Restored verbatim from main (referenced by @font-face in novaslate_editorial.css) |
+| `public/fonts/neue-montreal/PPNeueMontreal-Medium-RD.woff2` | KEEP | Restored verbatim from main (referenced by @font-face in novaslate_editorial.css) |
+| `public/fonts/neue-montreal/PPNeueMontreal-Regular-RD.woff` | KEEP | Restored verbatim from main (referenced by @font-face in novaslate_editorial.css) |
+| `public/fonts/neue-montreal/PPNeueMontreal-Regular-RD.woff2` | KEEP | Restored verbatim from main (referenced by @font-face in novaslate_editorial.css) |
+| `public/fonts/supply-mono/PPSupplyMono-Medium.woff` | KEEP | Restored verbatim from main (referenced by @font-face in novaslate_editorial.css) |
+| `public/fonts/supply-mono/PPSupplyMono-Medium.woff2` | KEEP | Restored verbatim from main (referenced by @font-face in novaslate_editorial.css) |
 | `public/icons.svg` | KEEP | Copied verbatim from main |
 | `public/images/logos/atlas-esp32.svg` | KEEP | Copied verbatim from main |
 | `public/images/logos/internet-archive-real.svg` | KEEP | Copied verbatim from main |
 | `public/images/logos/ncert-real.svg` | KEEP | Copied verbatim from main |
 | `public/images/logos/python-real.svg` | KEEP | Copied verbatim from main |
 | `public/logo.svg` | SCRATCH | Deleted in staged REWORK reset (Step 1) |
-| `public/logo-icon.svg` | SCRATCH | Deleted in staged REWORK reset (Step 1) |
-| `public/novaslate_icon.png` | SCRATCH | Deleted in staged REWORK reset (Step 1) |
+| `public/logo-icon.svg` | KEEP | Restored verbatim from main (referenced by index.html favicon) |
+| `public/novaslate_icon.png` | KEEP | Restored verbatim from main (referenced by src/components/landing/Header.tsx) |
 | `public/novaslate_logo.png` | SCRATCH | Deleted in staged REWORK reset (Step 1) |
 | `public/novaslate_logo_clean.png` | SCRATCH | Deleted in staged REWORK reset (Step 1) |
 | `public/novaslate_web_banner.svg` | SCRATCH | Deleted in staged REWORK reset (Step 1) |
