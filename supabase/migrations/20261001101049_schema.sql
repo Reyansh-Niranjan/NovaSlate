@@ -26,9 +26,21 @@ CREATE TABLE IF NOT EXISTS public.profiles (
 ALTER TABLE public.profiles ENABLE ROW LEVEL SECURITY;
 
 DROP POLICY IF EXISTS "Profiles are viewable by everyone" ON public.profiles;
-CREATE POLICY "Profiles are viewable by everyone"
+CREATE POLICY "Users can view own profile"
     ON public.profiles FOR SELECT
-    USING (true);
+    USING (auth.uid() = id);
+
+CREATE OR REPLACE VIEW public.public_profiles
+WITH (security_invoker = false) AS
+SELECT
+    id,
+    full_name,
+    grade,
+    avatar_url,
+    streak_count
+FROM public.profiles;
+
+GRANT SELECT ON public.public_profiles TO anon, authenticated;
 
 DROP POLICY IF EXISTS "Users can insert their own profile" ON public.profiles;
 CREATE POLICY "Users can insert their own profile"
@@ -43,7 +55,11 @@ CREATE POLICY "Users can update their own profile"
 
 -- Automatically create profile on new user signup
 CREATE OR REPLACE FUNCTION public.handle_new_user()
-RETURNS TRIGGER AS $$
+RETURNS TRIGGER
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = ''
+AS $$
 BEGIN
     INSERT INTO public.profiles (id, email, full_name, grade, avatar_url)
     VALUES (
@@ -52,20 +68,20 @@ BEGIN
         COALESCE(
             new.raw_user_meta_data->>'full_name',
             new.raw_user_meta_data->>'name',
-            split_part(new.email, '@', 1)
+            pg_catalog.split_part(new.email, '@', 1)
         ),
         COALESCE(new.raw_user_meta_data->>'grade', 'Class 10'),
         COALESCE(new.raw_user_meta_data->>'avatar_url', new.raw_user_meta_data->>'picture', NULL)
     )
     ON CONFLICT (id) DO UPDATE SET
         email = excluded.email,
-        full_name = COALESCE(excluded.full_name, profiles.full_name),
-        grade = COALESCE(excluded.grade, profiles.grade),
-        avatar_url = COALESCE(excluded.avatar_url, profiles.avatar_url),
-        updated_at = now();
+        full_name = COALESCE(excluded.full_name, public.profiles.full_name),
+        grade = COALESCE(excluded.grade, public.profiles.grade),
+        avatar_url = COALESCE(excluded.avatar_url, public.profiles.avatar_url),
+        updated_at = pg_catalog.now();
     RETURN new;
 END;
-$$ LANGUAGE plpgsql SECURITY DEFINER;
+$$;
 
 DROP TRIGGER IF EXISTS on_auth_user_created ON auth.users;
 CREATE TRIGGER on_auth_user_created
@@ -283,9 +299,45 @@ CREATE POLICY "Authenticated users can create posts"
     WITH CHECK (auth.uid() = user_id);
 
 DROP POLICY IF EXISTS "Users can update own posts or upvote" ON public.community_posts;
-CREATE POLICY "Users can update own posts or upvote"
+CREATE POLICY "Users can update own posts"
     ON public.community_posts FOR UPDATE
-    USING (auth.role() = 'authenticated');
+    USING (auth.uid() = user_id)
+    WITH CHECK (auth.uid() = user_id);
+
+CREATE OR REPLACE FUNCTION public.toggle_community_post_upvote(post_id UUID)
+RETURNS TABLE (upvotes INTEGER, upvoted BOOLEAN)
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = ''
+AS $$
+DECLARE
+    v_user_id UUID := auth.uid();
+BEGIN
+    IF v_user_id IS NULL THEN
+        RAISE EXCEPTION 'Authentication required to upvote posts';
+    END IF;
+
+    RETURN QUERY
+    UPDATE public.community_posts AS p
+    SET
+        upvoted_by = CASE
+            WHEN v_user_id = ANY(COALESCE(p.upvoted_by, '{}'::UUID[]))
+                THEN pg_catalog.array_remove(COALESCE(p.upvoted_by, '{}'::UUID[]), v_user_id)
+            ELSE pg_catalog.array_append(COALESCE(p.upvoted_by, '{}'::UUID[]), v_user_id)
+        END,
+        upvotes = CASE
+            WHEN v_user_id = ANY(COALESCE(p.upvoted_by, '{}'::UUID[]))
+                THEN GREATEST(COALESCE(p.upvotes, 0) - 1, 0)
+            ELSE COALESCE(p.upvotes, 0) + 1
+        END,
+        updated_at = pg_catalog.now()
+    WHERE p.id = post_id
+    RETURNING p.upvotes, (v_user_id = ANY(p.upvoted_by));
+END;
+$$;
+
+REVOKE ALL ON FUNCTION public.toggle_community_post_upvote(UUID) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.toggle_community_post_upvote(UUID) TO authenticated;
 
 DROP POLICY IF EXISTS "Users can delete own posts" ON public.community_posts;
 CREATE POLICY "Users can delete own posts"

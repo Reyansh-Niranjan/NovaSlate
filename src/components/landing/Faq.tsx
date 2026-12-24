@@ -5,6 +5,14 @@ interface FaqProps {
   onOpenContact?: () => void;
 }
 
+function renderFaqAnswer(answer: string): React.ReactNode {
+  const parts = answer.split(/(<strong>.*?<\/strong>)/g);
+  return parts.map((part, i) => {
+    const match = part.match(/^<strong>(.*)<\/strong>$/);
+    return match ? <strong key={i}>{match[1]}</strong> : part;
+  });
+}
+
 export const Faq: React.FC<FaqProps> = ({ onOpenContact: _onOpenContact }) => {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
@@ -70,10 +78,9 @@ export const Faq: React.FC<FaqProps> = ({ onOpenContact: _onOpenContact }) => {
                   style={{ gridTemplateRows: isOpen ? '1fr' : '0fr' }}
                 >
                   <div className="overflow-hidden">
-                    <div
-                      className="pt-3 pl-3 border-l-2 border-[var(--color-primary)]/40 text-sm text-[var(--color-gray-dark)] leading-relaxed pr-6 mt-1"
-                      dangerouslySetInnerHTML={{ __html: item.answer }}
-                    />
+                    <div className="pt-3 pl-3 border-l-2 border-[var(--color-primary)]/40 text-sm text-[var(--color-gray-dark)] leading-relaxed pr-6 mt-1">
+                      {renderFaqAnswer(item.answer)}
+                    </div>
                   </div>
                 </div>
               </div>

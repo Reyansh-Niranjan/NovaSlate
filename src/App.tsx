@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { MotionConfig } from "framer-motion";
 import { Analytics } from "@vercel/analytics/react";
 import type { Session } from "@supabase/supabase-js";
 import LandingPage from "./components/landing/LandingPage";
@@ -17,19 +18,20 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    const handleRouteChange = () => {
-      if (window.location.hash.includes("access_token")) {
-        const baseHash = window.location.hash.split("#")[1] || "";
-        const target = baseHash ? `#${baseHash}` : "";
-        window.history.replaceState({}, "", `${window.location.pathname}${target}`);
+    const stripAuthTokensFromHash = () => {
+      if (!window.location.hash.includes("access_token")) return;
+      const hashParams = new URLSearchParams(window.location.hash.slice(1));
+      if (hashParams.has("access_token") || window.location.hash.startsWith("#access_token")) {
+        window.history.replaceState({}, "", `${window.location.pathname}${window.location.search}`);
       }
     };
 
-    window.addEventListener("hashchange", handleRouteChange);
-    window.addEventListener("popstate", handleRouteChange);
+    stripAuthTokensFromHash();
+    window.addEventListener("hashchange", stripAuthTokensFromHash);
+    window.addEventListener("popstate", stripAuthTokensFromHash);
     return () => {
-      window.removeEventListener("hashchange", handleRouteChange);
-      window.removeEventListener("popstate", handleRouteChange);
+      window.removeEventListener("hashchange", stripAuthTokensFromHash);
+      window.removeEventListener("popstate", stripAuthTokensFromHash);
     };
   }, []);
 
@@ -67,7 +69,7 @@ export default function App() {
   const isLoggedIn = Boolean(session);
 
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       <Analytics />
       <div className="min-h-[100dvh] relative bg-background text-foreground">
         {isLoggedIn && view === "dashboard" ? (
@@ -88,6 +90,6 @@ export default function App() {
           />
         )}
       </div>
-    </>
+    </MotionConfig>
   );
 }

@@ -14,7 +14,7 @@ export const FinalCta: React.FC<FinalCtaProps> = () => {
           <div className="b-fluid b-fluid--cta-v2 opacity-60 pointer-events-none absolute inset-0 w-full h-full z-0" aria-hidden="true">
             <PatternCanvas immediate={true} staticFlow={true} />
           </div>
-          <div className="absolute inset-0 bg-linear-to-r from-white/85 via-white/65 to-transparent pointer-events-none z-[1]" />
+          <div className="absolute inset-0 bg-gradient-to-r from-white/85 via-white/65 to-transparent pointer-events-none z-[1]" />
 
           {/* Heading */}
           <h2 className="s-final-cta__heading t-h-2xl relative z-10">

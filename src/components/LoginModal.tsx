@@ -24,7 +24,7 @@ type AuthMode = "sign-in" | "create" | "forgot-password";
 
 const GRADES = Array.from({ length: 12 }, (_, i) => `Class ${i + 1}`);
 const INPUT_CLASS =
-  "w-full h-11 px-3.5 rounded-xl border border-[var(--color-gray-lighter)] bg-[var(--color-white-darker)] text-xs text-[var(--color-black)] placeholder:text-[var(--color-gray-dark)] focus:bg-[var(--color-white)] focus:border-[var(--color-black)] focus:outline-none transition-colors";
+  "w-full h-11 px-3.5 rounded-xl border border-[var(--color-gray-lighter)] bg-[var(--color-white-darker)] text-xs text-[var(--color-black)] placeholder:text-[var(--color-gray-dark)] focus:bg-[var(--color-white)] focus:border-[var(--color-black)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:ring-offset-1 transition-colors";
 const LABEL_CLASS =
   "block text-[11px] font-mono uppercase tracking-wider text-[var(--color-gray-dark)] mb-1";
 
@@ -37,6 +37,7 @@ export const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose, onSucce
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const redirectTimerRef = useRef<number | null>(null);
+  const dialogRef = useRef<HTMLElement | null>(null);
 
   const isCreate = mode === "create";
   const isForgot = mode === "forgot-password";
@@ -48,20 +49,70 @@ export const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose, onSucce
     }
   };
 
-  useEffect(() => {
+  const [prevIsOpen, setPrevIsOpen] = useState(isOpen);
+
+  if (isOpen !== prevIsOpen) {
+    setPrevIsOpen(isOpen);
     if (!isOpen) {
-      clearRedirectTimer();
+      setMode("sign-in");
+      setShowPassword(false);
+      setShowConfirmPassword(false);
       setErrorMessage(null);
       setSuccessMessage(null);
       setIsSubmitting(false);
       setIsOAuthLoading(false);
+    }
+  }
+
+  useEffect(() => {
+    if (!isOpen) {
+      clearRedirectTimer();
       return;
     }
 
+    const activeEl = document.activeElement;
+    const previouslyFocused =
+      activeEl && typeof (activeEl as HTMLElement).focus === "function"
+        ? (activeEl as HTMLElement)
+        : null;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+
+    const getFocusable = () =>
+      dialogRef.current
+        ? Array.from(
+            dialogRef.current.querySelectorAll<HTMLElement>(
+              'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+            )
+          )
+        : [];
+
+    const initialFocusTarget = getFocusable()[0];
+    initialFocusTarget?.focus();
+
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") onClose();
+      if (event.key === "Escape") {
+        onClose();
+        return;
+      }
+      if (event.key !== "Tab") return;
+
+      const focusables = getFocusable();
+      if (focusables.length === 0) return;
+
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      const active = document.activeElement;
+
+      if (event.shiftKey) {
+        if (active === first || !dialogRef.current?.contains(active)) {
+          event.preventDefault();
+          last.focus();
+        }
+      } else if (active === last || !dialogRef.current?.contains(active)) {
+        event.preventDefault();
+        first.focus();
+      }
     };
     window.addEventListener("keydown", handleKeyDown);
 
@@ -69,6 +120,7 @@ export const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose, onSucce
       clearRedirectTimer();
       document.body.style.overflow = prevOverflow;
       window.removeEventListener("keydown", handleKeyDown);
+      previouslyFocused?.focus();
     };
   }, [isOpen, onClose]);
 
@@ -222,6 +274,7 @@ export const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose, onSucce
     <AnimatePresence>
       {isOpen && (
         <section
+          ref={dialogRef}
           className="s-modal is-visible is-open fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
           role="dialog"
           aria-modal="true"
@@ -233,7 +286,7 @@ export const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose, onSucce
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
-            className="s__overlay fixed inset-0 bg-[var(--color-black)]/40 backdrop-blur-xs"
+            className="s__overlay fixed inset-0 bg-[var(--color-black)]/40 backdrop-blur-sm"
             onClick={onClose}
             aria-hidden="true"
           />
@@ -359,7 +412,7 @@ export const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose, onSucce
                               onClick={() => switchMode(key)}
                               className={`h-9 cursor-pointer rounded-full text-xs font-medium transition-colors ${
                                 mode === key
-                                  ? "bg-[var(--color-white)] text-[var(--color-black)] shadow-xs"
+                                  ? "bg-[var(--color-white)] text-[var(--color-black)] shadow-sm"
                                   : "text-[var(--color-gray-dark)] hover:text-[var(--color-black)]"
                               }`}
                             >
@@ -501,7 +554,11 @@ export const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose, onSucce
                                 <button
                                   type="button"
                                   onClick={() => setShowConfirmPassword((prev) => !prev)}
-                                  aria-label={showConfirmPassword ? "Hide password" : "Show password"}
+                                  aria-label={
+                                    showConfirmPassword
+                                      ? "Hide confirm password"
+                                      : "Show confirm password"
+                                  }
                                   className="absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer text-[var(--color-gray-dark)] hover:text-[var(--color-black)]"
                                 >
                                   {showConfirmPassword ? (
