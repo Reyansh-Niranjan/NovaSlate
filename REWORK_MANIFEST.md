@@ -16,7 +16,7 @@ Buckets: `TODO` | `KEEP` (Copy full) | `REWORK` (Copy verbatim, rework later) | 
 | `tsconfig.app.json` | KEEP | Copied verbatim; required by tsconfig.json references |
 | `tsconfig.node.json` | KEEP | Copied verbatim; required by tsconfig.json references |
 | `vite.config.ts` | REMADE | Removed /api/studyos dev proxy after dropping StudyOS |
-| `tailwind.config.js` | SCRATCH | Skipped; rebuild Tailwind config from scratch later |
+| `tailwind.config.js` | REMADE | Added minimal Tailwind 3 config with content globs and only active font/surface tokens referencing DESIGN.md CSS vars |
 | `postcss.config.cjs` | REWORK | Copied verbatim; revisit when Tailwind config is rebuilt |
 | `eslint.config.js` | REWORK | Copied verbatim; tighten softened warnings later |
 | `oxlint.config.ts` | KEEP | Copied verbatim |
