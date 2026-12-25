@@ -56,3 +56,5 @@ failed_combinations.json
 TASKS.md
 tasks.md
 .agents/r2-specialists/
+.agents/
+.r2/
