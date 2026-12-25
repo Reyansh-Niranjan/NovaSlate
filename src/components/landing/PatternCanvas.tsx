@@ -270,50 +270,118 @@ export const PatternCanvas: React.FC<PatternCanvasProps> = ({
         const ctx2d = canvas.getContext('2d');
         if (!ctx2d) return null;
 
+        const fract = (x: number) => x - Math.floor(x);
+        const hash21 = (px: number, py: number) => {
+          let x = fract(px * 127.1);
+          let y = fract(py * 311.7);
+          const d = x * y + y * x + (x + y) * 19.19;
+          x += d;
+          y += d;
+          return fract(x * y);
+        };
+        const valueNoise = (px: number, py: number) => {
+          const ix = Math.floor(px);
+          const iy = Math.floor(py);
+          const fx = px - ix;
+          const fy = py - iy;
+          const ux = fx * fx * (3 - 2 * fx);
+          const uy = fy * fy * (3 - 2 * fy);
+          const a = hash21(ix, iy);
+          const b = hash21(ix + 1, iy);
+          const c = hash21(ix, iy + 1);
+          const d = hash21(ix + 1, iy + 1);
+          return a + (b - a) * ux + (c - a) * uy * (1 - ux) + (d - b) * ux * uy;
+        };
+        const fbm2 = (px: number, py: number) => {
+          let x = px;
+          let y = py;
+          let value = 0;
+          let amp = 0.5;
+          for (let i = 0; i < 2; i++) {
+            value += amp * valueNoise(x, y);
+            const fi = i * 0.5;
+            x = x * 1.5 + 12.7 + Math.cos(fi) * 0.5;
+            y = y * 1.5 + 4.3 + Math.sin(fi) * 0.5;
+            amp *= 0.5;
+          }
+          return value;
+        };
+        const bayer4 = (bx: number, by: number) => {
+          const px = bx - 4 * Math.floor(bx / 4);
+          const py = by - 4 * Math.floor(by / 4);
+          const p2x = px - 2 * Math.floor(px / 2);
+          const p2y = py - 2 * Math.floor(py / 2);
+          const p4x = Math.floor(px * 0.5);
+          const p4y = Math.floor(py * 0.5);
+          const inner = 2 * (p2x + p2y - 2 * p2x * p2y) + p2y;
+          const outer = 2 * (p4x + p4y - 2 * p4x * p4y) + p4y;
+          return (4 * inner + outer) / 16;
+        };
+
         const draw2DFallback = () => {
           const parent = canvas.parentElement;
-          const w = (canvas.width = parent?.clientWidth || window.innerWidth);
-          const h = (canvas.height = parent?.clientHeight || window.innerHeight);
+          const w = Math.max(1, Math.floor(parent?.clientWidth || window.innerWidth));
+          const h = Math.max(1, Math.floor(parent?.clientHeight || window.innerHeight));
+          canvas.width = w;
+          canvas.height = h;
+
+          const blockSize = 2.5;
+          const cols = Math.max(1, Math.ceil(w / blockSize));
+          const rows = Math.max(1, Math.ceil(h / blockSize));
+          const aspect = w / Math.max(h, 1);
 
           const isDark = typeof document !== 'undefined' && document.documentElement.classList.contains('dark');
+          const dr = isDark ? 27 : 136;
+          const dg = isDark ? 46 : 169;
+          const db = isDark ? 55 : 182;
+          const lr = isDark ? 85 : 222;
+          const lg = isDark ? 113 : 228;
+          const lb = isDark ? 125 : 230;
+
           const tile = document.createElement('canvas');
-          tile.width = 4;
-          tile.height = 4;
+          tile.width = cols;
+          tile.height = rows;
           const tCtx = tile.getContext('2d');
           if (tCtx) {
-            const bayer = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
-            const imgData = tCtx.createImageData(4, 4);
-            for (let i = 0; i < 16; i++) {
-              const isDarkPixel = bayer[i] < 8;
-              if (isDark) {
-                // Dark Theme palette: #1B2E37 / #55717D
-                imgData.data[i * 4 + 0] = isDarkPixel ? 27 : 85;
-                imgData.data[i * 4 + 1] = isDarkPixel ? 46 : 113;
-                imgData.data[i * 4 + 2] = isDarkPixel ? 55 : 125;
-              } else {
-                // Light Theme palette: #88A9B6 / #DEE4E6
-                imgData.data[i * 4 + 0] = isDarkPixel ? 136 : 222;
-                imgData.data[i * 4 + 1] = isDarkPixel ? 169 : 228;
-                imgData.data[i * 4 + 2] = isDarkPixel ? 182 : 230;
+            const imgData = tCtx.createImageData(cols, rows);
+            const data = imgData.data;
+            for (let by = 0; by < rows; by++) {
+              const uvY = ((by + 0.5) * blockSize) / h - 0.5;
+              const ny = uvY * 1.5 * 0.45;
+              for (let bx = 0; bx < cols; bx++) {
+                const uvX = (((bx + 0.5) * blockSize) / w - 0.5) * aspect;
+                const nx = uvX * 1.5;
+                const warp = (fbm2(nx + 7.1, ny - 3.9) - 0.5) * 3.0;
+                let base = fbm2(nx + warp, ny + warp);
+                base = ((base - 0.5) * 6.0 + 0.5) * 1.5;
+                if (base < 0) base = 0;
+                else if (base > 1) base = 1;
+                const threshold = (bayer4(bx, by) - 0.5) * 2.0;
+                const isLight = base + threshold >= 0.5;
+                const idx = (by * cols + bx) * 4;
+                data[idx] = isLight ? lr : dr;
+                data[idx + 1] = isLight ? lg : dg;
+                data[idx + 2] = isLight ? lb : db;
+                data[idx + 3] = 255;
               }
-              imgData.data[i * 4 + 3] = 255;
             }
             tCtx.putImageData(imgData, 0, 0);
-
-            const pat = ctx2d.createPattern(tile, 'repeat');
-            if (pat) {
-              ctx2d.fillStyle = pat;
-              ctx2d.fillRect(0, 0, w, h);
-            }
-            // Immediately deallocate scratch tile memory
+            ctx2d.imageSmoothingEnabled = false;
+            ctx2d.drawImage(tile, 0, 0, cols, rows, 0, 0, w, h);
             tile.width = 0;
             tile.height = 0;
           }
         };
 
         draw2DFallback();
+        let resizeObserver: ResizeObserver | null = null;
+        if (typeof ResizeObserver !== 'undefined' && canvas.parentElement) {
+          resizeObserver = new ResizeObserver(draw2DFallback);
+          resizeObserver.observe(canvas.parentElement);
+        }
         window.addEventListener('resize', draw2DFallback);
         return () => {
+          resizeObserver?.disconnect();
           window.removeEventListener('resize', draw2DFallback);
           cleanCanvasMemory(canvas);
         };
@@ -323,8 +391,9 @@ export const PatternCanvas: React.FC<PatternCanvasProps> = ({
       }
     };
 
-    // If Eco Mode is active, or hardware is low-memory, immediately use 2D fallback
-    if (bypassShaders || (isStatic && tier !== 'high')) {
+    // Static flows and eco/low-tier devices use the 2D Bayer fallback so only
+    // the animated Hero canvas holds a WebGPU/WebGL context.
+    if (bypassShaders || isStatic) {
       const fallbackCleanup = try2DFallback();
       if (fallbackCleanup) {
         cleanup = fallbackCleanup;
@@ -347,6 +416,7 @@ export const PatternCanvas: React.FC<PatternCanvasProps> = ({
           }
         }
         if (!device) return null;
+        if (isCancelled) return null;
 
         const context = canvas.getContext('webgpu') as GPUCanvasContext | null;
         if (!context) return null;
@@ -388,19 +458,30 @@ export const PatternCanvas: React.FC<PatternCanvasProps> = ({
           entries: [{ binding: 0, resource: { buffer: uniformBuffer } }],
         });
 
-        let width = (canvas.width = (canvas.parentElement?.clientWidth || window.innerWidth) * dpr);
-        let height = (canvas.height = (canvas.parentElement?.clientHeight || window.innerHeight) * dpr);
+        const getCanvasSize = () => {
+          const parent = canvas.parentElement;
+          const rawW = parent?.clientWidth || window.innerWidth;
+          const rawH = parent?.clientHeight || window.innerHeight;
+          return {
+            w: Math.max(0, Math.floor(rawW * dpr)),
+            h: Math.max(0, Math.floor(rawH * dpr)),
+          };
+        };
+
+        const initialSize = getCanvasSize();
+        let width = (canvas.width = initialSize.w);
+        let height = (canvas.height = initialSize.h);
 
         const startTime = performance.now();
         let lastRenderTime = 0;
-        let animationFrameId: number;
+        let animationFrameId = 0;
         let isVisible = true;
         let isTabActive = typeof document !== 'undefined' ? document.visibilityState === 'visible' : true;
 
         const handleResize = () => {
-          const parent = canvas.parentElement;
-          const targetWidth = (parent?.clientWidth || window.innerWidth) * dpr;
-          const targetHeight = (parent?.clientHeight || window.innerHeight) * dpr;
+          if (isCancelled) return;
+          const { w: targetWidth, h: targetHeight } = getCanvasSize();
+          if (targetWidth <= 0 || targetHeight <= 0) return;
           if (width !== targetWidth || height !== targetHeight) {
             width = canvas.width = targetWidth;
             height = canvas.height = targetHeight;
@@ -430,7 +511,19 @@ export const PatternCanvas: React.FC<PatternCanvasProps> = ({
         const uniformData = new Float32Array(8);
 
         const render = () => {
-          if (!isVisible || !isTabActive) return;
+          if (isCancelled || !isVisible || !isTabActive) return;
+
+          if (width <= 0 || height <= 0 || canvas.width <= 0 || canvas.height <= 0) {
+            const { w, h } = getCanvasSize();
+            if (w <= 0 || h <= 0) {
+              if (!isStatic && isTabActive) {
+                animationFrameId = requestAnimationFrame(render);
+              }
+              return;
+            }
+            width = canvas.width = w;
+            height = canvas.height = h;
+          }
 
           const now = performance.now();
           const fpsInterval = tier === 'medium' || isMobile ? 50 : 25;
@@ -496,6 +589,16 @@ export const PatternCanvas: React.FC<PatternCanvasProps> = ({
           { threshold: 0.05 }
         );
         observer.observe(canvas);
+
+        if (isCancelled) {
+          observer.disconnect();
+          resizeObserver?.disconnect();
+          window.removeEventListener('resize', handleResize);
+          document.removeEventListener('visibilitychange', handleVisibility);
+          uniformBuffer.destroy();
+          cleanCanvasMemory(canvas);
+          return null;
+        }
 
         render();
 
