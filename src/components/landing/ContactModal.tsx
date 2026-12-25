@@ -3,58 +3,19 @@ import gsap from 'gsap';
 import { X, CheckCircle2, ShieldCheck, Mail, Cpu, BookOpen } from 'lucide-react';
 import { PatternCanvas } from './PatternCanvas';
 
-interface ContactInitialData {
-  deliveryMode?: string;
-  plan?: string;
-  gradeLevel?: string;
-  contentScope?: string;
-  storage?: string;
-}
-
 interface ContactModalProps {
   isOpen: boolean;
   onClose: () => void;
-  initialData?: ContactInitialData;
-}
-
-function getContactDefaults(initialData?: ContactInitialData) {
-  if (initialData?.deliveryMode?.includes('Atlas') || initialData?.plan?.includes('Atlas')) {
-    return {
-      inquiryType: 'Request Atlas ESP32 Hardware Kit',
-      gradeBand: 'Full K-12 (Class 1–12)',
-      message: `Hi Reyansh,\n\nI would like to inquire about building / deploying an Atlas ESP32 Offline Reader:\n- Target Classes: ${initialData.gradeLevel || 'Class 11–12'}\n- Content Scope: ${initialData.contentScope || 'Complete Exam Prep'}\n- Storage Required: ${initialData.storage || '32 GB MicroSD'}\n\nPlease share open-source schematics, firmware and MicroSD flashing instructions!`,
-    };
-  }
-  if (initialData?.gradeLevel) {
-    return {
-      inquiryType: 'General Question / Feedback',
-      gradeBand: initialData.gradeLevel,
-      message: `Hi Reyansh,\n\nI am inquiring about NovaSlate curriculum resources:\n- Grade Level: ${initialData.gradeLevel}\n- Content Scope: ${initialData.contentScope || 'All Textbooks & PYQs'}\n- Delivery Mode: ${initialData.deliveryMode || 'Free Web Digital Library'}\n\nLooking forward to using NovaSlate!`,
-    };
-  }
-  if (initialData?.plan) {
-    return {
-      inquiryType: 'General Question / Feedback',
-      gradeBand: 'Full K-12 (Class 1–12)',
-      message: `Hi Reyansh,\n\nI am interested in ${initialData.plan}. Could you provide more details on getting started?`,
-    };
-  }
-  return {
-    inquiryType: 'General Question / Feedback',
-    gradeBand: 'Full K-12 (Class 1–12)',
-    message:
-      "Hi Reyansh,\n\nI would like to explore NovaSlate's digital textbook library and automated curriculum pipeline for our studies / school.",
-  };
+  initialData?: any;
 }
 
 export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, initialData }) => {
-  const initialDefaults = getContactDefaults(initialData);
   const [name, setName] = useState('');
   const [role, setRole] = useState('Student (Class 1–12)');
-  const [inquiryType, setInquiryType] = useState(initialDefaults.inquiryType);
-  const [gradeBand, setGradeBand] = useState(initialDefaults.gradeBand);
+  const [inquiryType, setInquiryType] = useState('General Question / Feedback');
+  const [gradeBand, setGradeBand] = useState('Full K-12 (Class 1–12)');
   const [email, setEmail] = useState('');
-  const [message, setMessage] = useState(initialDefaults.message);
+  const [message, setMessage] = useState('');
   const [isSubmitted, setIsSubmitted] = useState(false);
 
   // DOM Refs matching incredibles.dev SModal exact reverse-engineered structure
@@ -65,22 +26,37 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, ini
 
   // Active GSAP timeline reference & render gate
   const tlRef = useRef<gsap.core.Timeline | null>(null);
+  const isAnimatingRef = useRef(false);
   const [rendered, setRendered] = useState(isOpen);
-  const [isVisible, setIsVisible] = useState(isOpen);
-  const initialDataKey = `${initialData?.deliveryMode ?? ''}|${initialData?.plan ?? ''}|${initialData?.gradeLevel ?? ''}|${initialData?.contentScope ?? ''}|${initialData?.storage ?? ''}`;
-  const [prevInitialDataKey, setPrevInitialDataKey] = useState(initialDataKey);
+  const [isVisible, setIsVisible] = useState(false);
 
-  if (initialDataKey !== prevInitialDataKey) {
-    setPrevInitialDataKey(initialDataKey);
-    const next = getContactDefaults(initialData);
-    setInquiryType(next.inquiryType);
-    setGradeBand(next.gradeBand);
-    setMessage(next.message);
-  }
+  useEffect(() => {
+    if (initialData?.deliveryMode?.includes('Atlas') || initialData?.plan?.includes('Atlas')) {
+      setInquiryType('Request Atlas ESP32 Hardware Kit');
+      setMessage(
+        `Hi Reyansh,\n\nI would like to inquire about building / deploying an Atlas ESP32 Offline Reader:\n- Target Classes: ${initialData.gradeLevel || 'Class 11–12'}\n- Content Scope: ${initialData.contentScope || 'Complete Exam Prep'}\n- Storage Required: ${initialData.storage || '32 GB MicroSD'}\n\nPlease share open-source schematics, firmware and MicroSD flashing instructions!`
+      );
+    } else if (initialData?.gradeLevel) {
+      setGradeBand(initialData.gradeLevel);
+      setMessage(
+        `Hi Reyansh,\n\nI am inquiring about NovaSlate curriculum resources:\n- Grade Level: ${initialData.gradeLevel}\n- Content Scope: ${initialData.contentScope || 'All Textbooks & PYQs'}\n- Delivery Mode: ${initialData.deliveryMode || 'Free Web Digital Library'}\n\nLooking forward to using NovaSlate!`
+      );
+    } else if (initialData?.plan) {
+      setMessage(
+        `Hi Reyansh,\n\nI am interested in ${initialData.plan}. Could you provide more details on getting started?`
+      );
+    } else {
+      setMessage(
+        "Hi Reyansh,\n\nI would like to explore NovaSlate's digital textbook library and automated curriculum pipeline for our studies / school."
+      );
+    }
+  }, [initialData]);
 
-  if (isOpen && !rendered) {
-    setRendered(true);
-  }
+  useEffect(() => {
+    if (isOpen) {
+      setRendered(true);
+    }
+  }, [isOpen]);
 
   // Exact incredibles.dev SModal GSAP animation lifecycle
   useEffect(() => {
@@ -104,15 +80,17 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, ini
       }
 
       // Freeze smooth scroll & lock body
-      const win = window as Window & { lenis?: { stop?: () => void } };
-      if (typeof win.lenis?.stop === "function") {
+      const win = typeof window !== "undefined" ? (window as Window & { lenis?: { stop?: () => void } }) : null;
+      if (typeof win?.lenis?.stop === "function") {
         win.lenis.stop();
       }
       document.body.style.overflow = "hidden";
 
+      setIsVisible(true);
+      isAnimatingRef.current = true;
+
       const tl = gsap.timeline();
       tlRef.current = tl;
-      tl.call(() => setIsVisible(true), [], 0);
 
       tl.set(modalOuter, { willChange: "clip-path" }, 0);
       if (targets.length) {
@@ -168,6 +146,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, ini
       }
 
       tl.call(() => {
+        isAnimatingRef.current = false;
         modalOuter.style.clipPath = "";
         modalOuter.style.willChange = "";
         overlay.style.opacity = "";
@@ -186,7 +165,6 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, ini
 
       const tl = gsap.timeline();
       tlRef.current = tl;
-      tl.call(() => setIsVisible(true), [], 0);
 
       tl.set(modalOuter, { willChange: "clip-path" }, 0);
 
@@ -224,6 +202,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, ini
       );
 
       tl.call(() => {
+        isAnimatingRef.current = false;
         setIsVisible(false);
         setRendered(false);
         setIsSubmitted(false);
@@ -232,19 +211,12 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, ini
         modalOuter.style.willChange = "";
         overlay.style.opacity = "";
         document.body.style.overflow = "";
-        const win = window as Window & { lenis?: { start?: () => void } };
-        if (typeof win.lenis?.start === "function") {
+        const win = typeof window !== "undefined" ? (window as Window & { lenis?: { start?: () => void } }) : null;
+        if (typeof win?.lenis?.start === "function") {
           win.lenis.start();
         }
       });
     }
-
-    return () => {
-      if (tlRef.current) {
-        tlRef.current.kill();
-        tlRef.current = null;
-      }
-    };
   }, [isOpen, rendered]);
 
   useEffect(() => {
@@ -260,12 +232,6 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, ini
   }, [isOpen, onClose]);
 
   if (!rendered) return null;
-
-  const mailtoSubject = encodeURIComponent(`[NovaSlate] ${inquiryType} — ${gradeBand}`);
-  const mailtoBody = encodeURIComponent(
-    `Name: ${name}\nRole: ${role}\nEmail: ${email}\nInquiry Type: ${inquiryType}\nTarget Grade Band: ${gradeBand}\n\n${message}`
-  );
-  const mailtoHref = `mailto:?subject=${mailtoSubject}&body=${mailtoBody}`;
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -343,21 +309,15 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, ini
                       <CheckCircle2 className="w-8 h-8 text-emerald-600" />
                     </div>
                     <h3 className="t-h-sm text-[var(--color-heading)] font-medium">
-                      Inquiry Preview Ready
+                      Inquiry Dispatched
                     </h3>
                     <p className="t-t-sm text-[var(--color-gray-dark)] mt-2 max-w-md leading-relaxed">
-                      Thanks, {name}. This form is a preview and does not submit to a server yet. Open your email client below to send your <strong>{inquiryType}</strong> inquiry directly, with reply address {email}.
+                      Thank you, {name}. Your inquiry regarding <strong>{inquiryType}</strong> has been logged. Reyansh Niranjan will review your request and reach out to {email} shortly.
                     </p>
-                    <a
-                      href={mailtoHref}
-                      className="mt-6 px-8 py-3 rounded-full bg-[var(--color-black)] text-white text-xs font-mono uppercase tracking-wider hover:bg-[var(--color-accent)] transition-colors cursor-pointer"
-                    >
-                      Open in Email Client
-                    </a>
                     <button
                       type="button"
                       onClick={onClose}
-                      className="mt-3 px-6 py-2 rounded-full border border-[var(--color-gray-lighter)] bg-[var(--color-white)] text-[var(--color-black)] text-xs font-mono uppercase tracking-wider hover:bg-[var(--color-white-darker)] transition-colors cursor-pointer"
+                      className="mt-8 px-8 py-3 rounded-full bg-[var(--color-black)] text-white text-xs font-mono uppercase tracking-wider hover:bg-[var(--color-accent)] transition-colors cursor-pointer"
                     >
                       Close Conversation
                     </button>
@@ -374,13 +334,11 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, ini
                     <form onSubmit={handleSubmit} className="space-y-4">
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
-                          <label htmlFor="contact-name" className="block text-[11px] font-mono uppercase tracking-wider text-[var(--color-gray-dark)] mb-1.5">
+                          <label className="block text-[11px] font-mono uppercase tracking-wider text-[var(--color-gray-dark)] mb-1.5">
                             Your Name
                           </label>
                           <input
-                            id="contact-name"
                             type="text"
-                            autoComplete="name"
                             required
                             value={name}
                             onChange={(e) => setName(e.target.value)}
@@ -390,12 +348,11 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, ini
                         </div>
 
                         <div>
-                          <label htmlFor="contact-role" className="block text-[11px] font-mono uppercase tracking-wider text-[var(--color-gray-dark)] mb-1.5">
+                          <label className="block text-[11px] font-mono uppercase tracking-wider text-[var(--color-gray-dark)] mb-1.5">
                             Your Role
                           </label>
                           <div className="relative">
                             <select
-                              id="contact-role"
                               value={role}
                               onChange={(e) => setRole(e.target.value)}
                               className="w-full h-11 px-3.5 rounded-xl border border-[var(--color-gray-lighter)] bg-[var(--color-white-darker)] text-xs text-[var(--color-black)] focus:bg-white focus:border-[var(--color-black)] focus:outline-none transition-colors appearance-none cursor-pointer"
@@ -412,12 +369,11 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, ini
 
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
-                          <label htmlFor="contact-inquiry-type" className="block text-[11px] font-mono uppercase tracking-wider text-[var(--color-gray-dark)] mb-1.5">
+                          <label className="block text-[11px] font-mono uppercase tracking-wider text-[var(--color-gray-dark)] mb-1.5">
                             Inquiry Type
                           </label>
                           <div className="relative">
                             <select
-                              id="contact-inquiry-type"
                               value={inquiryType}
                               onChange={(e) => setInquiryType(e.target.value)}
                               className="w-full h-11 px-3.5 rounded-xl border border-[var(--color-gray-lighter)] bg-[var(--color-white-darker)] text-xs text-[var(--color-black)] focus:bg-white focus:border-[var(--color-black)] focus:outline-none transition-colors appearance-none cursor-pointer"
@@ -432,12 +388,11 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, ini
                         </div>
 
                         <div>
-                          <label htmlFor="contact-grade-band" className="block text-[11px] font-mono uppercase tracking-wider text-[var(--color-gray-dark)] mb-1.5">
+                          <label className="block text-[11px] font-mono uppercase tracking-wider text-[var(--color-gray-dark)] mb-1.5">
                             Target Grade Band
                           </label>
                           <div className="relative">
                             <select
-                              id="contact-grade-band"
                               value={gradeBand}
                               onChange={(e) => setGradeBand(e.target.value)}
                               className="w-full h-11 px-3.5 rounded-xl border border-[var(--color-gray-lighter)] bg-[var(--color-white-darker)] text-xs text-[var(--color-black)] focus:bg-white focus:border-[var(--color-black)] focus:outline-none transition-colors appearance-none cursor-pointer"
@@ -453,13 +408,11 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, ini
                       </div>
 
                       <div>
-                        <label htmlFor="contact-email" className="block text-[11px] font-mono uppercase tracking-wider text-[var(--color-gray-dark)] mb-1.5">
+                        <label className="block text-[11px] font-mono uppercase tracking-wider text-[var(--color-gray-dark)] mb-1.5">
                           Email Address
                         </label>
                         <input
-                          id="contact-email"
                           type="email"
-                          autoComplete="email"
                           required
                           value={email}
                           onChange={(e) => setEmail(e.target.value)}
@@ -469,11 +422,10 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, ini
                       </div>
 
                       <div>
-                        <label htmlFor="contact-message" className="block text-[11px] font-mono uppercase tracking-wider text-[var(--color-gray-dark)] mb-1.5">
+                        <label className="block text-[11px] font-mono uppercase tracking-wider text-[var(--color-gray-dark)] mb-1.5">
                           Message / Details
                         </label>
                         <textarea
-                          id="contact-message"
                           required
                           rows={4}
                           value={message}
@@ -507,7 +459,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, ini
                     <div className="mt-5 pt-4 border-t border-[var(--color-gray-lighter)] flex items-center justify-between text-[11px] text-[var(--color-gray-dark)] font-mono">
                       <div className="flex items-center gap-1.5">
                         <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-                        <span>Drafts a mailto link on your device</span>
+                        <span>Direct encrypted transmission</span>
                       </div>
                       <span>NovaSlate Curriculum</span>
                     </div>

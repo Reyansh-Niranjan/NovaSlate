@@ -84,6 +84,12 @@ export const siteContent = {
       text: "A student in a rural area should be able to open and study their textbook in seconds, even with zero internet. NovaSlate covers the entire chain from raw web scraping to an offline hardware reader.",
       author: "Reyansh Niranjan, Creator & Lead Engineer @ NovaSlate",
     },
+    showreel: {
+      label: "Platform Tour",
+      loopSrc: "/videos/showreel-loop.mp4",
+      src: "/videos/showreel.mp4",
+      poster: "/videos/showreel-loop-poster.webp",
+    },
     delivery: {
       title: "Active Pipeline & System Modules",
       text: "The full end-to-end technical architecture deployed across web and offline hardware.",

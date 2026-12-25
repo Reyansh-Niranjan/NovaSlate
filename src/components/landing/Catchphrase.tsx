@@ -75,9 +75,12 @@ export const Catchphrase: React.FC = () => {
   return (
     <section ref={elRef} className="s-catchphrase relative">
       <div className="s__content">
-        <h2 className="s__title t-h-3xl">
-          <span className="line block">Better access to learning.</span>
-          <span className="line block">Fewer barriers to it.</span>
+        <h2
+          className="s__title t-h-3xl"
+          style={{ maxWidth: 'none', lineHeight: 1.05 }}
+        >
+          <span className="line block md:whitespace-nowrap">Better access to learning.</span>
+          <span className="line block md:whitespace-nowrap">Fewer barriers to it.</span>
         </h2>
       </div>
     </section>

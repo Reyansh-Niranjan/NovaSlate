@@ -135,12 +135,7 @@ export const Usps: React.FC = () => {
   };
 
   return (
-    <section
-      ref={elRef}
-      id="architecture"
-      className="s-usps"
-      style={{ '--usps-count': siteContent.usps.items.length } as React.CSSProperties}
-    >
+    <section ref={elRef} id="architecture" className="s-usps" style={{ ['--usps-count' as any]: siteContent.usps.items.length }}>
       <div className="s__outer">
         <div ref={headerRef} className="s__header" style={{ pointerEvents: 'none' }}>
           <h2 className="s__title t-h-2xl">{siteContent.usps.title}</h2>

@@ -1,7 +1,7 @@
-import React from "react";
-import { Button } from "../ui/button";
+import React from 'react';
 
 interface HeaderProps {
+  onOpenContact: () => void;
   onNavigateToLogin?: () => void;
   onNavigateToDashboard?: () => void;
   isLoggedIn?: boolean;
@@ -12,24 +12,16 @@ export const Header: React.FC<HeaderProps> = ({
   onNavigateToDashboard,
   isLoggedIn = false,
 }) => {
-  const handleAction = () => {
-    if (isLoggedIn) {
-      onNavigateToDashboard?.();
-      return;
-    }
-    if (onNavigateToLogin) {
-      onNavigateToLogin();
-      return;
-    }
-    window.location.hash = "#login";
-  };
-
   return (
     <header className="site-head">
       <div className="s__brand">
-        <a aria-current="page" href="/" className="s__logo flex items-center gap-3 group" aria-label="NovaSlate">
-          <img src="/novaslate_icon.png" alt="NovaSlate" className="w-9 h-9 object-contain" />
-          <span className="font-bold text-xl tracking-tight hidden sm:inline-block text-[var(--color-heading)] font-heading">
+        <a aria-current="page" href="/" className="router-link-active router-link-exact-active s__logo flex items-center gap-3 group" aria-label="NovaSlate">
+          <img
+            src="/novaslate_icon.png"
+            alt="NovaSlate"
+            className="w-9 h-9 object-contain"
+          />
+          <span className="font-bold text-xl tracking-tight hidden sm:inline-block text-[var(--color-heading)] font-['Proxima_Nova','Montserrat',sans-serif]">
             NovaSlate
           </span>
         </a>
@@ -37,9 +29,20 @@ export const Header: React.FC<HeaderProps> = ({
       <nav className="s__nav">
         <ul className="s__menu">
           <li className="s__menu-item s__menu-item--cta">
-            <Button onClick={handleAction} className="s__menu-link s__menu-link--cta">
-              {isLoggedIn ? "Dashboard" : "Get Started"}
-            </Button>
+            <button
+              type="button"
+              onClick={isLoggedIn ? onNavigateToDashboard : (onNavigateToLogin || (() => { window.location.href = '/login'; }))}
+              className="btn-main btn-main--primary btn-main--black btn-main--md s__menu-link s__menu-link--cta"
+            >
+              <span className="btn-main__outer">
+                <span className="btn-main__inner">
+                  <span className="btn-main__text">{isLoggedIn ? "Dashboard" : "Get Started"}</span>
+                </span>
+                <span className="btn-main__hover" aria-hidden="true">
+                  <span className="btn-main__text" data-text={isLoggedIn ? "Dashboard" : "Get Started"}></span>
+                </span>
+              </span>
+            </button>
           </li>
         </ul>
       </nav>

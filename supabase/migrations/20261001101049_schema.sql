@@ -88,6 +88,8 @@ CREATE TRIGGER on_auth_user_created
     AFTER INSERT ON auth.users
     FOR EACH ROW EXECUTE FUNCTION public.handle_new_user();
 
+REVOKE ALL ON FUNCTION public.handle_new_user() FROM PUBLIC, anon, authenticated;
+
 -- ==============================================================================
 -- 2. NCERT DIGITAL CATALOG
 -- Binary PDFs stream with ZERO EGRESS costs from Internet Archive (IAS3).
@@ -234,7 +236,7 @@ CREATE TABLE IF NOT EXISTS public.course_enrollments (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     user_id UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
     course_id TEXT NOT NULL REFERENCES public.courses(id) ON DELETE CASCADE,
-    progress_percent INTEGER DEFAULT 0,
+    progress_percent INTEGER DEFAULT 0 CHECK (progress_percent >= 0 AND progress_percent <= 100),
     completed_lessons TEXT[] DEFAULT '{}',
     rating INTEGER CHECK (rating >= 1 AND rating <= 5),
     review TEXT,
@@ -254,9 +256,18 @@ CREATE POLICY "Users can view own enrollments"
     USING (auth.uid() = user_id);
 
 DROP POLICY IF EXISTS "Anyone can view reviews" ON public.course_enrollments;
-CREATE POLICY "Anyone can view reviews"
-    ON public.course_enrollments FOR SELECT
-    USING (review IS NOT NULL);
+
+CREATE OR REPLACE VIEW public.course_reviews
+WITH (security_invoker = false) AS
+SELECT
+    course_id,
+    rating,
+    review,
+    created_at
+FROM public.course_enrollments
+WHERE review IS NOT NULL;
+
+GRANT SELECT ON public.course_reviews TO anon, authenticated;
 
 DROP POLICY IF EXISTS "Users can manage own enrollment" ON public.course_enrollments;
 CREATE POLICY "Users can manage own enrollment"
@@ -382,7 +393,7 @@ CREATE TABLE IF NOT EXISTS public.study_sprints (
     user_id UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
     subject TEXT NOT NULL,
     task_name TEXT,
-    duration_minutes INTEGER NOT NULL,
+    duration_minutes INTEGER NOT NULL CHECK (duration_minutes > 0 AND duration_minutes <= 600),
     completed_at TIMESTAMPTZ DEFAULT now()
 );
 
